@@ -217,7 +217,7 @@ function render(S){
  $('#facts').innerHTML=S.facts.map(f=>`<li>${f}</li>`).join('');
  // a sheet with an explore page shows it as one wide block above the other buttons
  const XP=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;
- $('#acts').innerHTML=(XP?`<a class="xcta" href="${XP.href}"><span class="xim"><img src="${XP.img}" alt=""></span><span class="xt"><b>${XP.head}</b><span>${XP.line}</span></span><span class="xgo">Explore the data <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>`:'')+S.actions.filter(a=>!/^explore/i.test(a.href||'')).map(a=>`<${a.href?'a href="'+a.href+'"':'button'} class="btn${a.primary?'':' ghost'}"${a.tip?` data-tip="${a.tip}"`:''}>${a.label}</${a.href?'a':'button'}>`).join('');
+ $('#acts').innerHTML=(XP?`<a class="xcta" href="${XP.href}"><span class="xim"><img src="${XP.img}" alt=""></span><span class="xt"><b>${XP.head}</b><span>${XP.line}</span></span><span class="xgo">Explore the data <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>`:'')+S.actions.filter(a=>!(XP&&/^explore/i.test(a.label))).map(a=>`<${a.href?'a href="'+a.href+'"':'button'} class="btn${a.primary?'':' ghost'}"${a.tip?` data-tip="${a.tip}"`:''}>${a.label}</${a.href?'a':'button'}>`).join('');
  $('#st').innerHTML=S.status.map(s=>`<dt>${s.tip?`<span data-tip="${s.tip}" tabindex="0">${s.label}</span>`:s.label}</dt><dd class="${s.value==='No'?'no':''}">${s.value}</dd>`).join('');
  $('#ask').innerHTML=S.questions.map(x=>`<li>${x}</li>`).join('');
  $('#gaps-l').textContent=S.gaps.label;$('#todo').innerHTML=S.gaps.items.map(g=>`<li>${g}</li>`).join('');

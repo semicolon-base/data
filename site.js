@@ -21,7 +21,7 @@ const EX={
  'textbooks':['explore-textbooks.html','textbooks','What each grade was taught','Search 545,000 textbook pages by grade, subject, and decade, and view the OCR text next to the scanned page.'],
  'tv-dramas':['explore-dramas.html','dramas','What dramas say','Search Urdu dialogue across 24,900 episodes of 715 dramas to compare channels and jump straight to the scene.'],
  'elections':['explore-elections.html','elections','The result form of any seat','Look up any 2024 constituency or city to inspect the scanned Form 48 alongside the extracted vote counts.']};
-const explorer=id=>false?{href:U(EX[id][0]),img:U('img/explore-index/'+EX[id][1]+'.jpg'),head:EX[id][2],line:EX[id][3]}:null;
+const explorer=id=>EX[id]?{href:U(EX[id][0]),img:U('img/explore-index/'+EX[id][1]+'.jpg'),head:EX[id][2],line:EX[id][3]}:null;
 window.SITE={url:U,name:id=>NAME[id]||'',explorer};
 
 const file=(location.pathname.split('/').pop()||'index.html').toLowerCase();

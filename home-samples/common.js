@@ -25,5 +25,5 @@ function points(c){ // [[time in years, count, width in years]], summed over the
   if(c.firstYear){t=c.firstYear+i;w=1}else{const [a,b]=c.firstMonth.split('-').map(Number);t=a+(b-1+i)/12;w=1/12}
   const k=t.toFixed(4);m.set(k,[t,(m.get(k)?.[1]||0)+(n||0),w])}));
  return [...m.values()].sort((a,b)=>a[0]-b[0])}
-function loadSheets(done){(function next(k){if(k>=SHEETS.length)return done();const r=SHEETS[k],sc=document.createElement('script');window.SHEET=null;sc.src='../data/'+r.id+'.js';
+function loadSheets(done){for(let i=SHEETS.length-1;i>=0;i--)if(["chughtai-library", "law"].includes(SHEETS[i].id))SHEETS.splice(i,1);(function next(k){if(k>=SHEETS.length)return done();const r=SHEETS[k],sc=document.createElement('script');window.SHEET=null;sc.src='../data/'+r.id+'.js';
  sc.onload=()=>{r.S=window.SHEET;r.pts=points(r.S&&r.S.coverage);r.unit=r.S&&r.S.coverage?r.S.coverage.unit:'';next(k+1)};sc.onerror=()=>next(k+1);document.head.appendChild(sc)})(0)}

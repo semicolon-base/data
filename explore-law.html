@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore · Law reports</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<!--
+  semicolon explore page: law reports (reported court cases from seven law journals).
+  Search is a word index (SQLite FTS5) over the headnote of every case, asked through a small
+  lookup service at api/law/ . A hit shows the citation, the journal, the year and a short passage. The headnote
+  can be opened. The judgment is never shown, and the parties are not listed.
+  How it is built: explore-build/law/README.md
+-->
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Franklin;src:url(fonts/franklin-800.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:InterTight;src:url(fonts/intertight-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:InterTight;src:url(fonts/intertight-600.woff2) format("woff2");font-weight:600}
+/* design system: sheets/design-system/ (Deep Chalk + Crisp Sharp). --mono is the label font: switch it here in one line. */
+:root{--canvas:#E6DFCF;--card:#FFFDF8;--ink:#22211E;--irgb:34,33,30;--lal:#9E2B25;--marigold:#E3AC3B;--mrgb:227,172,59;
+--soft:rgba(34,33,30,.66);--faint:rgba(34,33,30,.48);--hair:rgba(34,33,30,.11);
+--mono:"Iosevka Charon","Iosevka Aile",sans-serif;
+--t:Inter,"Helvetica Neue",Arial,sans-serif;--tt:InterTight,Inter,sans-serif;--ar:Archivo,Inter,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:400 14px/1.5 var(--t);-webkit-font-smoothing:antialiased}
+.top{max-width:1180px;margin:0 auto;padding:22px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.wm{font:800 30px/1 Franklin;font-style:italic;letter-spacing:-.022em;color:var(--lal);position:relative;display:inline-block;padding:0 .12em;text-decoration:none}
+.wm:before{content:"";position:absolute;left:-.04em;right:-.06em;top:26%;bottom:4%;background:linear-gradient(90deg,rgba(var(--mrgb),0) 0%,rgba(var(--mrgb),.92) 3%,rgba(var(--mrgb),.82) 55%,rgba(var(--mrgb),.95) 88%,rgba(var(--mrgb),0) 100%);transform:rotate(-.7deg)}
+.wm b{position:relative;font-weight:inherit}.wm i{font-style:normal}
+.top .tr{font:500 12px var(--mono);color:var(--faint)}.top .tr a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 28px 80px;display:grid;gap:16px}.wrap>*{min-width:0}
+.c{background:var(--card);border:0;border-radius:3px;box-shadow:none;padding:20px 24px}
+.search-card{background:#F4DEAC}.search-card h1{color:#22211E}
+#res{background:#FFFDF8}
+#cl{background:#EFE1CC}
+h1{font:700 26px/1.1 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:0 0 4px;color:var(--lal)}
+.sub{font:500 14.5px/1.45 var(--tt);color:var(--soft);margin:0 0 14px;max-width:86ch}.sub b{color:var(--ink);font-weight:600}
+form{display:flex;gap:8px}
+#q{flex:1;font:500 18px var(--tt);padding:11px 14px;border:0;border-radius:2px;background:#FFFDF8;color:var(--ink);min-width:0}
+#q:focus{outline:2px solid #22211E}
+.btn{font:700 13.5px/1 var(--mono);border:0;background:#22211E;color:#FFFDF8;padding:0 18px;border-radius:2px;cursor:pointer}.btn:hover{background:#7E211C;color:#FDF8EF}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}.chips>span{font:500 12px var(--mono);color:var(--faint);margin-right:2px}
+.chip{font:500 12.5px/1 var(--mono);border:0;background:rgba(34,33,30,.10);border-radius:2px;padding:6px 10px;cursor:pointer;color:#22211E}
+.chip:hover,.chip.on{background:#22211E;color:#F4DEAC}
+/* a select that sits in a row of chips and looks like one */
+select.chip{appearance:none;-webkit-appearance:none;padding:6px 24px 6px 10px;max-width:100%;line-height:1.1;
+ background:rgba(34,33,30,.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2322211E' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/9px}
+select.chip:hover{background-color:rgba(34,33,30,.18);color:#22211E}
+select.chip.on{color:#F4DEAC;background:#22211E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F4DEAC' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/9px}
+h2{font:650 16px/1.25 var(--ar);margin:0 0 2px}h2 em,.say em{font-style:normal;color:var(--lal)}
+.note{font:400 12px/1.4 var(--mono);color:var(--faint);margin:0 0 10px}
+.say{font:500 19px/1.5 var(--tt);margin:0 0 16px;max-width:64ch}.say b{font-weight:600}.say .chip{vertical-align:2px;margin-left:6px}
+.two{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}.two>*{min-width:0}
+.hrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:2px}.hrow h2{margin:0}.hrow .chips{margin:0}
+#main{width:100%;display:block;cursor:pointer;user-select:none}
+#main text{font:500 11px var(--mono);fill:rgba(34,33,30,.62)}#main text.lb{paint-order:stroke;stroke:#FFFDF8;stroke-width:4px;stroke-linejoin:round}
+.key{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font:400 12px var(--mono);color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:1px;vertical-align:-1px;margin-right:5px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;row-gap:5px;align-items:center;font-size:13px}
+.bars>*{cursor:pointer}.bars .nm{font-weight:600;white-space:nowrap}.bars .v{font:500 12px var(--mono);font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.bars .b{height:14px;background:rgba(var(--irgb),.07);border-radius:1px;overflow:hidden}.bars .b i{display:block;height:100%;background:rgba(158,43,37,.45);border-radius:1px}
+.bars .on.nm{font-weight:700;color:var(--lal)}.bars .on.b i{background:var(--lal)}.bars .on.v{color:var(--lal);font-weight:700}
+.clipbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;align-items:center}.clipbar>span{font:500 12px var(--mono);color:var(--faint);margin-right:2px}
+/* the hits: the citation and a passage. The headnote opens inside the card. */
+.hits{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}
+.hit{background:#FFFDF8;border-radius:2px;padding:12px 16px 13px;min-width:0}
+.hit.open,.hit.ex{grid-column:1/-1}.hit.ex{box-shadow:inset 3px 0 0 var(--lal)}
+.hit .src{font:400 12px/1.4 var(--mono);color:var(--faint);display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between}
+.hit .src b{font:600 14.5px/1.3 var(--tt);color:var(--ink)}.hit .src b small{font:400 12px var(--mono);color:var(--faint)}
+.hit .src button{font:inherit;color:var(--soft);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.hit .src button:hover{color:var(--ink)}
+.hit .qt{font:400 13.5px/1.6 var(--t);color:var(--ink);margin:5px 0 4px;overflow-wrap:anywhere}
+.hit .hn{border-top:1px solid var(--hair);margin-top:10px;padding-top:10px;font:400 13.5px/1.6 var(--t);max-width:86ch;overflow-wrap:anywhere}
+.hit .hn h3{font:650 12.5px/1.3 var(--ar);margin:0 0 6px}.hit .hn p{margin:0 0 9px}.hit .hn p.note{margin:0}
+mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radius:2px}
+.msg{color:var(--soft);font:500 14px var(--tt);padding:8px 0;margin:0}
+.loadmore{margin-top:16px}.loadmore .btn{padding:10px 18px}
+/* what is held, shown before a search */
+.held{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.held button{display:grid;grid-template-columns:3.6em 1fr auto;gap:10px;align-items:baseline;width:100%;font:500 13.5px/1.3 var(--tt);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--hair);padding:7px 0;cursor:pointer;text-align:left}
+.held button b{font-weight:700}.held button span{font:400 12px var(--mono);color:var(--faint);white-space:nowrap}.held button:hover{color:var(--lal)}
+.foot{font-size:12px;color:var(--faint);max-width:90ch}.foot a{color:inherit}
+#tt{position:fixed;z-index:90;background:#1F1D1B;color:#F4EFE6;font:12.5px/1.45 var(--t);padding:7px 10px;border-radius:3px;display:none;pointer-events:none;white-space:pre-line;max-width:320px}
+.hide{display:none!important}
+@media (max-width:900px){.two{grid-template-columns:1fr;gap:24px}.held{grid-template-columns:1fr}}
+@media (max-width:720px){.hits{grid-template-columns:1fr}}
+@media (max-width:640px){.top{padding:16px 14px 0}.wrap{padding:14px 12px 60px;gap:12px}.c{padding:16px 14px}h1{font-size:22px}.say{font-size:17px}
+ .btn{padding:0 14px}#q{font-size:16px}.hit{padding:11px 12px 12px}.held button{grid-template-columns:3.2em 1fr}.held button span{grid-column:2}}
+</style></head><body>
+<header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr">Explore / Law reports · <a href="sheet.html?d=law">about this data</a></span></header><script src="site.js"></script>
+<div class="wrap">
+  <section class="c search-card">
+    <h1 id="h1">Search Pakistan's reported court cases</h1>
+    <p class="sub" id="sub">Search the headnotes printed in seven Pakistani law journals, by journal and by year.</p>
+    <form id="f"><input id="q" autocomplete="off" spellcheck="false" placeholder='"natural justice"' aria-label="Search words, a phrase in quotes, or a citation"><button class="btn">Search</button></form>
+    <div class="chips" id="presets"><span>Try</span></div>
+    <div class="chips" id="scope"><span>Search in</span></div>
+    <div class="chips" id="years"><span>Years</span>
+      <select class="chip" id="y0" aria-label="First year"></select><span>to</span><select class="chip" id="y1" aria-label="Last year"></select>
+      <button type="button" class="chip hide" id="yall">All years</button></div>
+  </section>
+
+  <section class="c hide" id="res">
+    <p class="say" id="say"></p>
+    <div class="two" id="two">
+      <div><div class="hrow"><h2 id="y-h">Matching cases by year</h2><div class="chips" id="view"><button type="button" class="chip" data-v="rate">Per 1,000 cases</button><button type="button" class="chip" data-v="count">Case count</button></div></div>
+        <p class="note" id="y-n"></p><svg id="main" height="200"></svg>
+        <div class="key" id="key"></div></div>
+      <div><h2>By journal</h2><p class="note" id="b-n"></p><div class="bars" id="bars"></div><p class="note" id="b-s" style="margin-top:10px"></p></div>
+    </div>
+  </section>
+
+  <section class="c" id="cl">
+    <h2 id="cl-h"></h2><p class="note" id="cl-n"></p><p class="note hide" id="cl-p">The reports print the names of the people involved, as the courts did.</p>
+    <div class="clipbar hide" id="cl-s"><span>Order</span><button class="chip" data-s="rel">Closest match</button><button class="chip" data-s="new">Newest first</button><button class="chip" data-s="old">Oldest first</button></div>
+    <div class="hits" id="hits"></div>
+    <div class="held hide" id="held"></div>
+    <div class="loadmore hide" id="lm"><button class="btn" id="lm-b">Show more cases</button></div>
+  </section>
+
+  <p class="foot" id="foot">Counts are by case: a case counts once however often the words appear in it. Every word typed must be in the headnote of the case. Words inside quotes must stand next to each other. Words are matched as they are spelt, so <i>appeal</i> does not find <i>appeals</i>, and the reports themselves vary: one writes Article 199 and another Art. 199. A headnote is the summary that the journal's editors print above a judgment. The year is the year of the journal volume, which is often a year or two after the decision. A year or a journal with fewer than 100 cases held gets no share. A judgment printed in two journals is counted twice. The text carries misprints, so some mentions are missed. A search for a citation also lists the cases that print that citation in its usual forms, and other spellings of it are missed. <a href="sheet.html?d=law">See the data sheet for known gaps.</a></p>
+</div>
+<div id="tt"></div>
+<script>
+const API='https://api.semicolon.pk/law/',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],tt=$('#tt');
+// example searches: points of law and one well-known citation
+const EX=['"natural justice"','"Article 199"','"evacuee property"','"doctrine of necessity"','"Article 10-A"','pre-emption','arbitration award','"income tax" depreciation','PLD 1972 SC 139','2008 SCMR 1538'];
+const MINY=100,MINT=100,PAGE=20;   // a year, or a journal, needs this many cases held to get a share; hits per request
+let M=null,JI={},S={q:'',js:[],y0:null,y1:null,sort:'rel',view:'rate',T:null},seq=0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=n=>Number(n).toLocaleString('en-US');
+const J=u=>fetch(API+u).then(r=>r.json());
+function tip(t,x,y){tt.textContent=t;tt.style.display='block';tt.style.left=Math.max(8,Math.min(x+14,innerWidth-tt.offsetWidth-8))+'px';tt.style.top=(y+16)+'px'}
+function untip(){tt.style.display='none'}
+// "27 in 1,000": easier to read than a percentage
+function rate(x){if(x==null)return '';const v=x*1000;return (v>=10?N(Math.round(v)):v>=.1?v.toFixed(1).replace(/\.0$/,''):v>0?'under 0.1':'0')+' in 1,000'}
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+const pl=(n,w)=>N(n)+' '+w+(n===1?'':'s');
+const NUM=['no','one','two','three','four','five','six','seven'];
+const allY=()=>S.y0===M.years[0]&&S.y1===M.years[1];
+const scopeJ=()=>S.js.length?S.js:M.journals.map(j=>j[0]);
+const den=(j,y)=>(M.den[j]||{})[y]||0;
+const denY=y=>scopeJ().reduce((a,j)=>a+den(j,y),0);                                               // cases held in a year, for the chosen journals
+const denJ=j=>{if(allY())return JI[j][2];let a=0;for(let y=S.y0;y<=S.y1;y++)a+=den(j,y);return a};  // cases held of a journal, for the chosen years
+const qtag=()=>`<em>${esc(S.q)}</em>`;
+const scopeSay=()=>S.js.length===1?`<b>${esc(JI[S.js[0]][1])}</b>`:S.js.length>1?`<b>${NUM[S.js.length]} chosen journals</b>`:`all ${NUM[M.journals.length]} journals`;
+const yearSay=()=>allY()?'':S.y0===S.y1?` in <b>${S.y0}</b>`:` from <b>${S.y0} to ${S.y1}</b>`;
+const filtered=()=>S.js.length||!allY();
+
+function state(){const u=new URL(location);['q','journal','y0','y1','sort','view'].forEach(k=>u.searchParams.delete(k));
+ if(S.q)u.searchParams.set('q',S.q);if(S.js.length)u.searchParams.set('journal',S.js.join(','));
+ if(!allY()){u.searchParams.set('y0',S.y0);u.searchParams.set('y1',S.y1)}if(S.sort!=='rel')u.searchParams.set('sort',S.sort);if(S.view!=='rate')u.searchParams.set('view',S.view);history.replaceState(null,'',u)}
+const qs=off=>`search?q=${encodeURIComponent(S.q)}`+(S.js.length?`&journal=${S.js.join(',')}`:'')+(allY()?'':`&y0=${S.y0}&y1=${S.y1}`)+`&sort=${S.sort}&offset=${off}&limit=${PAGE}`;
+
+// the controls show the state
+function controls(){
+ $$('#scope .chip').forEach(c=>c.classList.toggle('on',c.dataset.j?S.js.includes(c.dataset.j):!S.js.length));
+ $('#y0').value=S.y0;$('#y1').value=S.y1;$('#y0').classList.toggle('on',!allY());$('#y1').classList.toggle('on',!allY());$('#yall').classList.toggle('hide',allY());
+ $$('#view .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===S.view));
+ $$('#cl-s .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===S.sort));
+ $$('#presets .chip').forEach(c=>c.classList.toggle('on',c.dataset.q===S.q));
+}
+// any change of what is searched runs the search again; with no words yet it only shows what is held
+function go(){controls();if(S.q)search(S.q);else{state();wall()}}
+
+async function search(raw){
+ raw=(raw||'').trim().replace(/\s+/g,' ');if(!raw){S.q='';return go()}
+ S.q=raw;$('#q').value=raw;controls();state();
+ const my=++seq;$('#held').classList.add('hide');$('#cl-n').textContent='Searching…';
+ let T;try{T=await J(qs(0))}catch(e){T={error:'down'}}
+ if(my!==seq)return;
+ $('#res').classList.remove('hide');
+ if(T.error){S.T=null;$('#two').classList.add('hide');
+  $('#say').textContent=T.error==='empty'?'Enter at least one letter or digit.':/too/.test(T.error)?`That search is too long. Use at most ${M.limits.q} characters, ${M.limits.terms} words or phrases, and ${M.limits.words} words in a phrase.`:T.error==='timeout'||T.error==='busy'?'That search took too long. Try a rarer word or a shorter phrase.':'Search didn\'t respond. Try again in a moment.';
+  $('#cl').classList.add('hide');$('#hits').innerHTML='';return}
+ S.T=T;draw();hits(T,false);
+}
+
+function draw(){
+ const T=S.T,C=T.citation,ys=[];for(let y=M.years[0];y<=M.years[1];y++)ys.push(y);
+ const dAll=allY()?scopeJ().reduce((a,j)=>a+JI[j][2],0):ys.filter(y=>y>=S.y0&&y<=S.y1).reduce((a,y)=>a+denY(y),0);
+ const any=T.by_year.length||T.by_journal.length;
+ if(C){
+  // a citation: is the case held, and how many other cases mention it
+  let say=C.found?`${qtag()} is held here. It is the first case in the list below.`:`No case with the citation ${qtag()} is held here.`;
+  say+=T.cases?` <b>${pl(T.cases,C.found?'other case':'case')}</b> in ${scopeSay()}${yearSay()} ${T.cases===1?'mentions':'mention'} this citation.`:any?` No case in ${scopeSay()}${yearSay()} mentions this citation.`:C.found?' No other case here prints this citation in its usual forms.':'';
+  if(!T.cases&&filtered()&&any)say+=` <button type="button" class="chip" id="wide">Search all journals and years</button>`;
+  $('#say').innerHTML=say;
+ }else if(!T.cases){
+  $('#say').innerHTML=`No cases match ${qtag()} in ${scopeSay()}${yearSay()}.`+(filtered()&&any?` <button type="button" class="chip" id="wide">Search all journals and years</button>`:` Check the spelling, or try fewer words.`);
+ }else{
+  // one plain sentence first
+  let say=`${qtag()} appears in <b>${pl(T.cases,'case')}</b> in ${scopeSay()}${yearSay()}. That is ${rate(T.cases/dAll)} of the ${N(dAll)} cases held there.`;
+  if(!S.js.length){const top=T.by_journal.map(r=>({j:r[0],r:denJ(r[0])>=MINT?r[1]/denJ(r[0]):null})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r);
+   if(top.length>1&&top[0].r>=top[1].r*1.15)say+=` By share of cases it is most frequent in <b>${esc(JI[top[0].j][1])}</b> (${rate(top[0].r)}).`}
+  $('#say').innerHTML=say}
+ const w=$('#wide');if(w)w.onclick=()=>{S.js=[];S.y0=M.years[0];S.y1=M.years[1];go()};
+ $('#two').classList.toggle('hide',!any);if(!any)return;
+
+ // cases by year, as bars
+ const by={};T.by_year.forEach(r=>by[r[0]]=r[1]);
+ const isR=S.view==='rate',val=y=>{const n=by[y]||0;if(!isR)return n;const d=denY(y);return d>=MINY?n/d:null};
+ const vals=ys.map(val),mx=Math.max(isR?1e-6:1,...vals.filter(v=>v!=null));
+ const svg=$('#main'),W=svg.clientWidth||640,H=200,L=4,R=4,Tp=20,B=22,bw=(W-L-R)/ys.length,gap=bw>9?2:bw>5?1:.5;
+ let st=nice(mx/2.2);if(!isR)st=Math.max(1,Math.round(st));const top=Math.max(mx*1.14,st*1.04),x=k=>L+k*bw,yv=v=>Tp+(H-Tp-B)*(1-v/top);
+ let h='',lb='';   // the labels of the lines are drawn last, over the bars
+ [0,1,2].forEach(k=>{const v=st*k;if(v>top)return;h+=`<line x1="${L}" x2="${W-R}" y1="${yv(v)}" y2="${yv(v)}" stroke="rgba(43,42,39,${k?.09:.3})"/>`;if(k)lb+=`<text class="lb" x="${L+2}" y="${yv(v)-4}">${isR?rate(v):N(v)} cases</text>`});
+ const step=bw*10>=38?10:20;
+ ys.forEach((y,k)=>{const sel=y>=S.y0&&y<=S.y1,v=vals[k];
+  if(y%step===0)h+=`<text x="${x(k)+bw/2}" y="${H-6}" text-anchor="middle">${y}</text>`;
+  if(v==null){if(denY(y)>0)h+=`<rect x="${x(k)+gap/2}" y="${yv(0)-4}" width="${bw-gap}" height="4" fill="rgba(34,33,30,${sel?.22:.1})"/>`;return}
+  if(v>0)h+=`<rect x="${(x(k)+gap/2).toFixed(1)}" y="${yv(v).toFixed(1)}" width="${(bw-gap).toFixed(1)}" height="${Math.max(1.5,yv(0)-yv(v)).toFixed(1)}" fill="rgba(158,43,37,${sel?.85:.25})"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h+lb;
+ const at=e=>{const r=svg.getBoundingClientRect();return Math.max(0,Math.min(ys.length-1,Math.floor(((e.clientX-r.left)/r.width*W-L)/bw)))};
+ svg.onmousemove=e=>{const y=ys[at(e)],n=by[y]||0,d=denY(y);
+  tip(`${y}\n`+(d?`${N(n)} of ${pl(d,'case')} ${C?(n===1?'mentions it':'mention it'):(n===1?'matches':'match')}`+(d>=MINY?` (${rate(n/d)})`:'\nToo few cases held to give a share.')+(n?(S.y0===y&&S.y1===y?'\nClick to go back to all years.':'\nClick to see cases from this year.'):''):'No cases held for this year.'),e.clientX,e.clientY)};
+ svg.onmouseleave=untip;
+ svg.onclick=e=>{const y=ys[at(e)];if(S.y0===y&&S.y1===y){S.y0=M.years[0];S.y1=M.years[1]}else{if(!by[y])return;S.y0=y;S.y1=y}untip();go()};
+ $('#y-h').innerHTML=C?`Cases that mention ${qtag()} by year`:`Cases with ${qtag()} by year`;
+ $('#y-n').textContent=(isR?'Each bar is one year of journal volumes: the share of the cases held from that year that match.':'Each bar is one year of journal volumes: the number of matching cases. Far more cases are held from 1980 on, so those bars are taller.')+' Click a year to see its cases.'+(allY()&&T.year_unknown?` ${pl(T.year_unknown,'matching case')} with no usable year ${T.year_unknown===1?'is':'are'} not drawn.`:'');
+ $('#key').innerHTML=(isR&&ys.some(y=>denY(y)>0&&denY(y)<MINY)?`<span><i style="background:rgba(34,33,30,.22);height:4px;vertical-align:1px"></i>fewer than ${N(MINY)} cases held, no share</span>`:'')+(allY()?'':`<span><i style="background:rgba(158,43,37,.25)"></i>outside the chosen years</span>`);
+
+ // journals as bars
+ const rows=T.by_journal.map(r=>{const d=denJ(r[0]);return{j:r[0],n:r[1],d,r:d?r[1]/d:0}});
+ const list=isR?rows.filter(x=>x.d>=MINT).sort((a,b)=>b.r-a.r):rows.slice().sort((a,b)=>b.n-a.n);
+ const small=isR?rows.filter(x=>x.d<MINT):[],bm=Math.max(1e-9,...list.map(x=>isR?x.r:x.n));
+ $('#bars').innerHTML=list.map(x=>{const on=S.js.includes(x.j)?' on':'';return `<span class="nm${on}" data-j="${x.j}">${x.j}</span><span class="b${on}" data-j="${x.j}"><i style="width:${(100*(isR?x.r:x.n)/bm).toFixed(1)}%"></i></span><span class="v${on}" data-j="${x.j}">${isR?rate(x.r):N(x.n)}</span>`}).join('')||'<span class="msg" style="grid-column:1/-1;cursor:default">No journal has matching cases in these years.</span>';
+ $('#b-n').textContent=(isR?'Share of each journal\'s cases that match':'Matching cases in each journal')+(allY()?'':S.y0===S.y1?`, in ${S.y0}`:`, ${S.y0} to ${S.y1}`)+'. Click a journal to search only in it.';
+ $('#b-s').textContent=(small.length?`Too few cases held to give a share: ${small.map(x=>`${x.j} (${pl(x.n,'matching case')})`).join(', ')}. `:'')+list.concat(small).map(x=>`${x.j} is ${JI[x.j][1]}`).join('. ')+(list.length+small.length?'.':'');
+ $$('#bars>[data-j]').forEach(el=>{const x=rows.find(y=>y.j===el.dataset.j),only=S.js.length===1&&S.js[0]===x.j;
+  el.onmousemove=e=>tip(`${JI[x.j][1]}\n${N(x.n)} of ${pl(x.d,'case')} ${x.n===1?'matches':'match'}`+(x.d>=MINT?` (${rate(x.r)})`:'')+(only?'\nClick to search every journal again.':'\nClick to search only this journal.'),e.clientX,e.clientY);el.onmouseleave=untip;
+  el.onclick=()=>{S.js=only?[]:[x.j];untip();go()}});
+}
+
+function card(h){
+ const body=h.snip.map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join(''),ex=h.kind==='cited';
+ const wh=ex?'The case with this citation':h.kind==='mention'?(h.where?`Prints the citation in its ${h.where}`:''):h.where?`Match in the ${h.where}`:'';
+ return `<div class="hit${ex?' ex':''}" data-id="${h.id}"><div class="src"><b>${esc(h.cite)}${h.whole?'':` <small>${h.year?'page not legible':'citation not legible'}</small>`}</b><span>${esc(JI[h.journal][1])}${h.year?' · '+h.year:''}</span></div>`+
+  (body.trim()?`<div class="qt">${h.cut[0]?'… ':''}${body}${h.cut[1]?' …':''}</div>`:'')+
+  `<div class="src"><span>${[wh,h.words?`judgment of ${pl(h.words,'word')}`:'no judgment text held'].filter(Boolean).join(' · ')}</span>${h.headnote?'<button type="button" aria-expanded="false">Show the headnote</button>':'<span>no headnote held</span>'}</div><div class="hn hide"></div></div>`;
+}
+// a card opens to show the headnote in full, and nothing more of the case
+async function openHead(el){
+ const b=el.querySelector('.src button'),box=el.querySelector('.hn'),open=box.classList.contains('hide');
+ if(open&&!box.dataset.got){b.disabled=true;let R;try{R=await J('case?id='+el.dataset.id)}catch(e){R={error:1}}b.disabled=false;
+  if(R.error){box.innerHTML='<p class="note">The headnote didn\'t load. Try again in a moment.</p>'}
+  else{box.dataset.got=1;box.innerHTML=`<h3>Headnote of ${esc(R.cite)}</h3>`+(R.headnote.length?R.headnote.map(p=>`<p>${esc(p)}</p>`).join(''):'<p>No headnote is held for this case.</p>')+(R.cut?`<p class="note">This headnote is long. Its first ${N(M.headcap)} words are shown.</p>`:'')}}
+ box.classList.toggle('hide',!open);el.classList.toggle('open',open);b.textContent=open?'Hide the headnote':'Show the headnote';b.setAttribute('aria-expanded',open);
+}
+function hits(T,add){
+ const C=T.citation,n=T.cases+(C?C.found:0);
+ $('#held').classList.add('hide');$('#cl').classList.toggle('hide',!n);$('#cl-s').classList.toggle('hide',T.cases<2);
+ $('#cl-h').innerHTML=n?(C?`${qtag()} and the cases that mention it`:`Cases with ${qtag()}`)+(filtered()?` in ${scopeSay().replace(/<\/?b>/g,'')}${yearSay().replace(/<\/?b>/g,'')}`:''):'';
+ if(!add)$('#hits').innerHTML='';
+ $('#hits').insertAdjacentHTML('beforeend',T.hits.map(card).join(''));
+ const shown=$$('#hits .hit:not(.ex)').length;
+ $('#cl-n').textContent=n?(T.cases?`Showing ${N(shown)} of ${pl(T.cases,C?'case that mentions it':'matching case').replace('case that mentions its','cases that mention it')}. `+(T.cases<2?'':S.sort==='rel'?'Closest match first: a word in the headnote weighs more than a word in the judgment. ':S.sort==='new'?'Newest volumes first. ':'Oldest volumes first. ')+(C?'Each case is shown with the opening words of its headnote.':'Each passage is cut to about 35 words around the first match.'):C?'The opening words of its headnote are shown.':''):'';
+ $('#cl-p').classList.toggle('hide',!n);
+ $('#lm').classList.toggle('hide',!T.more);
+ $('#lm-b').onclick=async()=>{const my=seq;$('#lm-b').disabled=true;let R;try{R=await J(qs(shown))}catch(e){R={error:1}}$('#lm-b').disabled=false;if(my!==seq)return;if(R.error){$('#lm').classList.add('hide');return}hits(R,true)};
+}
+
+// before any search: the seven journals
+function wall(){
+ ++seq;S.T=null;$('#cl-p').classList.add('hide');$('#res').classList.add('hide');$('#cl').classList.remove('hide');$('#cl-s').classList.add('hide');$('#lm').classList.add('hide');$('#hits').innerHTML='';
+ $('#cl-h').textContent=`The ${NUM[M.journals.length]} journals`;$('#cl-n').textContent='Type a word above to search them all, or click a journal to search only in it. The years are the years of the volumes.';
+ $('#held').innerHTML=M.journals.map(j=>`<button type="button" data-j="${j[0]}"><b>${j[0]}</b>${esc(j[1])}<span>${pl(j[2],'case')} · ${j[3]} to ${j[4]}</span></button>`).join('');
+ $('#held').classList.remove('hide');
+ $$('#held button').forEach(b=>b.onclick=()=>{S.js=[b.dataset.j];controls();state();$('#q').focus();scrollTo({top:0,behavior:'smooth'})});
+}
+
+(async()=>{
+ try{M=await J('meta');if(!M.journals)throw 0}catch(e){$('#cl-h').textContent='';$('#hits').innerHTML='<p class="msg">Can\'t reach the search service right now.</p>';return}
+ M.journals.forEach(j=>JI[j[0]]=j);S.y0=M.years[0];S.y1=M.years[1];
+ $('#h1').textContent=`Search ${N(M.cases)} reported court cases`;
+ $('#sub').innerHTML=`Search the headnotes of <b>${N(M.cases)} cases</b> printed in <b>${NUM[M.journals.length]} Pakistani law journals</b>, ${M.years[0]} to ${M.years[1]}. Type words, a phrase in quotes, or a citation such as PLD 1974 Supreme Court 319.`;
+ $('#presets').insertAdjacentHTML('beforeend',EX.map(e=>`<button type="button" class="chip" data-q="${esc(e)}">${esc(e)}</button>`).join(''));
+ $$('#presets .chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
+ // journals: any number can be chosen
+ $('#scope').insertAdjacentHTML('beforeend',`<button type="button" class="chip">All journals</button>`+M.journals.map(j=>`<button type="button" class="chip" data-j="${j[0]}" title="${esc(j[1])}">${j[0]}</button>`).join(''));
+ $$('#scope .chip').forEach(c=>{c.onclick=()=>{const j=c.dataset.j;S.js=!j?[]:S.js.includes(j)?S.js.filter(x=>x!==j):M.journals.map(x=>x[0]).filter(x=>x===j||S.js.includes(x));if(S.js.length===M.journals.length)S.js=[];go()};
+  if(c.dataset.j){c.onmousemove=e=>tip(`${JI[c.dataset.j][1]}\n${pl(JI[c.dataset.j][2],'case')}, ${JI[c.dataset.j][3]} to ${JI[c.dataset.j][4]}`,e.clientX,e.clientY);c.onmouseleave=untip;c.removeAttribute('title')}});
+ let o='';for(let y=M.years[0];y<=M.years[1];y++)o+=`<option>${y}</option>`;$('#y0').innerHTML=o;$('#y1').innerHTML=o;
+ $('#y0').onchange=e=>{S.y0=+e.target.value;if(S.y1<S.y0)S.y1=S.y0;go()};$('#y1').onchange=e=>{S.y1=+e.target.value;if(S.y0>S.y1)S.y0=S.y1;go()};
+ $('#yall').onclick=()=>{S.y0=M.years[0];S.y1=M.years[1];go()};
+ $$('#view .chip').forEach(c=>c.onclick=()=>{S.view=c.dataset.v;controls();state();if(S.T)draw()});
+ $$('#cl-s .chip').forEach(c=>c.onclick=()=>{if(S.sort===c.dataset.s)return;S.sort=c.dataset.s;go()});
+ $('#hits').onclick=e=>{const b=e.target.closest('.src button');if(b)openHead(b.closest('.hit'))};
+ $('#f').onsubmit=e=>{e.preventDefault();search($('#q').value)};
+ // a link from another page can carry the search: ?q= and, if wanted, &journal=PLD,SCMR &y0= &y1=
+ const Q=new URLSearchParams(location.search),yr=k=>{const v=parseInt(Q.get(k),10);return v>=M.years[0]&&v<=M.years[1]?v:null};
+ S.js=M.journals.map(j=>j[0]).filter(j=>(Q.get('journal')||'').toUpperCase().split(',').map(s=>s.trim()).includes(j));if(S.js.length===M.journals.length)S.js=[];
+ if(yr('y0')!=null)S.y0=yr('y0');if(yr('y1')!=null)S.y1=yr('y1');if(S.y0>S.y1)[S.y0,S.y1]=[S.y1,S.y0];
+ if(['new','old'].includes(Q.get('sort')))S.sort=Q.get('sort');if(Q.get('view')==='count')S.view='count';
+ $('#q').value=Q.get('q')||'';S.q=(Q.get('q')||'').trim();go();
+ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.T)draw()},150)});
+})();
+</script></body></html>

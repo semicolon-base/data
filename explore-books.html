@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore · Urdu books</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  semicolon explore page: Urdu literary books (the Ibteda collection), searched page by page.
+  Search is a word index (SQLite FTS5) over every page that has text, asked through a small lookup service at api/books/ .
+  Spelling variants are folded the same way in the index and in the query.
+  How it is built: explore-build/books/README.md
+-->
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Franklin;src:url(fonts/franklin-800.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:InterTight;src:url(fonts/intertight-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:InterTight;src:url(fonts/intertight-600.woff2) format("woff2");font-weight:600}
+/* design system: sheets/design-system/ (Deep Chalk + Crisp Sharp). --mono is the label font: switch it here in one line. */
+:root{--canvas:#E6DFCF;--card:#FFFDF8;--ink:#22211E;--irgb:34,33,30;--lal:#9E2B25;--marigold:#E3AC3B;--mrgb:227,172,59;
+--soft:rgba(34,33,30,.66);--faint:rgba(34,33,30,.48);--hair:rgba(34,33,30,.11);
+--mono:"Iosevka Charon","Iosevka Aile",sans-serif;
+--t:Inter,"Helvetica Neue",Arial,sans-serif;--tt:InterTight,Inter,sans-serif;--ar:Archivo,Inter,sans-serif;--ur:"Noto Naskh Arabic","Geeza Pro",serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:400 14px/1.5 var(--t);-webkit-font-smoothing:antialiased}
+.top{max-width:1180px;margin:0 auto;padding:22px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.wm{font:800 30px/1 Franklin;font-style:italic;letter-spacing:-.022em;color:var(--lal);position:relative;display:inline-block;padding:0 .12em;text-decoration:none}
+.wm:before{content:"";position:absolute;left:-.04em;right:-.06em;top:26%;bottom:4%;background:linear-gradient(90deg,rgba(var(--mrgb),0) 0%,rgba(var(--mrgb),.92) 3%,rgba(var(--mrgb),.82) 55%,rgba(var(--mrgb),.95) 88%,rgba(var(--mrgb),0) 100%);transform:rotate(-.7deg)}
+.wm b{position:relative;font-weight:inherit}.wm i{font-style:normal}
+.top .tr{font:500 12px var(--mono);color:var(--faint)}.top .tr a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 28px 80px;display:grid;gap:16px}.wrap>*{min-width:0}
+.c{background:var(--card);border:0;border-radius:3px;box-shadow:none;padding:20px 24px}
+.search-card{background:#F4DEAC}.search-card h1{color:#22211E}
+#res{background:#FFFDF8}
+#cl{background:#EFE1CC}
+h1{font:700 26px/1.1 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:0 0 4px;color:var(--lal)}
+.sub{font:500 14.5px/1.45 var(--tt);color:var(--soft);margin:0 0 14px;max-width:86ch}.sub b{color:var(--ink);font-weight:600}
+form{display:flex;gap:8px}
+#q{flex:1;font:500 18px var(--tt);padding:11px 14px;border:0;border-radius:2px;background:#FFFDF8;color:var(--ink);min-width:0}
+#q.u{font:400 19px/1.4 var(--ur)}
+#q:focus{outline:2px solid #22211E}
+.btn{font:700 13.5px/1 var(--mono);border:0;background:#22211E;color:#FFFDF8;padding:0 18px;border-radius:2px;cursor:pointer}.btn:hover{background:#7E211C;color:#FDF8EF}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}.chips>span{font:500 12px var(--mono);color:var(--faint);margin-right:2px}
+.chip{font:500 12.5px/1 var(--mono);border:0;background:rgba(34,33,30,.10);border-radius:2px;padding:6px 10px;cursor:pointer;color:#22211E}
+.chip:hover,.chip.on{background:#22211E;color:#F4DEAC}
+.chip.u{padding:2px 10px 3px}.chip.u b{font:400 15px/1.5 var(--ur)}.chip small{font:500 11px var(--mono);color:var(--faint);margin-left:6px}.chip:hover small,.chip.on small{color:rgba(244,222,172,.75)}
+/* a select that sits in a row of chips and looks like one */
+select.chip{appearance:none;-webkit-appearance:none;padding:6px 24px 6px 10px;max-width:100%;line-height:1.1;
+ background:rgba(34,33,30,.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2322211E' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/9px}
+select.chip:hover{background-color:rgba(34,33,30,.18);color:#22211E}
+select.chip.on{color:#F4DEAC;background:#22211E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F4DEAC' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/9px}
+.chips .gap{width:8px}.chips .ours{font:400 12px/1.4 var(--mono);color:var(--faint);flex-basis:100%;margin:0}
+h2{font:650 16px/1.25 var(--ar);margin:0 0 2px}h2 em,.say em{font-style:normal;color:var(--lal)}em.u{font-family:var(--ur);font-weight:600}
+.note{font:400 12px/1.4 var(--mono);color:var(--faint);margin:0 0 10px}
+.say{font:500 19px/1.5 var(--tt);margin:0 0 16px;max-width:64ch}.say b{font-weight:600}.say .chip{vertical-align:2px;margin-left:6px}
+.two{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}.two>*{min-width:0}
+.hrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:2px}.hrow h2{margin:0}.hrow .chips{margin:0}
+#main{width:100%;display:block;cursor:pointer;user-select:none}
+#main text{font:500 11px var(--mono);fill:rgba(34,33,30,.55)}
+.key{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font:400 12px var(--mono);color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:1px;vertical-align:-1px;margin-right:5px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;row-gap:5px;align-items:center;font-size:13px}
+.bars>*{cursor:pointer}.bars .nm{font-weight:500;white-space:nowrap}.bars .v{font:500 12px var(--mono);font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.bars .b{height:14px;background:rgba(var(--irgb),.07);border-radius:1px;overflow:hidden}.bars .b i{display:block;height:100%;background:rgba(158,43,37,.45);border-radius:1px}
+.bars .on.nm{font-weight:700;color:var(--lal)}.bars .on.b i{background:var(--lal)}.bars .on.v{color:var(--lal);font-weight:700}
+.more{font:500 12px var(--mono);color:var(--soft);background:none;border:0;padding:6px 0 0;cursor:pointer;text-decoration:underline}
+.clipbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;align-items:center}.clipbar>span{font:500 12px var(--mono);color:var(--faint);margin-right:2px}
+/* the hits: no picture, the passage is the card */
+.hits{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}
+.hit{background:#FFFDF8;border-radius:2px;padding:12px 16px 13px;min-width:0}
+.hit .src{font:400 12px/1.4 var(--mono);color:var(--faint);display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between}
+.hit .src b{font:600 14px/1.3 var(--tt);color:var(--ink)}.hit .tu{font:600 15.5px/1.5 var(--ur);color:var(--ink)}
+.hit .src a{color:inherit;white-space:nowrap}.hit .src a:hover{color:var(--lal)}.hit .hd{align-items:baseline}.hit .src button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.hit .src button:hover{color:var(--ink)}
+.hit .qt{font-family:var(--ur);direction:rtl;text-align:right;font-size:16.5px;line-height:1.95;color:var(--ink);margin-top:5px;overflow-wrap:anywhere}
+.hit .qt.l{direction:ltr;text-align:left;font:400 13.5px/1.6 'Courier Prime',Courier,monospace}
+mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radius:2px}
+.msg{color:var(--soft);font:500 14px var(--tt);padding:8px 0;margin:0}
+.loadmore{margin-top:16px}.loadmore .btn{padding:10px 18px}
+/* what is held, shown before a search */
+.held{columns:2;column-gap:34px}
+.held h3{font:650 13.5px/1.3 var(--ar);margin:0 0 4px}
+.held button{display:flex;justify-content:space-between;gap:10px;width:100%;font:500 13px/1.3 var(--tt);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--hair);padding:5px 0;cursor:pointer;text-align:left}
+.held button span{font:400 12px var(--mono);color:var(--faint);white-space:nowrap}.held button:hover{color:var(--lal)}
+.foot{font-size:12px;color:var(--faint);max-width:90ch}.foot a{color:inherit}.foot .u{font:400 14px/1 var(--ur)}
+#tt{position:fixed;z-index:90;background:#1F1D1B;color:#F4EFE6;font:12.5px/1.45 var(--t);padding:7px 10px;border-radius:3px;display:none;pointer-events:none;white-space:pre-line;max-width:320px}
+.hide{display:none!important}
+@media (max-width:900px){.two{grid-template-columns:1fr;gap:24px}}
+@media (max-width:720px){.hits{grid-template-columns:1fr}}
+@media (max-width:640px){.top{padding:16px 14px 0}.wrap{padding:14px 12px 60px;gap:12px}.c{padding:16px 14px}h1{font-size:22px}.say{font-size:17px}.held{columns:1}
+ .btn{padding:0 14px}#q.u{font-size:18px}.hit{padding:11px 12px 12px}.hit .qt{font-size:16px}}
+</style></head><body>
+<header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr">Explore / Urdu books · <a href="sheet.html?d=urdu-books">about this data</a></span></header><script src="site.js"></script>
+<div class="wrap">
+  <section class="c search-card">
+    <h1 id="h1">Search the pages of Urdu books</h1>
+    <p class="sub" id="sub">Search inside Urdu books of essays and criticism, fiction, poetry, history, and dictionaries, and books on Ghalib and Iqbal.</p>
+    <form id="f"><input id="q" class="u" dir="rtl" lang="ur" autocomplete="off" spellcheck="false" placeholder="دیوان غالب" aria-label="Search words, in Urdu"><button class="btn">Search</button></form>
+    <div class="chips" id="presets"><span>Try</span></div>
+    <div class="chips" id="scope"><span>Search in</span></div>
+    <div class="chips" id="years"><span>Years</span>
+      <select class="chip" id="y0" aria-label="First year"></select><span>to</span><select class="chip" id="y1" aria-label="Last year"></select>
+      <button type="button" class="chip hide" id="yall">All years</button></div>
+  </section>
+
+  <section class="c hide" id="res">
+    <p class="say" id="say"></p>
+    <div class="two" id="two">
+      <div><div class="hrow"><h2 id="y-h">Matching pages by decade</h2><div class="chips" id="view"><button type="button" class="chip" data-v="rate">Per 1,000 pages</button><button type="button" class="chip" data-v="count">Page count</button></div></div>
+        <p class="note" id="y-n"></p><svg id="main" height="200"></svg>
+        <div class="key" id="key"></div><p class="note" id="y-u" style="margin:8px 0 0"></p></div>
+      <div><h2>By topic</h2><p class="note" id="b-n"></p><div class="bars" id="bars"></div><p class="note" id="b-s" style="margin-top:10px"></p></div>
+    </div>
+  </section>
+
+  <section class="c" id="cl">
+    <h2 id="cl-h"></h2><p class="note" id="cl-n"></p>
+    <div class="clipbar hide" id="cl-s"><span>Order</span><button class="chip" data-s="mix">Across books</button><button class="chip" data-s="new">Newest first</button><button class="chip" data-s="old">Oldest first</button></div>
+    <div class="clipbar hide" id="cl-b"><button class="chip" id="back">Back to all books</button></div>
+    <div class="hits" id="hits"></div>
+    <div class="held hide" id="held"></div>
+    <div class="loadmore hide" id="lm"><button class="btn" id="lm-b">Show more pages</button></div>
+  </section>
+
+  <p class="foot" id="foot">Counts are by page: a page counts once however often the word is on it. A phrase must stand on one page, so words that run over a page turn are missed. The text was read off the page by software. Many words in older Urdu printing are misread or run together, so a count comes out lower than the true figure and some passages read roughly. Spellings are matched together where only the letter form differs: Arabic and Urdu forms of ye, kaf and he, the hamza forms (<span class="u" lang="ur">لئے</span> and <span class="u" lang="ur">لیے</span>), and words with or without zabar, zer and pesh. <span class="u" lang="ur">آ</span> and <span class="u" lang="ur">ا</span> are kept apart. A book's topic comes from the first subject label in the library's record, which we grouped into ten topics. Years are as the library recorded them, and some are the year of a reprint. A decade or a topic with fewer than 1,000 pages held gets no share. Page numbers count from the first page of the book as it is kept, cover included, and can differ from the printed number. Each book opens on the Internet Archive, where the Ibteda Digitization Project shared it. <a href="sheet.html?d=urdu-books">See the data sheet for known gaps.</a></p>
+</div>
+<div id="tt"></div>
+<script>
+const API='https://api.semicolon.pk/books/',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],tt=$('#tt');
+const AR=/[؀-ۿ]/,LAT=/[a-z]/i;
+// example words with a plain English gloss
+const EX=[['غالب','Ghalib'],['اقبال','Iqbal'],['غزل','ghazal'],['مشاعرہ','poetry gathering'],['افسانہ','short story'],['تنقید','criticism'],['ترقی پسند','progressive'],['تصوف','Sufism'],['انقلاب','revolution'],['داستان','tale'],['دہلی','Delhi'],['لکھنؤ','Lucknow'],['دیوان غالب','Divan of Ghalib']];
+const MIND=1000,MINT=1000,PAGE=20;   // a decade, or a topic, needs this many pages held to get a share; hits per request
+let M=null,TI={},S={q:'',topic:'',y0:null,y1:null,sort:'mix',view:'rate',book:'',T:null},seq=0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=n=>Number(n).toLocaleString('en-US');
+const J=u=>fetch(API+u).then(r=>r.json());
+function tip(t,x,y){tt.textContent=t;tt.style.display='block';tt.style.left=Math.max(8,Math.min(x+14,innerWidth-tt.offsetWidth-8))+'px';tt.style.top=(y+16)+'px'}
+function untip(){tt.style.display='none'}
+// "27 in 1,000": easier to read than a percentage
+function rate(x){if(x==null)return '';const v=x*1000;return (v>=10?N(Math.round(v)):v>=.1?v.toFixed(1).replace(/\.0$/,''):v>0?'under 0.1':'0')+' in 1,000'}
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+const pl=(n,w)=>N(n)+' '+w+(n===1?'':'s');
+const allY=()=>S.y0==null;                                                            // no year range chosen: every book, with or without a year
+const Y0=()=>S.y0==null?M.years[0]:S.y0,Y1=()=>S.y1==null?M.years[1]:S.y1;
+const scopeT=()=>S.topic?[S.topic]:M.topics.map(t=>t[0]);
+const den=(t,y)=>((M.den[t]||{})[y]||[0,0]);                                          // [pages, books] held of a topic in a year; year 0 is "no recorded year"
+const denD=(d,k=0)=>{let a=0;scopeT().forEach(t=>{for(let y=d;y<d+10;y++)a+=den(t,y)[k]});return a};   // held in a decade, for the chosen topic
+const denT=t=>{let a=0;if(allY())Object.values(M.den[t]||{}).forEach(v=>a+=v[0]);else for(let y=S.y0;y<=S.y1;y++)a+=den(t,y)[0];return a};  // held of a topic, for the chosen years
+const qparts=()=>S.q.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+const qtag=()=>qparts().map(t=>`<bdi><em class="${AR.test(t)?'u':''}">${esc(t)}</em></bdi>`).join(' or ');
+const scopeSay=()=>S.topic?` under <b>${esc(TI[S.topic][1])}</b>`:'';
+const yearSay=()=>allY()?'':S.y0===S.y1?` dated <b>${S.y0}</b>`:` dated <b>${S.y0} to ${S.y1}</b>`;
+const filtered=()=>S.topic||!allY();
+const plain=s=>s.replace(/<\/?b>/g,'');
+
+function state(){const u=new URL(location);['q','topic','y0','y1','sort','view','book'].forEach(k=>u.searchParams.delete(k));
+ if(S.q)u.searchParams.set('q',S.q);if(S.topic)u.searchParams.set('topic',S.topic);
+ if(!allY()){u.searchParams.set('y0',S.y0);u.searchParams.set('y1',S.y1)}if(S.sort!=='mix')u.searchParams.set('sort',S.sort);if(S.view!=='rate')u.searchParams.set('view',S.view);
+ if(S.book&&S.q)u.searchParams.set('book',S.book);history.replaceState(null,'',u)}
+const qs=off=>`search?q=${encodeURIComponent(S.q)}`+(S.topic?`&topic=${S.topic}`:'')+(allY()?'':`&y0=${S.y0}&y1=${S.y1}`)+`&sort=${S.sort}&offset=${off}&limit=${PAGE}`;
+const bqs=off=>`book?id=${encodeURIComponent(S.book)}&q=${encodeURIComponent(S.q)}&offset=${off}&limit=${PAGE}`;
+
+// the controls show the state
+function controls(){
+ $$('#scope .chip[data-t]').forEach(c=>c.classList.toggle('on',c.dataset.t===S.topic));
+ $('#y0').value=Y0();$('#y1').value=Y1();$('#y0').classList.toggle('on',!allY());$('#y1').classList.toggle('on',!allY());$('#yall').classList.toggle('hide',allY());
+ $$('#view .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===S.view));
+ $$('#cl-s .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===S.sort));
+ $$('#presets .chip').forEach(c=>c.classList.toggle('on',c.dataset.q===S.q));
+ const v=$('#q').value;$('#q').dir=!v||AR.test(v)?'rtl':'ltr';$('#q').classList.toggle('u',!v||AR.test(v));
+}
+// any change of what is searched runs the search again; with no words yet it only shows what is held
+function go(){S.book='';controls();if(S.q)search(S.q);else{state();wall()}}
+
+async function search(raw,keepBook){
+ raw=(raw||'').trim();if(!raw){S.q='';return go()}
+ if(!keepBook)S.book='';
+ S.q=raw;$('#q').value=raw;controls();state();
+ const my=++seq;$('#held').classList.add('hide');$('#cl-n').textContent='Searching…';
+ let T;try{T=await J(qs(0))}catch(e){T={error:'down'}}
+ if(my!==seq)return;
+ $('#res').classList.remove('hide');
+ if(T.error){S.T=null;$('#two').classList.add('hide');
+  $('#say').textContent=T.error==='empty'?'Enter at least one letter or digit.':/too/.test(T.error)?`That search is too long. Use at most ${M.limits.q} characters, ${M.limits.phrases} phrases separated by commas, and ${M.limits.words} words in a phrase.`:T.error==='timeout'||T.error==='busy'?'That search took too long. Try a rarer word or a shorter phrase.':'Search didn\'t respond. Try again in a moment.';
+  $('#cl').classList.add('hide');$('#hits').innerHTML='';return}
+ S.T=T;draw();
+ if(S.book&&T.pages)openBook(S.book);else{S.book='';hits(T,false)}
+}
+
+function draw(){
+ const T=S.T,d0=Math.floor(M.years[0]/10)*10,d1=Math.floor(M.years[1]/10)*10,ds=[];for(let d=d0;d<=d1;d+=10)ds.push(d);
+ const dAll=scopeT().reduce((a,t)=>a+denT(t),0);
+ if(!T.pages){
+  const any=T.by_year.length||T.by_topic.length||T.undated[0];
+  $('#say').innerHTML=`No pages match ${qtag()}${filtered()?` in books${scopeSay()}${yearSay()}`:''}.`+(filtered()&&any?` <button type="button" class="chip" id="wide">Search all topics and years</button>`:` Check the spelling, or try a shorter phrase.`)+(!AR.test(S.q)&&LAT.test(S.q)?' Most of the books are in Urdu, so type the word in Urdu.':'');
+  const w=$('#wide');if(w)w.onclick=()=>{S.topic='';S.y0=S.y1=null;go()};
+  if(!any){$('#two').classList.add('hide');return}}
+ else{
+  // one plain sentence first
+  let say=`${qtag()} appears on <b>${pl(T.pages,'page')}</b> in <b>${pl(T.books,'book')}</b>${scopeSay()}${yearSay()}. That is ${rate(T.pages/dAll)} of the ${N(dAll)} pages held there.`;
+  if(!S.topic){const top=T.by_topic.map(r=>({t:r[0],r:denT(r[0])>=MINT?r[1]/denT(r[0]):null})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r);
+   if(top.length>1&&top[0].r>=top[1].r*1.15)say+=` By share of pages it is most frequent in <b>${esc(TI[top[0].t][1])}</b> (${rate(top[0].r)}).`}
+  $('#say').innerHTML=say}
+ $('#two').classList.remove('hide');
+
+ // pages by decade, as bars
+ const by={};T.by_decade.forEach(r=>by[r[0]]=r);
+ const isR=S.view==='rate',val=d=>{const n=(by[d]||[0,0,0])[1];if(!isR)return n;const h=denD(d);return h>=MIND?n/h:null};
+ const vals=ds.map(val),mx=Math.max(isR?1e-6:1,...vals.filter(v=>v!=null));
+ const svg=$('#main'),W=svg.clientWidth||640,H=200,L=4,R=4,Tp=20,B=22,bw=(W-L-R)/ds.length,gap=bw>9?3:1;
+ let st=nice(mx/2.2);if(!isR)st=Math.max(1,Math.round(st));const top=Math.max(mx*1.14,st*1.04),x=k=>L+k*bw,yv=v=>Tp+(H-Tp-B)*(1-v/top);
+ const inSel=d=>allY()||(d+9>=S.y0&&d<=S.y1),isOne=d=>!allY()&&S.y0===Math.max(d,M.years[0])&&S.y1===Math.min(d+9,M.years[1]);
+ let h='';
+ [0,1,2].forEach(k=>{const v=st*k;if(v>top)return;h+=`<line x1="${L}" x2="${W-R}" y1="${yv(v)}" y2="${yv(v)}" stroke="rgba(43,42,39,${k?.09:.3})"/>`;if(k)h+=`<text x="${L+2}" y="${yv(v)-4}">${isR?rate(v):N(v)} pages</text>`});
+ const step=bw>=36?10:bw*2>=36?20:50;
+ ds.forEach((d,k)=>{const sel=inSel(d),v=vals[k];
+  if(d%step===0)h+=`<text x="${x(k)+bw/2}" y="${H-6}" text-anchor="middle">${d}s</text>`;
+  if(v==null){if(denD(d)>0)h+=`<rect x="${x(k)+gap/2}" y="${yv(0)-4}" width="${bw-gap}" height="4" fill="rgba(34,33,30,${sel?.22:.1})"/>`;return}
+  if(v>0)h+=`<rect x="${(x(k)+gap/2).toFixed(1)}" y="${yv(v).toFixed(1)}" width="${(bw-gap).toFixed(1)}" height="${Math.max(1.5,yv(0)-yv(v)).toFixed(1)}" fill="rgba(158,43,37,${sel?.85:.25})"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+ const at=e=>{const r=svg.getBoundingClientRect();return Math.max(0,Math.min(ds.length-1,Math.floor(((e.clientX-r.left)/r.width*W-L)/bw)))};
+ svg.onmousemove=e=>{const d=ds[at(e)],[,n,nb]=by[d]||[d,0,0],hp=denD(d),hb=denD(d,1);
+  tip(`${d}s\n`+(hp?`${N(n)} of ${N(hp)} pages match`+(hp>=MIND?` (${rate(n/hp)})`:'')+`\nin ${N(nb)} of ${pl(hb,'book')} held`+(hp<MIND?'\nToo few pages held to give a share.':'')+(n?(isOne(d)?'\nClick to go back to all years.':'\nClick to see pages from this decade.'):''):'No books held from this decade.'),e.clientX,e.clientY)};
+ svg.onmouseleave=untip;
+ svg.onclick=e=>{const d=ds[at(e)];if(isOne(d)){S.y0=S.y1=null}else{if(!(by[d]||[0,0])[1])return;S.y0=Math.max(d,M.years[0]);S.y1=Math.min(d+9,M.years[1])}untip();go()};
+ $('#y-h').innerHTML=`Pages with ${qtag()} by decade`;
+ $('#y-n').textContent=(isR?'Each bar is one decade: the share of the pages held from that decade that match.':'Each bar is one decade: the number of matching pages. More books are held from the 1940s to the 1990s, so those bars are taller.')+' Click a decade to see its pages.';
+ $('#key').innerHTML=(isR&&ds.some((d,k)=>vals[k]==null&&denD(d)>0)?`<span><i style="background:rgba(34,33,30,.22);height:4px;vertical-align:1px"></i>fewer than ${N(MIND)} pages held, no share</span>`:'')+(allY()?'':`<span><i style="background:rgba(158,43,37,.25)"></i>outside the chosen years</span>`);
+ const u=T.undated[0];
+ $('#y-u').textContent=u?`${pl(u,'matching page')} ${u===1?'is':'are'} in books with no recorded year, so ${u===1?'it is':'they are'} not on this chart.`:'';
+
+ // topics as bars
+ const rows=T.by_topic.map(r=>{const h=denT(r[0]);return{t:r[0],n:r[1],nb:r[2],d:h,r:h?r[1]/h:0}});
+ const list=isR?rows.filter(x=>x.d>=MINT).sort((a,b)=>b.r-a.r):rows.sort((a,b)=>b.n-a.n);
+ const small=isR?rows.filter(x=>x.d<MINT):[],bm=Math.max(1e-9,...list.map(x=>isR?x.r:x.n));
+ $('#bars').innerHTML=list.map(x=>{const on=S.topic===x.t?' on':'';return `<span class="nm${on}" data-t="${x.t}">${esc(TI[x.t][1])}</span><span class="b${on}" data-t="${x.t}"><i style="width:${(100*(isR?x.r:x.n)/bm).toFixed(1)}%"></i></span><span class="v${on}" data-t="${x.t}">${isR?rate(x.r):N(x.n)}</span>`}).join('')||'<span class="msg" style="grid-column:1/-1;cursor:default">No topic has matching pages in these years.</span>';
+ $('#b-n').textContent=(isR?'Share of each topic\'s pages that match':'Matching pages in each topic')+(allY()?'':S.y0===S.y1?`, in ${S.y0}`:`, ${S.y0} to ${S.y1}`)+'. Click a topic to search only in it.';
+ $('#b-s').textContent=small.length?`Too few pages held to give a share: ${small.map(x=>`${TI[x.t][1]} (${pl(x.n,'matching page')})`).join(', ')}.`:'';
+ $$('#bars>[data-t]').forEach(el=>{const x=rows.find(y=>y.t===el.dataset.t);
+  el.onmousemove=e=>tip(`${TI[x.t][1]}\n${N(x.n)} of ${N(x.d)} pages match (${rate(x.r)})\nin ${pl(x.nb,'book')}`+(S.topic===x.t?'\nClick to search every topic again.':'\nClick to search only this topic.'),e.clientX,e.clientY);el.onmouseleave=untip;
+  el.onclick=()=>{S.topic=S.topic===x.t?'':x.t;untip();go()}});
+}
+
+// one hit: the book it is from, the page, the passage, and the way to the book itself
+function card(h,inBook){
+ const body=h.snip.map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join(''),txt=h.snip.join(''),ur=AR.test(txt);
+ const by=[h.author,h.year||'year not recorded',h.topic_name].filter(Boolean).map(esc).join(' · ');
+ return `<div class="hit"><div class="src hd"><b>${esc(h.title)}</b>${h.title_ur?`<span class="tu" lang="ur" dir="rtl">${esc(h.title_ur)}</span>`:''}</div>`+
+  `<div class="src"><span>${by}</span><span>page ${N(h.page)} of ${N(h.of)}</span></div>`+
+  `<div class="qt${ur?'':' l'}" lang="${ur?'ur':'en'}">${h.cut[0]?'… ':''}${body}${h.cut[1]?' …':''}</div>`+
+  `<div class="src" style="margin-top:6px"><span>${inBook?'':h.n>1?`<button type="button" data-b="${esc(h.book)}">${N(h.n)} matching pages in this book</button>`:'The only matching page in this book'}</span><a href="${esc(h.page_url||h.url)}" target="_blank" rel="noopener">Open the book ↗</a></div></div>`;
+}
+function more(next,inBook){
+ $('#lm-b').onclick=async()=>{const my=seq,shown=$$('#hits .hit').length;$('#lm-b').disabled=true;let R;try{R=await J(next(shown))}catch(e){R={error:1}}$('#lm-b').disabled=false;if(my!==seq)return;if(R.error){$('#lm').classList.add('hide');return}
+  inBook?bookHits(R,true):hits(R,true)};
+}
+function hits(T,add){
+ $('#held').classList.add('hide');$('#cl').classList.toggle('hide',!T.pages);$('#cl-s').classList.toggle('hide',!T.pages);$('#cl-b').classList.add('hide');
+ $('#cl-h').innerHTML=T.pages?`Pages with ${qtag()}`+(filtered()?` in books${plain(scopeSay())}${plain(yearSay())}`:''):'';
+ if(!add)$('#hits').innerHTML='';
+ $('#hits').insertAdjacentHTML('beforeend',T.hits.map(h=>card(h,false)).join(''));
+ $$('#hits button[data-b]').forEach(b=>b.onclick=()=>openBook(b.dataset.b,true));
+ const shown=$$('#hits .hit').length;
+ $('#cl-n').textContent=T.pages?`Showing ${N(shown)} of ${pl(T.pages,'matching page')}. `+(S.sort==='mix'?'One page from each book comes first, so the list starts wide.':S.sort==='new'?'Newest books first. Books with no recorded year come last.':'Oldest books first. Books with no recorded year come last.')+' Each passage is cut to about 30 words around the first match on the page.':'';
+ $('#lm').classList.toggle('hide',!T.more);more(qs,false);
+}
+// the matching pages of one book, in page order
+async function openBook(id,scroll){
+ S.book=id;state();const my=++seq;$('#cl-n').textContent='Searching…';
+ let B;try{B=await J(bqs(0))}catch(e){B={error:1}}
+ if(my!==seq)return;
+ if(B.error||!B.matching){S.book='';state();if(S.T)hits(S.T,false);return}
+ bookHits(B,false);if(scroll)$('#cl').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function bookHits(B,add){
+ $('#held').classList.add('hide');$('#cl').classList.remove('hide');$('#cl-s').classList.add('hide');$('#cl-b').classList.remove('hide');
+ $('#cl-h').innerHTML=`Pages with ${qtag()} in ${esc(B.title)}`;
+ if(!add)$('#hits').innerHTML='';
+ $('#hits').insertAdjacentHTML('beforeend',B.hits.map(h=>card(h,true)).join(''));
+ $('#cl-n').textContent=`Showing ${N($$('#hits .hit').length)} of ${pl(B.matching,'matching page')} in this book, in page order.`;
+ $('#lm').classList.toggle('hide',!B.more);more(bqs,true);
+}
+
+// before any search: what is held, by topic
+function wall(){
+ ++seq;S.T=null;$('#res').classList.add('hide');$('#cl').classList.remove('hide');$('#cl-s').classList.add('hide');$('#cl-b').classList.add('hide');$('#lm').classList.add('hide');$('#hits').innerHTML='';
+ $('#cl-h').textContent=`The books, by topic`;$('#cl-n').textContent='Type an Urdu word above to search them all, or click a topic to search only in it.';
+ $('#held').innerHTML=M.topics.map(t=>{const ys=Object.keys(M.den[t[0]]||{}).map(Number).filter(y=>y>0),a=Math.min(...ys),b=Math.max(...ys);
+  return `<button type="button" data-t="${t[0]}">${esc(t[1])}<span>${pl(t[2],'book')}${ys.length?' · '+(a===b?a:a+' to '+b):''}</span></button>`}).join('');
+ $('#held').classList.remove('hide');
+ $$('#held button').forEach(b=>b.onclick=()=>{S.topic=b.dataset.t;controls();state();$('#q').focus();scrollTo({top:0,behavior:'smooth'})});
+}
+
+(async()=>{
+ try{M=await J('meta');if(!M.topics)throw 0}catch(e){$('#cl-h').textContent='';$('#hits').innerHTML='<p class="msg">Can\'t reach the search service right now.</p>';return}
+ M.topics.forEach(t=>TI[t[0]]=t);
+ $('#h1').textContent=`Search ${N(M.pages>=10000?Math.round(M.pages/1000)*1000:M.pages)} pages of Urdu books`;
+ $('#sub').innerHTML=`Search inside <b>${N(M.books)} Urdu books</b> of essays and criticism, fiction, poetry, history, and dictionaries, and books on Ghalib and Iqbal, published from ${M.years[0]} to ${M.years[1]}. Type a word or a phrase in Urdu. Separate other spellings with commas to count them together.`;
+ $('#presets').insertAdjacentHTML('beforeend',EX.map(e=>`<button type="button" class="chip u" data-q="${e[0]}"><b dir="rtl">${e[0]}</b><small>${e[1]}</small></button>`).join(''));
+ $$('#presets .chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
+ $('#scope').insertAdjacentHTML('beforeend',`<button type="button" class="chip" data-t="">All topics</button>`+M.topics.map(t=>`<button type="button" class="chip" data-t="${t[0]}" title="${pl(t[2],'book')}">${esc(t[1])}</button>`).join(''));
+ $$('#scope .chip[data-t]').forEach(c=>c.onclick=()=>{S.topic=c.dataset.t;go()});
+ let o='';for(let y=M.years[0];y<=M.years[1];y++)o+=`<option>${y}</option>`;$('#y0').innerHTML=o;$('#y1').innerHTML=o;
+ $('#y0').onchange=e=>{const b=Y1();S.y0=+e.target.value;S.y1=Math.max(b,S.y0);go()};$('#y1').onchange=e=>{const a=Y0();S.y1=+e.target.value;S.y0=Math.min(a,S.y1);go()};
+ $('#yall').onclick=()=>{S.y0=S.y1=null;go()};
+ $$('#view .chip').forEach(c=>c.onclick=()=>{S.view=c.dataset.v;controls();state();if(S.T)draw()});
+ $$('#cl-s .chip').forEach(c=>c.onclick=()=>{if(S.sort===c.dataset.s)return;S.sort=c.dataset.s;go()});
+ $('#back').onclick=()=>{S.book='';state();++seq;if(S.T)hits(S.T,false)};
+ $('#f').onsubmit=e=>{e.preventDefault();search($('#q').value)};
+ $('#q').oninput=()=>{const v=$('#q').value;$('#q').dir=!v||AR.test(v)?'rtl':'ltr';$('#q').classList.toggle('u',!v||AR.test(v))};
+ // a link from another page can carry the search: ?q= and, if wanted, &topic=, &y0= &y1=
+ const Q=new URLSearchParams(location.search),yr=k=>{const v=parseInt(Q.get(k),10);return v>=M.years[0]&&v<=M.years[1]?v:null};
+ const tq=(Q.get('topic')||'').trim().toLowerCase(),tf=M.topics.find(t=>t[0]===tq||t[1].toLowerCase()===tq);if(tf)S.topic=tf[0];
+ if(yr('y0')!=null||yr('y1')!=null){S.y0=yr('y0')==null?M.years[0]:yr('y0');S.y1=yr('y1')==null?M.years[1]:yr('y1');if(S.y0>S.y1)[S.y0,S.y1]=[S.y1,S.y0]}
+ if(['new','old'].includes(Q.get('sort')))S.sort=Q.get('sort');if(Q.get('view')==='count')S.view='count';
+ $('#q').value=Q.get('q')||'';S.q=(Q.get('q')||'').trim();
+ if(S.q&&Q.get('book')){S.book=Q.get('book');controls();search(S.q,true)}else go();
+ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.T)draw()},150)});
+})();
+</script></body></html>

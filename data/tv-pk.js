@@ -1,45 +1,27 @@
 // One data sheet. Every fact here comes from the dataset cards, their METHODS.md, the build note, the findings page, and queries made on 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "tv-pk",
  "kind": "Raw data",
  "family": "TV news",
- "title": "TV news from all Pakistani channels",
+ "title": "Pakistani TV news",
+ "lead": "<b>506,000 videos</b>",
  "facts": [
-  "<b>506,000 videos</b> (55,500 hours of speech) from <span data-tip=\"Geo News, ARY News, Dunya News, BOL News, Aaj News, Express News, 24 News HD, HUM News, Samaa TV, and PTV News.&#10;&#10;2.38M YouTube uploads are catalogued in a companion videos table; these 506,000 are the ones with transcripts.\" tabindex=\"0\">ten Pakistani news channels</span>",
-  "Spans <b>May 2024 to May 2026</b>, steady from July 2024 to January 2026",
-  "Transcribed from <b>YouTube</b> with <span data-tip=\"Whisper large-v3 via faster-whisper, with the language set by the pipeline rather than detected per video. pyannote assigned speaker turns.&#10;&#10;Channel listings came from YouTube on 20 Oct 2026, topped up by a daily capture until YouTube blocked downloads on 24 Nov 2026.\" tabindex=\"0\"><b>Whisper large-v3</b></span>, with speaker turns from <b>pyannote</b>",
-  "Each row is one <b>speech segment</b>: timestamps, <b>speaker label</b>, and <span data-tip=\"Raw Whisper output, uncleaned. 54.1M segments in all, median 3.4 seconds and 55 characters each.&#10;&#10;Titles, dates, and durations sit in a separate videos table, and 490,000 transcribed videos also have English translations in a derived table.\" tabindex=\"0\"><b>raw Urdu text</b></span>",
-  "Spoken <b>Urdu</b> across all ten channels, though <b>15,000 videos</b> were decoded in Hindi script",
-  "Nine of the ten account for <span data-tip=\"Share of news-channel viewing on TV sets, FY 2023-24: Geo 24.5%, ARY 15.8%, Dunya 9.6%, Samaa 7.0%, Hum News 5.5%, Express 5.4%, 24 News 2.9%, Bol 2.4%, Aaj 2.3%. PTV News is not listed separately.&#10;&#10;Medialogic panel data (urban cable and satellite homes), published by Aurora and Gallup Pakistan, May 2025.\" tabindex=\"0\"><b>75% of TV news viewing</b></span>, and their uploads total <span data-tip=\"Sum of the view counts YouTube listed on 20 Oct 2026, across the 2.34M listed videos with view counts. Geo News 11.2B, Samaa TV 8.5B, ARY News 7.0B, Dunya News 5.7B, 24 News HD 4.5B, BOL News 4.1B, Express News 2.4B, HUM News 0.9B, Aaj News 0.7B, PTV News 0.04B.&#10;&#10;The 506,000 transcribed videos account for 6.0B of these views.\" tabindex=\"0\"><b>45 billion YouTube views</b></span>"
+  "<b>TV news</b> here means the videos that <span data-tip=\"Geo News, ARY News, Dunya News, BOL News, Aaj News, Express News, 24 News HD, HUM News, Samaa TV and PTV News.&#10;&#10;Videos on Aaj News average 3.8 minutes of speech. On PTV News they average 30 minutes.\" tabindex=\"0\">ten Pakistani news channels</span> post on their YouTube channels, from short breaking-news clips to full bulletins",
+  "The speech is predominantly in <b>Urdu</b>",
+  "Nine of the ten account for <span data-tip=\"Share of news-channel viewing on TV sets, financial year 2023-24: Geo 24.5%, ARY 15.8%, Dunya 9.6%, Samaa 7.0%, Hum News 5.5%, Express 5.4%, 24 News 2.9%, Bol 2.4%, Aaj 2.3%. PTV News is not listed separately.&#10;&#10;Measured by Medialogic on a panel of urban cable and satellite homes. Published by Aurora and Gallup Pakistan, May 2025.\" tabindex=\"0\"><b>75% of TV news viewing</b></span>, and the ten channels together had <span data-tip=\"The views YouTube showed in October 2026 for the 2.34 million videos these channels list: Geo News 11.2 billion, Samaa TV 8.5 billion, ARY News 7.0 billion, Dunya News 5.7 billion, 24 News HD 4.5 billion, BOL News 4.1 billion, Express News 2.4 billion, HUM News 0.9 billion, Aaj News 0.7 billion, PTV News 0.04 billion.&#10;&#10;The 506,000 videos we hold account for 6.0 billion of these views.\" tabindex=\"0\"><b>45 billion views on YouTube</b></span> by October 2026",
+  "Spans <b>May 2024 to May 2026</b>, with <span data-tip=\"Nine channels stop in January or February 2026. Only PTV News runs on to May 2026. Samaa TV starts on 24 August 2025.\" tabindex=\"0\">most videos from July 2024 to January 2026</span>",
+  "We have the words spoken in <b>506,000 videos</b> (55,500 hours of speech), <span data-tip=\"The text was written out from the sound by speech-recognition software. There are 54.1 million lines of speech, and half of them are 3.4 seconds or shorter. Each line carries the channel, the date, the time it was said in the video and a speaker label.\" tabindex=\"0\">written out as text</span>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Search the transcripts and see trends by channel.",
-   "primary": true,
-   "href": "explore.html"
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. Raw transcripts stay internal."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Transcribed videos by channel",
+  "label": "Videos by channel and month",
   "firstMonth": "2024-05",
   "unit": "transcribed videos",
   "series": [
    {
     "name": "Geo News",
-    "tip": "8,289 hours of speech. Excludes 2,828 undated transcribed videos not plotted by month.",
+    "tip": "8,289 hours of speech. Another 2,828 videos have no date and are not plotted.",
     "total": 74143,
     "span": "2024 to 2026",
     "counts": [
@@ -72,7 +54,7 @@ window.SHEET = {
    },
    {
     "name": "ARY News",
-    "tip": "7,703 hours of speech across 70,884 dated videos.",
+    "tip": "7,703 hours of speech.",
     "total": 70884,
     "span": "2024 to 2026",
     "counts": [
@@ -105,7 +87,7 @@ window.SHEET = {
    },
    {
     "name": "Dunya News",
-    "tip": "7,518 hours of speech. Excludes 171 undated videos. Roughly 1.25% of downloads grabbed YouTube's AI-dubbed audio track.",
+    "tip": "7,518 hours of speech. Another 171 videos have no date and are not plotted.",
     "total": 69948,
     "span": "2024 to 2026",
     "counts": [
@@ -138,7 +120,7 @@ window.SHEET = {
    },
    {
     "name": "BOL News",
-    "tip": "5,637 hours of speech. Excludes 81 undated videos; 54 videos were decoded in Hindi script.",
+    "tip": "5,637 hours of speech. Another 81 videos have no date and are not plotted.",
     "total": 66162,
     "span": "2024 to 2026",
     "counts": [
@@ -171,7 +153,7 @@ window.SHEET = {
    },
    {
     "name": "Aaj News",
-    "tip": "4,017 hours of speech; short clips averaging 3.8 minutes.",
+    "tip": "4,017 hours of speech. Its videos are short, averaging 3.8 minutes.",
     "total": 63813,
     "span": "2024 to 2026",
     "counts": [
@@ -204,7 +186,7 @@ window.SHEET = {
    },
    {
     "name": "Express News",
-    "tip": "7,023 hours of speech. Excludes 66 undated videos.",
+    "tip": "7,023 hours of speech. Another 66 videos have no date and are not plotted.",
     "total": 62031,
     "span": "2024 to 2026",
     "counts": [
@@ -237,7 +219,7 @@ window.SHEET = {
    },
    {
     "name": "24 News HD",
-    "tip": "4,724 hours of speech, but 14,951 videos (43%) were decoded in Hindi script.",
+    "tip": "4,724 hours of speech. 14,951 of its videos (43%) are written out in Hindi letters instead of Urdu.",
     "total": 34839,
     "span": "2024 to 2026",
     "counts": [
@@ -303,7 +285,7 @@ window.SHEET = {
    },
    {
     "name": "Samaa TV",
-    "tip": "2,601 hours of speech. Coverage starts late, on 24 Aug 2025.",
+    "tip": "2,601 hours of speech. Starts on 24 August 2025.",
     "total": 18066,
     "span": "2025 to 2026",
     "counts": [
@@ -336,7 +318,7 @@ window.SHEET = {
    },
    {
     "name": "PTV News",
-    "tip": "4,539 hours of speech. Fewer uploads, but videos average 30 minutes each.",
+    "tip": "4,539 hours of speech. Fewer videos, but they average 30 minutes each.",
     "total": 9135,
     "span": "2024 to 2026",
     "counts": [
@@ -369,44 +351,8 @@ window.SHEET = {
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "Yes, slowly",
-   "tip": "Snapshot from 30 Nov 2026. New videos arrive slowly since YouTube began blocking downloads on 24 Nov 2026."
-  },
-  {
-   "label": "Collected",
-   "value": "Not recorded",
-   "tip": "We didn't log when the bulk of the videos were downloaded. We do know the channel listings were pulled on 20 Oct 2026, followed by a daily capture of new uploads until YouTube blocked downloads on 24 Nov 2026."
-  },
-  {
-   "label": "Audited against audio",
-   "value": "Partly",
-   "tip": "We checked 200 segments against their source transcript files and all matched, but we haven't measured Urdu transcription accuracy against the original audio."
-  },
-  {
-   "label": "Latest transcript",
-   "value": "May 2026",
-   "tip": "Newest transcribed upload is dated 5 May 2026 on PTV News. The other nine channels stop in January or February 2026; 27,000 later uploads from Oct to Nov 2026 were listed but never transcribed."
-  },
-  {
-   "label": "Cleaned and processed",
-   "value": "Yes",
-   "tip": "Story units, agenda topics, frames, stance, and English translations live in separate derived tables."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Publicly shareable",
-   "value": "Yes",
-   "tip": "For research. Email hello@semicolon.pk."
-  }
- ],
  "samples": {
-  "label": "Sample broadcasts",
+  "label": "Sample videos",
   "items": [
    {
     "picture": "img/tv-pk/aaj.jpg",
@@ -414,7 +360,7 @@ window.SHEET = {
     "excerpt": "بھارت کے خاص طور پر جو عثمانی جو ان کے مفادات ہیں ان کو بھی نشانہ بنایا جائے گا پھر معاملہ جو ہے وہ ایک ایسی ایک ایسی لارڈ سکیل وار ہوگی",
     "source": "Aaj News",
     "title": "Pakistan Warns India of Severe Consequences Ahead - Breaking - Aaj News",
-    "note": "10 May 2025 · 161 s · 40 segments"
+    "note": "10 May 2025 · 161 s · 40 lines of speech"
    },
    {
     "picture": "img/tv-pk/geo.jpg",
@@ -422,7 +368,7 @@ window.SHEET = {
     "excerpt": "ترجمان دفتر خارجہ کے مطابق پاکستان اور بنگلہ دیش نے دو طرفہ تعاون مزید مضبوط بنانے کے عظم کا اعادہ کیا ہے",
     "source": "Geo News",
     "title": "Phone Call Between Ishaq Dar and Bangladesh Foreign Affairs Advise - Breaking News",
-    "note": "no upload date · 35 s · 4 segments"
+    "note": "no date · 35 s · 4 lines of speech"
    },
    {
     "picture": "img/tv-pk/ary.jpg",
@@ -430,7 +376,7 @@ window.SHEET = {
     "excerpt": "چین کے دورے پر معلوم ہوا ان کی سپرین کورٹ میں 367 ججز ہیں چین کی سپریم کورٹ میں کوئی مقدمہ زیر التوہ نہیں",
     "source": "ARY News",
     "title": "ARY News 7 PM Headlines || 6th May 2025 - Seven soldiers martyred in Mach IED blast: ISPR",
-    "note": "6 May 2025 · 15 min · 210 segments"
+    "note": "6 May 2025 · 15 min · 210 lines of speech"
    },
    {
     "picture": "img/tv-pk/n24.jpg",
@@ -438,7 +384,7 @@ window.SHEET = {
     "excerpt": "पाकिसान के अंदर जो पार्टी के हैं, उन सब को कि उन्होंने किसी तरीके से वहाँ से लोगों को इकठा करके लाना है",
     "source": "24 News HD",
     "title": "Ali Amin Gandapur Announced Strong Protest! - Breaking News - 24 News HD",
-    "note": "3 Nov 2024 · decoded as Hindi · 14,951 videos like this"
+    "note": "3 Nov 2024 · written out in Hindi letters · 14,951 videos like this"
    },
    {
     "picture": "img/tv-pk/bol.jpg",
@@ -446,70 +392,72 @@ window.SHEET = {
     "excerpt": "ہمارا آپریشن بنیان میں مرسو شروع ہوا ہے پانچ بج کے پندر سوہ پانچ بجے اور آپ نے کل عساق دار صاحب کی تقریر سنی ہوگی سوہ آٹھ بجے امریکی جو سیکریٹی آف سٹیٹ ہے",
     "source": "BOL News",
     "title": "Pakistan 26 Places Completely Destroyed In Just 3 Hours | Pak-India Ceasefire | Breaking News",
-    "note": "16 May 2025 · 525 s · 184 segments"
+    "note": "16 May 2025 · 525 s · 184 lines of speech"
    }
   ],
   "aspect": "16/9"
  },
  "questions": [
-  "How often did each channel mention <b>the IMF</b>, month by month?",
-  "Which channel was first on air with a <b>breaking story</b>?",
-  "How many <b>speakers</b> appear in a typical clip on each channel?",
-  "How much <b>airtime</b> did each channel give to specific people, parties, or institutions?",
-  "Do some channels lean <b>for or against</b> particular parties or the establishment?"
+  "When a big story breaks, how many days do the channels stay on it before moving on?",
+  "Does <b>PTV News</b> lead with different stories from the other nine channels on the same day?",
+  "Do some channels lean <b>for or against</b> particular parties or the establishment?",
+  "How did the ten channels cover the <b>May 2025 crisis with India</b>, and did their accounts differ?",
+  "How much of the news is about <b>politics</b>, and how much about prices, crime and the weather?"
  ],
  "gaps": {
-  "label": "Known gaps & quirks",
+  "label": "Known gaps",
   "items": [
-   "<b>24 News HD</b>: <span data-tip=\"14,951 of 34,846 transcribed videos (1.09M segments) uploaded from July 2024 to May 2025 were decoded with Whisper set to Hindi, outputting Urdu speech in Devanagari. 54 BOL News videos share this bug.\" tabindex=\"0\">43% of transcribed videos</span> came out in Hindi script instead of Urdu",
-   "<b>Catalogued videos</b>: 1.85M of 2.38M listed uploads have no transcript and no upload date, since they were never downloaded",
-   "<b>Post-February 2026</b>: nine channels stop by February 2026; only PTV News continues to May, and June to September 2026 has zero videos",
-   "<b>Samaa TV</b>: no transcripts before 24 Aug 2025, covering only 6.2% of its listed uploads",
-   "<b>Channel labels</b>: <span data-tip=\"1,486 confirmed mismatches (906 ARY News clips filed under Aaj) plus 768 suspected. This table uses YouTube's channel metadata, so counts differ from older analysis files.\" tabindex=\"0\">2,254 transcribed videos</span> were misfiled under the wrong channel in older files"
+   "<b>Not every video</b>: we have about one in five of the videos these channels list on YouTube, and no Shorts or live streams",
+   "<b>After February 2026</b>: nine channels stop in January or February 2026. Only PTV News continues to May 2026, and there is nothing after that",
+   "<b>Samaa TV</b>: nothing before 24 August 2025",
+   "<b>24 News HD</b>: <span data-tip=\"14,951 of its 34,846 videos, posted from July 2024 to May 2025. The speech is Urdu and only the writing is wrong. 54 BOL News videos have the same problem.\" tabindex=\"0\">43% of its videos</span> are written out in Hindi letters instead of Urdu, so a search for an Urdu word will not find them",
+   "<b>Mistakes in the text</b>: <span data-tip=\"The text was written by speech-recognition software and has not been corrected by hand. Mistakes are frequent.&#10;&#10;About 1.25% of Dunya News videos were written out from YouTube's automatic dubbed sound track instead of the original Urdu.\" tabindex=\"0\">names are often misspelt</span>, for example \"ٹرم\" for Trump in the preview below",
+   "<b>Dates</b>: the date is the day the channel posted the video on YouTube, which may not be the day it aired. 3,153 videos have no date, 2,828 of them on Geo News",
+   "<b>Speakers</b>: each line carries a speaker label, but the labels restart in every video, so they cannot follow one person across videos"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover everything these channels broadcast?",
-   "a": "No. We catalogued 2.38M YouTube uploads across ten channels, but only 506,000 regular videos were downloaded and transcribed; YouTube Shorts (201K) and live streams (110K) were skipped. Coverage is steady from July 2024 to January 2026, then drops off in February."
+   "q": "What is a video here, and where does it come from?",
+   "a": "One item posted on a channel's own YouTube channel. It can be a clip of under a minute or a full bulletin. We keep the words spoken, as text. We do not keep the sound or the picture. Each line of text records which YouTube video it came from and the second it was said, so the moment can be found again on YouTube."
+  },
+  {
+   "q": "Does this cover everything these channels put out?",
+   "a": "No. The ten channels list 2.38 million videos on YouTube and we have the speech of 506,000 of them. Shorts (201,000) and live streams (110,000) are left out."
   },
   {
    "q": "Why does PTV News look so small in the chart?",
-   "a": "Because the chart counts videos, not airtime. PTV News uploads full bulletins averaging 30 minutes of speech, compared with 4 to 9 minutes on other channels, so its 9,135 videos still add up to 4,539 hours of speech."
+   "a": "The chart counts videos. PTV News posts full bulletins that average 30 minutes of speech, against 4 to 9 minutes on the other channels. Its 9,135 videos add up to 4,539 hours of speech."
   },
   {
-   "q": "Can I track a specific anchor or guest across videos?",
-   "a": "No. pyannote assigns anonymous IDs (SPEAKER_00, SPEAKER_01) independently within each video, so SPEAKER_01 in two clips is not the same person. Videos have a median of two speakers and never more than five."
+   "q": "What is a speaker label?",
+   "a": "A tag such as SPEAKER_01 on each line, which tells one voice from another inside a single video. It does not name anyone. SPEAKER_01 in two videos is not the same person. Half the videos have two speakers or fewer, and none has more than five."
   },
   {
-   "q": "How clean are the transcripts, and are there English translations?",
-   "a": "We haven't measured transcription accuracy, and Whisper makes frequent mistakes, such as \"ٹرم\" for Trump in the preview below. Roughly 1.25% of Dunya News downloads also pulled YouTube's AI-dubbed audio track instead of the original Urdu. Nearly all transcribed videos (490,000 of 506,000) have machine-translated English versions in a separate table."
-  },
-  {
-   "q": "Can I trust the dates as broadcast times?",
-   "a": "Roughly to the day, since they are YouTube upload dates rather than exact air times. Another 3,153 transcribed videos (2,828 on Geo News) have no date at all, and dates mentioned in video titles don't always match the upload date."
+   "q": "How accurate is the text?",
+   "a": "It is a first written version and nobody has corrected it. Names of people and places suffer most. English words said inside an Urdu sentence are written in Urdu letters."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
-  "label": "Table preview: transcript segments",
+  "label": "A few lines of speech",
   "columns": [
    {
     "name": "channel",
-    "tip": "Channel name from YouTube metadata",
+    "tip": "The channel, as YouTube names it",
     "width": "12%"
    },
    {
     "name": "date",
-    "tip": "YouTube upload date",
+    "tip": "The day the video was posted on YouTube",
     "width": "12%"
    },
    {
     "name": "video",
-    "tip": "YouTube video ID",
+    "tip": "YouTube's code for the video",
     "width": "13%"
    },
    {
@@ -519,17 +467,17 @@ window.SHEET = {
    },
    {
     "name": "speaker",
-    "tip": "Anonymous speaker label, local to one video",
+    "tip": "Speaker label, which restarts in every video",
     "width": "13%"
    },
    {
-    "name": "decode",
-    "tip": "Language Whisper was forced to decode in",
+    "name": "written in",
+    "tip": "Language the speech was written out in: ur is Urdu, hi is Hindi",
     "width": "7%"
    },
    {
     "name": "text",
-    "tip": "Raw Whisper output, uncleaned",
+    "tip": "The words as the software wrote them, uncorrected",
     "width": "36%"
    }
   ],
@@ -592,33 +540,25 @@ window.SHEET = {
   "notes": [
    {
     "column": "date",
-    "note": "YouTube upload date at day precision. Null on 3,153 transcribed videos, mostly Geo News."
+    "note": "The day the channel posted the video on YouTube. Missing on 3,153 videos, mostly Geo News."
    },
    {
     "column": "start, end",
-    "note": "Seconds from the start of the video. Median segment length is 3.4 seconds."
+    "note": "Seconds from the start of the video. Half the lines are 3.4 seconds or shorter."
    },
    {
     "column": "speaker",
-    "note": "Anonymous pyannote label (such as SPEAKER_01) that resets on every video. Missing on 5,358 segments."
+    "note": "A label such as SPEAKER_01 that restarts in every video. Missing on 5,358 lines."
    },
    {
-    "column": "decode",
-    "note": "Language Whisper was forced to decode in, not detected per video: Urdu on 490,425 videos, Hindi on 15,005, plus ~200 others."
-   },
-   {
-    "column": "lang",
-    "note": "Declared channel language (Urdu for all ten), not measured per video."
+    "column": "written in",
+    "note": "Urdu on 490,425 videos, Hindi on 15,005, and other languages on about 200. It was set in advance for each video, so it does not show what was spoken."
    },
    {
     "column": "text",
-    "note": "Raw Whisper output, uncleaned. English words spoken inside Urdu sentences appear in Urdu script."
-   },
-   {
-    "column": "segment id",
-    "note": "Channel, video ID, and zero-indexed segment position in the transcript."
+    "note": "The words as the software wrote them, uncorrected. English words spoken inside Urdu sentences appear in Urdu letters."
    }
   ],
-  "fine": "Remaining columns store Whisper confidence scores (which can't distinguish wrong-language decodes from valid ones) and pipeline metadata. A companion videos table has titles, durations, and transcript flags for all 2.38M uploads."
+  "fine": "Each video's title and length are kept alongside."
  }
 };

@@ -1,36 +1,19 @@
 // One data sheet. Every fact here comes from the dataset card, its METHODS.md, the akhbar project notes, the findings page, and the daily manifests read on 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "akhbar-front-pages",
  "kind": "Raw data",
  "family": "Newspapers",
- "title": "Daily front pages of Pakistani newspapers",
+ "title": "Newspaper front pages",
+ "lead": "<b>4,113 front pages</b>",
  "facts": [
-  "We have <b>4,113 front pages</b> from <span data-tip=\"We track 48 dailies. Daily Times has no page in this copy: a bot check has blocked it since capture moved to our server on 20 Aug 2026.\" tabindex=\"0\">47 Pakistani daily newspapers</span>",
-  "We capture these <b>every evening</b> from each paper's <span data-tip=\"Each paper has its own small recipe: a direct image link, a PDF, a web page to read, or a site feed. Page one only.&#10;&#10;A second pass the next morning retries missed papers on sites that let us fetch past dates.\" tabindex=\"0\"><b>e-paper site</b></span>, and post them on <span data-tip=\"The day's front pages side by side, at akhbar.semicolon.pk.\" tabindex=\"0\"><b>akhbar.semicolon</b></span>",
-  "Each capture holds <b>the file as fetched</b>, a <b>resized JPEG</b>, and a <span data-tip=\"One manifest per day, one row per paper: status, source URL, image size, file hash, and the reason when a capture failed.\" tabindex=\"0\"><b>manifest row</b></span>",
-  "The papers are in <b>Urdu</b> (27), <b>English</b> (12), <b>Sindhi</b> (6), Punjabi, and Brahui",
-  "Spans <b>20 Aug to 30 Nov 2026</b>, about 41 papers on a typical day, and still growing",
-  "Only <b>Dawn and Jang</b> appear on <span data-tip=\"Across every front-page archive the project checked, Dawn and Daily Jang were the only Pakistani titles carried anywhere.&#10;&#10;The largest such feed names its files by day of the month only, so it overwrites its own store every 31 days.\" tabindex=\"0\">any other front-page site</span> we checked"
+  "The <b>front page</b> of each day's paper, kept as a picture, from Pakistani dailies based in <span data-tip=\"Karachi (13 papers), Lahore (12), Islamabad (4), Peshawar (4), Hyderabad (3), Quetta (3), Muzaffarabad (2), Gilgit (2), Abbottabad, Skardu, Hub and Noshki (1 each).\" tabindex=\"0\">twelve cities</span>",
+  "Most of the papers are in <b>Urdu</b> (27), with <b>English</b> (12), <b>Sindhi</b> (6), and one each in Punjabi and Brahui",
+  "Of these papers, only <b>Dawn and Jang</b> are <span data-tip=\"Across every front-page archive we looked at, Dawn and Daily Jang were the only Pakistani titles carried anywhere.\" tabindex=\"0\">kept by any other front-page archive</span> we found",
+  "Spans <b>20 Aug to 30 Nov 2026</b>, and a new day is added every evening",
+  "We have <b>4,113 front pages</b> from <span data-tip=\"We follow 48 dailies. One of them, Daily Times, has no page here.\" tabindex=\"0\">47 Pakistani daily newspapers</span>, about 41 papers on a typical day"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Browse the front pages by day and by paper.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. Email hello@semicolon.pk."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
   "label": "The 47 newspapers, by city and language",
   "unit": "front pages",
@@ -553,42 +536,6 @@ window.SHEET = {
    "style": "dots"
   }
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "Yes",
-   "tip": "A new day is captured every evening, Pakistan time. The counts here stop at 30 Nov 2026, when this copy was made."
-  },
-  {
-   "label": "Collected",
-   "value": "Aug 2026 to now",
-   "tip": "Capture began on 20 Aug 2026 on our server and runs every evening, Pakistan time. Two earlier days on a laptop (18 and 19 Aug 2026) are not in this copy, which stops at 30 Nov 2026."
-  },
-  {
-   "label": "Audited against print editions",
-   "value": "No",
-   "tip": "Only the 58 missed editions recovered on 28 Sep 2026 were checked manually. The 47 wrong-date pages were caught from file hashes and filenames, not by reading the pages."
-  },
-  {
-   "label": "Latest front page",
-   "value": "Nov 2026",
-   "tip": "Newest page in this copy is dated 30 Nov 2026. Capture continues daily."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "No",
-   "tip": "Images only. No text has been read off the pages."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Access",
-   "value": "By email",
-   "tip": "Email hello@semicolon.pk to ask for the data for research."
-  }
- ],
  "samples": {
   "label": "Sample front pages",
   "items": [
@@ -635,70 +582,71 @@ window.SHEET = {
   ]
  },
  "questions": [
-  "Which story made the <b>lead headline</b> on Urdu and English papers the same morning?",
+  "Do <b>Urdu and English</b> papers lead with the same story on the same morning?",
   "Do <b>Sindhi papers</b> lead with different stories from Karachi's Urdu dailies?",
   "How often does a <b>full-page advert</b> take over page one, and on which papers?",
   "Which papers ran the <b>same photograph</b> on page one on the same day?",
-  "How does a paper's front page compare with <a href=\"sheet.html?d=newspaper-articles\">its website</a> the same day?"
+  "How much of page one do papers in <b>Quetta, Gilgit and Muzaffarabad</b> give to local news, compared with the Karachi and Lahore dailies?"
  ],
  "gaps": {
-  "label": "Known gaps & quirks",
+  "label": "Known gaps",
   "items": [
-   "Most pages have not been checked manually against the date printed on them",
-   "<b>Wrong dates</b>: <span data-tip=\"45 pages are byte-identical to the same paper's page from an earlier day, 13 of them on 27 Aug. Most are Regional Times (10), Rahbar (9), and Daily Salam GB (7). Two more Pakistan Today pages are from the wrong day without being copies.&#10;&#10;All were stored before 28 Sep 2026, when a check was added. They are still in the data.\" tabindex=\"0\">47 pages</span> are an older edition filed under a newer date",
-   "<b>Edition dates</b>: only 1,233 pages carry a date the site itself states; the rest are filed by the day they were fetched",
-   "<b>2 Oct 2026</b>: no capture at all; the job started and stopped without writing a record",
-   "<b>Bot checks</b>: Daily Times (no pages), Ausaf (none after 12 Oct), and Daily Sama (42 of 102 days) are blocked",
-   "<b>Stopped posting</b>: Daily Sarhad (2 pages), Daily Waadi (27), and Talár (60) post rarely or not at all"
+   "<b>Pictures only</b>: the words on the pages have not been read into text",
+   "<b>Wrong dates</b>: <span data-tip=\"45 pages are exact copies of the same paper's page from an earlier day, 13 of them filed on 27 Aug. Most are Regional Times (10), Rahbar (9) and Daily Salam Gilgit Baltistan (7). Two more Pakistan Today pages are from the wrong day without being copies.&#10;&#10;All 47 were filed before 28 Sep 2026.\" tabindex=\"0\">47 pages</span> show an older edition filed under a newer date",
+   "<b>Edition dates</b>: only 1,233 pages carry a date that the paper's own site states. The rest are filed by the day we collected them, which is usually but not always the date printed on the page",
+   "<b>2 Oct 2026</b>: no pages at all for this day",
+   "<b>Missing papers</b>: Daily Times has no pages, Daily Ausaf has none after 12 Oct, and Daily Sama has pages for 42 of the 102 days",
+   "<b>Rarely online</b>: Daily Sarhad (2 pages), Daily Waadi (27) and Talár (60) put a page online only now and then",
+   "<b>One edition per paper</b>: papers that print a different front page for each city appear here in one city's edition only"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover every Pakistani newspaper, every day?",
-   "a": "No. We track 48 dailies, picked from a census of the country's papers, and capture about 41 of them on a typical day. Three are behind bot checks, three have mostly stopped posting, and 2 Oct 2026 is missing entirely."
+   "q": "What is a front page here?",
+   "a": "A picture of page one of one newspaper on one day, taken from the online edition (the e-paper) that the paper itself publishes. Inside pages are not kept."
   },
   {
-   "q": "Is each page really that day's paper?",
-   "a": "Mostly, though not always. When a site states the edition date (1,233 pages), we reject mismatches, and since 28 Sep 2026 we also drop any page identical to an earlier day's file. The 47 wrong-date pages stored before then are still in the data."
+   "q": "Does this cover every Pakistani newspaper, every day?",
+   "a": "No. We follow 48 dailies, picked from a census of the country's papers. Over the 102 days covered that makes 4,896 possible front pages, and we have 4,113 of them."
   },
   {
    "q": "Which edition of each paper is this?",
-   "a": "We keep one city edition per paper. The big Urdu dailies print different front pages for Karachi, Lahore, Islamabad, and other cities; most of ours are Lahore (13 papers) or Karachi (12)."
+   "a": "One city edition per paper. The big Urdu dailies print different front pages for Karachi, Lahore, Islamabad and other cities."
   },
   {
-   "q": "Can I search the text on the pages?",
-   "a": "Not yet. These are images only, and no OCR has been run. Reading Urdu and Sindhi newsprint by machine is its own project, so we left it for later."
+   "q": "How large are the pictures?",
+   "a": "The typical page is 1,024 by 1,825 pixels. None is longer than 2,800 pixels on its long side. Dawn's is only 660 by 934."
   },
   {
-   "q": "Can a missed day be fetched later?",
-   "a": "Only for some papers. 17 of the 48 sites always serve the current edition and don't let us request past dates, so a missed day is lost. For the rest, a second pass the next morning tries again."
+   "q": "Where can I see the pages?",
+   "a": "Each day's front pages are shown side by side at akhbar.semicolon.pk."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
-  "label": "Table preview: daily manifest rows",
+  "label": "A few rows from the daily record",
   "columns": [
    {
     "name": "date",
-    "tip": "The Pakistan-time date the capture was filed under",
+    "tip": "The day the page is filed under, Pakistan time",
     "width": "12%"
    },
    {
     "name": "paper",
-    "tip": "Newspaper name, as printed in English",
+    "tip": "Newspaper name, in English",
     "width": "18%"
    },
    {
     "name": "language",
-    "tip": "The paper's language, from our list of papers",
+    "tip": "The paper's language",
     "width": "10%"
    },
    {
     "name": "status",
-    "tip": "ok, or failed with a reason",
+    "tip": "ok, or failed",
     "width": "8%"
    },
    {
@@ -708,12 +656,12 @@ window.SHEET = {
    },
    {
     "name": "pixels",
-    "tip": "Width by height of the saved JPEG",
+    "tip": "Width by height of the picture",
     "width": "15%"
    },
    {
     "name": "site date",
-    "tip": "Edition date the site itself states, if any",
+    "tip": "Edition date the paper's site itself states, if any",
     "width": "15%"
    }
   ],
@@ -776,26 +724,21 @@ window.SHEET = {
   "notes": [
    {
     "column": "date",
-    "note": "The Pakistan-time date we requested, not necessarily the date printed on the page. These usually agree; see the wrong-date gap."
+    "note": "The day the page was collected, Pakistan time. It usually agrees with the date printed on the page."
    },
    {
     "column": "status",
-    "note": "ok or failed. 783 rows from 20 Aug to 30 Nov 2026 failed, most with HTTP 404, a changed page layout, a bot check, or a timeout. Failed rows have no image."
+    "note": "ok or failed. 783 rows from 20 Aug to 30 Nov 2026 failed and have no picture."
    },
    {
     "column": "pixels",
-    "note": "The resized JPEG, capped at 2,800 px on the long edge and never enlarged. The median page is 1,024 by 1,825 px; Dawn arrives at only 660 by 934."
+    "note": "Never more than 2,800 pixels on the long side. The typical page is 1,024 by 1,825 pixels, and Dawn's is only 660 by 934."
    },
    {
     "column": "site date",
-    "note": "Read from the image link or the page, where the site gives one. Null on 2,880 of 4,113 pages."
-   },
-   {
-    "column": "file as fetched",
-    "note": "Kept unchanged: 3,287 JPEG, 450 WebP, 275 PDF, and 101 GIF. The PDFs come from Frontier Post, Talár, Shamal, and Daily Waadi."
+    "note": "Given where the paper's site states one. Blank on 2,880 of 4,113 pages."
    }
   ],
-  "fine": "Other fields: the full source URL, paths to the source file, JPEG, thumbnail, and WebP, file size, SHA-256 hash, fetch time (from 28 Sep 2026), and the failure reason. The stored copy also holds the project's code, notes, and the wall site beside the images."
- },
- "statusUnder": true
+  "fine": ""
+ }
 };

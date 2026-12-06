@@ -1,38 +1,21 @@
 // One data sheet. Every fact here comes from the dataset card, its METHODS.md, and the build notes.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "newspaper-articles",
  "kind": "Raw data",
  "family": "Newspapers",
  "title": "Online news articles",
+ "lead": "<b>4.83 million articles</b>",
  "facts": [
-  "We have <b>4.83 million articles</b> collected from <span data-tip=\"Dawn, Jang, Nawa-i-Waqt, BBC Urdu, Express, Geo, The News, and Express Tribune.\" tabindex=\"0\">eight Pakistani news websites</span>",
-  "We kept <span data-tip=\"We saved each full web page alongside its parsed fields. On Express and Jang, the URL patterns suggest the collection stepped through story IDs in order, though we didn't log how it was run.\" tabindex=\"0\"><b>the full web page</b></span> alongside each article's text",
-  "Each row includes the <b>headline, date, byline</b>, and <span data-tip=\"Full article body, uncleaned.&#10;&#10;The Jang collection saved only the HTML page, so its 1.25M article texts were extracted afterward.\" tabindex=\"0\"><b>full body text</b></span>",
-  "The dataset is split between <b>Urdu</b> (2.77M) and <b>English</b> (2.04M)",
-  "Spans <b>1993 to 2026</b>, though active years vary sharply by outlet",
-  "Five of the eight are the <span data-tip=\"Estimated monthly visits from Pakistan, October 2026 (Semrush): dawn.com 3.97M, tribune.com.pk 1.82M, jang.com.pk 1.37M, express.pk 1.31M, geo.tv 757K.&#10;&#10;These are modelled estimates of visits, not readers. No source measures what share of online news reading these eight sites account for, and BBC Urdu is not measured on its own.\" tabindex=\"0\"><b>five most visited</b> Pakistani news websites</span>"
+  "<b>News articles</b> as they were published online, each with its headline, date, byline and full text",
+  "Written in <b>Urdu</b> (2.77 million of them) and <b>English</b> (2.04 million)",
+  "Spans <b>1999 to 2026</b>, with <span data-tip=\"Dawn starts in 1999 and has about a hundred articles a year until 2001. The newest articles are dated July 2026. One BBC Urdu article carries the date 1993.\" tabindex=\"0\">most articles from 2002 onward</span>, though the years covered differ sharply from one website to the next",
+  "We have <b>4.83 million articles</b> from <span data-tip=\"Dawn, Jang, Nawa-i-Waqt, BBC Urdu, Express, Geo, The News and Express Tribune.\" tabindex=\"0\">eight Pakistani news websites</span>",
+  "Five of the eight are the <span data-tip=\"Estimated monthly visits from Pakistan, October 2026 (Semrush): dawn.com 3.97 million, tribune.com.pk 1.82 million, jang.com.pk 1.37 million, express.pk 1.31 million, geo.tv 757,000.&#10;&#10;These are modelled estimates of visits. They do not count readers. No source measures what share of online news reading these eight sites account for, and BBC Urdu is not measured on its own.\" tabindex=\"0\"><b>five most visited</b> Pakistani news websites</span>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the articles.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. The text is not public."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Coverage by outlet",
+  "label": "Articles by website and year",
   "firstYear": 1993,
   "unit": "articles",
   "series": [
@@ -374,40 +357,8 @@ window.SHEET = {
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "Not yet"
-  },
-  {
-   "label": "Collected",
-   "value": "Not recorded",
-   "tip": "We collected these pages in two runs in 2026 (the second later from another server), but we didn't log exact start or end dates for either run."
-  },
-  {
-   "label": "Audited against live sites",
-   "value": "No"
-  },
-  {
-   "label": "Latest article",
-   "value": "July 2026",
-   "tip": "Newest articles are dated July 2026 (inferred from timestamps; the exact stop date wasn't logged)."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "No"
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Cleaned",
-   "value": "No"
-  }
- ],
  "samples": {
-  "label": "Sample saved pages",
+  "label": "Sample articles",
   "items": [
    {
     "picture": "img/newspaper-articles/dawn.jpg",
@@ -416,7 +367,7 @@ window.SHEET = {
     "icon": "img/newspaper-articles/ico-dawn.png",
     "source": "Dawn",
     "title": "Stocks lose 1,015 points on profit-taking, foreign sell-off",
-    "note": "14 Feb 2016 · HTML + text captured"
+    "note": "14 Feb 2016"
    },
    {
     "picture": "img/newspaper-articles/art-express.webp",
@@ -425,7 +376,7 @@ window.SHEET = {
     "icon": "img/newspaper-articles/ico-express.png",
     "source": "Express",
     "title": "پاکستان روایتی حریف بھارت کو ہرا کر کبڈی کا عالمی چیمپئن بن گیا",
-    "note": "16 Feb 2020 · HTML + text captured"
+    "note": "16 Feb 2020"
    },
    {
     "picture": "img/newspaper-articles/art-jang.jpg",
@@ -434,7 +385,7 @@ window.SHEET = {
     "icon": "img/newspaper-articles/ico-jang.png",
     "source": "Jang",
     "title": "شمالی کوریا کا ہائیڈروجن بم تجربہ،اثرات کا جائزہ لینے والی چینی ٹیم کا کام مکمل",
-    "note": "13 Jan 2016 · HTML only · recovered"
+    "note": "13 Jan 2016"
    },
    {
     "picture": "img/newspaper-articles/nawaiwaqt.jpg",
@@ -443,7 +394,7 @@ window.SHEET = {
     "icon": "img/newspaper-articles/ico-nawaiwaqt.png",
     "source": "Nawa-i-Waqt",
     "title": "ایران دشمن کے سامنے نہیں جھکےگا، ہرگز پیچھے نہیں ہٹیں گے: ایرانی سپریم لیڈر",
-    "note": "3 Jan 2026 · HTML + text captured · saved without the site's styling"
+    "note": "3 Jan 2026 · shown without the site's styling"
    },
    {
     "picture": "img/newspaper-articles/express404.jpg",
@@ -452,60 +403,57 @@ window.SHEET = {
     "icon": "img/newspaper-articles/ico-express.png",
     "source": "Express",
     "title": "Page not found",
-    "note": "no date · 2.28M dead URLs like this"
+    "note": "no article at this address · 2.28 million such addresses are left out of the count"
    }
   ]
  },
  "questions": [
-  "How often did each outlet cover <b>a minority</b>, year by year?",
-  "Do <b>Urdu and English</b> outlets lead with different stories on the same day?",
-  "How much reporting has a <b>named byline</b> versus a generic news desk?",
-  "Which stories ran across <b>every outlet</b>, and which only appeared on one?",
-  "How does <b>article coverage</b> of a story differ from <a href=\"sheet.html?d=tv-pk\">TV news coverage</a> of it?"
+  "Do the <b>Urdu and English</b> websites cover different stories on the same day?",
+  "Which stories ran on <b>every website</b>, and which appeared on only one?",
+  "How much of the news carries a <b>reporter's name</b>, and how much is credited to a news desk?",
+  "Which <b>cities and provinces</b> does the news come from, and which are rarely heard from?",
+  "Which <b>minorities</b> get covered, and has that changed over the years?"
  ],
  "gaps": {
-  "label": "Known gaps & quirks",
+  "label": "Known gaps",
   "items": [
-   "We haven't checked how complete this is against the live websites",
-   "<b>Dawn</b> (2019 to 2024): we failed to capture articles in this window",
-   "<b>Geo</b>: stops after 2022, and <span data-tip=\"1.1 million Geo records stored only a URL with no page or text. They are excluded from the 4.83M total.\" tabindex=\"0\">1.1M entries had URLs only</span>",
-   "<b>Jang</b>: sparse before 2016; HTML extraction left occasional page clutter in the body",
-   "<b>BBC Urdu</b>: roughly 40,000 topic hubs and live-blog pages remain mixed in",
-   "<b>Express</b>: <span data-tip=\"Story IDs that did not exist returned 'Page not found' responses. All 2.28M were dropped before building this table.\" tabindex=\"0\">2.28M Express URLs returned \"Page not found\"</span> (excluded from counts)"
+   "<b>Dawn</b>: almost nothing from 2019 to 2024, and 2018 is thin",
+   "<b>Geo</b>: stops after 2022. <span data-tip=\"For these we have only the web address, with no page or text. They are not part of the 4.83 million.\" tabindex=\"0\">1.1 million more Geo addresses</span> have no text and are not counted",
+   "<b>Express Tribune</b>: only 494 articles, all from 2010 and 2011",
+   "<b>Jang</b>: few articles before 2016, and its text sometimes carries stray bits of the web page around the story",
+   "<b>BBC Urdu</b>: roughly 40,000 of its entries are topic pages and live blogs rather than single articles",
+   "<b>Leftovers in the text</b>: share prompts, embedded captions and footer lines such as \"Published in Dawn\" are still in the article text",
+   "<b>No sections</b>: nothing marks an article as politics, sport or opinion"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover everything these outlets published?",
-   "a": "We don't know yet. We only have the URLs we reached and haven't audited them against the live sites. Dawn has a gap from 2019 to 2024, Geo stops after 2022, and Express Tribune is just a 494-article fragment."
+   "q": "What counts as an article?",
+   "a": "One story page on a news website: its headline, the date printed on the page, the byline and the body text."
   },
   {
-   "q": "Why are Express and Geo smaller than Dawn or Jang?",
-   "a": "Most of the Express URLs we requested (2.28M of 2.71M) returned \"Page not found\" pages and were dropped. On Geo, another 1.1M entries recorded only a bare URL with no text. We plan to collect both again to fill in the gaps."
-  },
-  {
-   "q": "Why was Jang handled differently?",
-   "a": "The Jang collection saved each full web page but left the body field blank. We extracted the text from the saved HTML afterward, recovering 1.25M stories and dropping around 327,000 empty pages and repeated sidebar snippets."
-  },
-  {
-   "q": "How clean is the text, and are topics tagged?",
-   "a": "The text is uncleaned: share prompts, embeds, and footer lines like \"Published in Dawn\" remain in the body. There is also no section column separating politics, sports, or opinion."
+   "q": "Which websites are in it, and for which years?",
+   "a": "Dawn (1.35 million articles, 1999 to 2026), Jang (1.25 million, 2008 to 2026), Nawa-i-Waqt (653,000, 2008 to 2026), BBC Urdu (480,000, 2009 to 2026), Express (433,000, 2013 to 2026), Geo (343,000, 2010 to 2022), The News (328,000, 2015 to 2026) and Express Tribune (494, 2010 to 2011)."
   },
   {
    "q": "Can I rely on the publication dates?",
-   "a": "Yes, at least to the calendar day. Around 55,000 Jang articles have no date at all, and many older Dawn and Jang pieces list the date without a timestamp."
+   "a": "Yes, at least to the calendar day. Around 55,000 Jang articles have no date at all, and many older Dawn and Jang pieces give the day without a time."
+  },
+  {
+   "q": "What does the byline show?",
+   "a": "The author line as printed on the page. It is often a news desk, such as \"Web Desk\" or \"Staff Reporter\", or the outlet's own name, rather than a reporter."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
-  "label": "Table preview",
+  "label": "A few articles",
   "columns": [
    {
     "name": "outlet",
-    "tip": "News outlet",
+    "tip": "News website",
     "width": "13%"
    },
    {
@@ -515,7 +463,7 @@ window.SHEET = {
    },
    {
     "name": "lang",
-    "tip": "Inferred from script (Urdu, English, or mixed)",
+    "tip": "Urdu, English or mixed",
     "width": "9%"
    },
    {
@@ -525,17 +473,17 @@ window.SHEET = {
    },
    {
     "name": "byline",
-    "tip": "Author field as printed; often a news desk rather than a person",
+    "tip": "Author line as printed, often a news desk rather than a person",
     "width": "13%"
    },
    {
     "name": "words",
-    "tip": "Approximate word count (split on spaces)",
+    "tip": "Approximate word count",
     "width": "7%"
    },
    {
     "name": "text",
-    "tip": "Full article body (truncated here)",
+    "tip": "Full article text (cut short here)",
     "width": "21%"
    }
   ],
@@ -598,33 +546,25 @@ window.SHEET = {
   "notes": [
    {
     "column": "date",
-    "note": "Publication date as printed on the site. Dates outside 1990 to November 2026 are cleared to null."
+    "note": "The publication date printed on the page. Dates before 1990 or after November 2026 are treated as mistakes and left blank."
    },
    {
-    "column": "date precision",
-    "note": "Marked \"exact\" when a timestamp is present, \"day\" when only a calendar date was recorded, and \"unknown\" when unparseable."
-   },
-   {
-    "column": "language",
-    "note": "Classified by character script: 90%+ Arabic script is tagged Urdu, 10% or less is English, and anything between is mixed. Cannot distinguish Urdu from Pashto."
+    "column": "lang",
+    "note": "Urdu, English or mixed, judged from the letters used. Other languages written in the same letters as Urdu, such as Pashto, are counted as Urdu."
    },
    {
     "column": "byline",
-    "note": "Raw author string from the page. Frequently lists a generic desk or the outlet's own name rather than a reporter."
+    "note": "The author line from the page. It often gives a news desk or the outlet's own name rather than a reporter."
+   },
+   {
+    "column": "words",
+    "note": "Approximate."
    },
    {
     "column": "text",
-    "note": "Full article body, uncleaned. May retain website footers, share prompts, or embedded captions."
-   },
-   {
-    "column": "text source",
-    "note": "Flags whether the text came straight from collection or was extracted later from the saved HTML (all of Jang and 634 Dawn rows)."
-   },
-   {
-    "column": "word count",
-    "note": "Approximate word count, splitting the raw text on spaces."
+    "note": "The full article text. It may keep website footers, share prompts or embedded captions."
    }
   ],
-  "fine": "The remaining 14 columns are self-explanatory (outlet, headline, URL) or pipeline metadata (IDs, source filenames, ingestion timestamps)."
+  "fine": ""
  }
 };

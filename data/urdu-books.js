@@ -12,9 +12,7 @@ window.SHEET = {
   "It also holds <b>138 volumes of literary magazines</b>, led by <span data-tip=\"Nuqoosh 42 volumes and special numbers, Nigar 23, Funoon 14, Afkar 12, Quomi Zuban 12, Auraq 7, and six more titles. They are dated from 1946 to 2005.\" tabindex=\"0\">Nuqoosh, Nigar, and Funoon</span>",
   "We have <b>1,356 Urdu books</b> and magazine volumes in all, <span data-tip=\"The median book has 271 pages.\" tabindex=\"0\">more than 450,000 pages</span>",
   "Most are in <b>Urdu</b>. <span data-tip=\"The library's records mark 53 as Persian and 28 as English, including Persian classics like the Divan-e-Hafiz. We have not checked the language of each book ourselves.\" tabindex=\"0\">A small number are in Persian or English</span>",
-  "Spans <b>1821 to 2019</b>, with <span data-tip=\"Of the 868 books with a recorded year, 746 (86%) were published from 1940 to 1999, and 242 of those in the 1960s. 109 were published before 1947.&#10;&#10;Another 487 books have no recorded year.\" tabindex=\"0\">most dated books from the <b>1940s to the 1990s</b></span>",
-  "About <b>three in four</b> books can be searched by word. <span data-tip=\"1,051 books can be searched as text. The other 304 can be read as page images only.\" tabindex=\"0\">The rest can be read as page images</span>",
-  "The <b>2,139 issues of Urdu digests</b> we hold (1969 to 2026) have <a href=\"sheet.html?d=urdu-digests\">their own sheet</a>"
+  "Spans <b>1821 to 2019</b>, with <span data-tip=\"Of the 868 books with a recorded year, 746 (86%) were published from 1940 to 1999, and 242 of those in the 1960s. 109 were published before 1947.&#10;&#10;Another 487 books have no recorded year.\" tabindex=\"0\">most dated books from the <b>1940s to the 1990s</b></span>"
  ],
  "actions": [],
  "coverage": {
@@ -2237,7 +2235,7 @@ window.SHEET = {
   },
   {
    "q": "Does this cover all of our Urdu books?",
-   "a": "No. This sheet covers one literary collection of 1,356 books. The Urdu digests have <a href=\"sheet.html?d=urdu-digests\">their own sheet</a>: 2,139 issues of 36 titles from 1969 to 2026, led by Khawateen, Shuaa, and Kiran. We also hold 2,188 more Urdu books from the Internet Archive that are not yet part of this sheet."
+   "a": "No. This sheet covers one literary collection of 1,356 books. We also hold 2,188 more Urdu books from the Internet Archive that are not yet part of this sheet."
   },
   {
    "q": "Can I get access to this data for research purposes?",

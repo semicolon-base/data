@@ -11,8 +11,7 @@ window.SHEET = {
   "Most are stories of marriage and family: <span data-tip=\"We have not sorted the dramas into genres yet. A first labelling of every five-minute scene found a quarrel between husband and wife in 31% of 186,440 scenes, family honour in 18%, and deceit or scheming in 16%. A comic tone is in 4%.\" tabindex=\"0\">a quarrel between husband and wife is in three of every ten scenes</span>",
   "The dialogue is in <b>Urdu</b>, with <span data-tip=\"The word &quot;please&quot; is said in 78% of episodes and &quot;sorry&quot; in 51%. English words are written in Urdu script, like the rest of the dialogue.\" tabindex=\"0\">English words mixed in</span>",
   "Spans <b>1965 to 2026</b> by year of broadcast, with <span data-tip=\"The earliest drama is Alif Noon, first shown on PTV in 1965. The latest episode is dated 5 October 2026. 21,685 of the 24,942 episodes are from 2015 or later, and 1,821 are from before 2010.\" tabindex=\"0\">most episodes from 2015 onward</span>",
-  "We have <b>24,942 drama episodes</b> (14,100 hours) from 715 dramas, shown on <span data-tip=\"HUM TV: 9,603 episodes of 253 dramas.&#10;ARY Digital: 9,329 episodes of 208 dramas.&#10;PTV: 3,608 episodes of 201 dramas.&#10;Green Entertainment: 1,234 episodes of 25 dramas.&#10;Har Pal Geo: 1,143 episodes of 27 dramas.&#10;ISPR: 25 episodes of one drama, Ehd-e-Wafa.\" tabindex=\"0\"><b>six channels</b></span>",
-  "Every line of dialogue can be searched as text: <b>13.4 million lines</b>"
+  "We have <b>24,942 drama episodes</b> (14,100 hours) from 715 dramas, shown on <span data-tip=\"HUM TV: 9,603 episodes of 253 dramas.&#10;ARY Digital: 9,329 episodes of 208 dramas.&#10;PTV: 3,608 episodes of 201 dramas.&#10;Green Entertainment: 1,234 episodes of 25 dramas.&#10;Har Pal Geo: 1,143 episodes of 27 dramas.&#10;ISPR: 25 episodes of one drama, Ehd-e-Wafa.\" tabindex=\"0\"><b>six channels</b></span>"
  ],
  "actions": [],
  "coverage": {

@@ -1114,11 +1114,11 @@ window.SHEET = {
  },
  "questions": [
   {
-   "q": "How do the textbooks write about <b>Gandhi and Nehru</b> beside <b>Jinnah and Iqbal</b>?",
-   "a": "We do not have a finished answer. 20,286 sentences in 1,861 books name Jinnah, Iqbal, Gandhi, Nehru, or Mujib. A language model has scored 1,684 of those sentences for tone and hostility, and nobody has checked the scores by hand.",
+   "q": "How do Pakistani textbooks write about <b>Gandhi</b>?",
+   "a": "He starts as a respected figure and becomes the foil to Jinnah. A 1956 composition textbook calls him \"a great diplomat\". In the textbooks written after 1971 he is an opportunist in the Khilafat movement, and his calling off of Non-Cooperation after Chauri Chaura is told as a betrayal. Our report, Gandhi Goes to Pakistan, follows him through 808 sentences in Punjab textbooks from 1956 to 2022 and checks each claim against the historical record.",
    "explore": {
-    "href": "explore-textbooks.html?q=Gandhi",
-    "label": "Explore more"
+    "href": "https://semicolon.pk/experimental/gandhi/",
+    "label": "Read the report"
    }
   },
   "How did <b>Pakistan Studies</b> textbooks tell the story of <b>1971</b>, decade by decade?",

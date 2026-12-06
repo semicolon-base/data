@@ -441,6 +441,9 @@ window.__questions=(()=>{
      return `<a class="acc" href="${link('social-media')}" title="${esc(x.title)}">${av}<span><b>${esc(x.title)}</b><i>${esc(f)}</i></span></a>`}).join('')}</div>`}).join('');
   return `<div class="blk"><div class="onl">${head('social-media')}<div class="plats">${plats}</div></div></div>`}):'';
  /* RECORD ----------------------------------------------------------------- */
+ // several pages overlaid in a fan, as the front pages are: [picture, label] pairs
+ const fanOf=(imgs,href)=>{const n=imgs.length,off=j=>(j-(n-1)/2)*44,rot=j=>(j-(n-1)/2)*6;
+  return `<div class="fan">${imgs.map((x,j)=>`<a class="fp" href="${href}" style="--x:${off(j)}px;--r:${rot(j)}deg;z-index:${j+1}" title="${esc(x[1])}"><img src="../${x[0]}" alt="${esc(x[1])}"></a>`).join('')}</div>`};
  const parl=has('parliament')?safe('parliament',()=>{
   const pa=pics('parliament');if(!pa.length)return '';
   const tr=rows('parliament').filter(r=>typeof r[6]=='string'&&r[6].length>30&&r[2]);
@@ -457,12 +460,11 @@ window.__questions=(()=>{
  const elec=has('elections')?safe('elections',()=>{
   const fm=pics('elections').slice(0,4);const RR=[-16,-6,5,15];
   const na=g1('elections',/National Assembly \(([\d.]+M) cells\)/),pr=g1('elections',/four provincial assemblies \(([\d.]+M)\)/);
-  // one scanned result form, shown the way the debates page and the law report are
-  const f0=pick(pics('elections'),x=>/^NA-/.test(x.source||''))||fm[0];
-  return `<div class="blk">${head('elections',g1('elections',/Covers ([\d,]+ of [\d,]+ seats)/))}<div class="house">
-   <div><a class="floor" href="${link('elections')}" aria-label="Open the election results"><img class="on" src="../img/elections/form45-na-16.jpg" style="object-position:50% 0" alt="A scanned Form 45"></a>
-   <a class="ptitle lb" href="${link('elections')}"><b>Form 45, NA-16</b>, the count at one polling station</a></div>
-   <div class="aside">${na?`<span class="lb" style="display:block;margin-bottom:8px"><b>${esc(na)}</b> vote counts, National Assembly</span>`:''}${pr?`<span class="lb" style="display:block"><b>${esc(pr)}</b> vote counts, provincial assemblies</span>`:''}</div></div></div>`}):'';
+  // four polling-station result forms, overlaid like the front pages
+  const forms=[['img/elections/form45-na-16-b.jpg','Form 45, NA-16'],['img/elections/form45-na-16.jpg','Form 45, NA-16'],['img/elections/form45-na-16-c.jpg','Form 45, NA-16'],['img/elections/form45-na-16-d.jpg','Form 45, NA-16']];
+  return `<div class="blk">${head('elections',g1('elections',/Covers ([\d,]+ of [\d,]+ seats)/))}${fanOf(forms,link('elections'))}
+   <a class="fcap lb" href="${link('elections')}"><b>Form 45</b>, the count at one polling station</a>
+   ${na||pr?`<div class="split">${na?`<span class="lb"><b>${esc(na)}</b> vote counts, National Assembly</span>`:''}${pr?`<span class="lb"><b>${esc(pr)}</b> vote counts, provincial assemblies</span>`:''}</div>`:''}</div>`}):'';
  const law=has('law')?safe('law',()=>{
   const pld=g1('law',/PLD \(([\d.]+K) cases\)/),scmr=g1('law',/SCMR \(([\d.]+K)\)/);const lw=pick(items('law'),x=>x.excerpt);
   // volume years come from the real citations the sheet carries
@@ -472,11 +474,11 @@ window.__questions=(()=>{
   if(!py.length){const c=S_('law').coverage;if(c&&c.firstYear)py=[0,1,2,3,4,5,6].map(i=>String(c.firstYear+i*12))}
   while(py.length<7)py.push('');while(sy.length<2)sy.push('');
   const vol=(ser,y,i)=>`<span class="vol" style="--h:${[132,132,130,132,131,132,130][i%7]}px" title="${ser}${y?' '+y:''}"><span class="lab">${ser}</span>${y?`<span class="vy">${y}</span>`:''}</span>`;
-  // one reported case, set as the journals print it: the same kind of picture as the debates page beside it
-  return `<div class="blk">${head('law',span('law'))}<div class="house">
-   <div><a class="floor" href="${link('law')}" aria-label="Open the law reports"><img class="on" src="../img/law/pld-1965-sc-505.jpg" style="object-position:50% 0" alt="A reported case as printed"></a>
-   <a class="ptitle lb" href="${link('law')}"><b>PLD 1965 Supreme Court 505</b>, an appeal over an arbitration award</a></div>
-   <div class="aside"><span class="lb" style="display:block;margin-bottom:8px"><b>Seven law journals</b></span><span class="lb" style="display:block"><b>PLD</b> ${esc(pld)} cases</span><span class="lb" style="display:block"><b>SCMR</b> ${esc(scmr)} cases</span></div></div></div>`}):'';
+  // four reported cases from four of the journals, overlaid like the front pages
+  const reps=[['img/law/2008-scmr-1538.jpg','2008 SCMR 1538'],['img/law/pld-1965-sc-505.jpg','PLD 1965 Supreme Court 505'],['img/law/2013-ptd-1548.jpg','2013 PTD 1548'],['img/law/2010-plc-31.jpg','2010 PLC 31']];
+  return `<div class="blk">${head('law',span('law'))}${fanOf(reps,link('law'))}
+   <a class="fcap lb" href="${link('law')}"><b>Reported cases</b> from four of the seven law journals</a>
+   <div class="split"><span class="lb"><b>PLD</b> ${esc(pld)} cases</span><span class="lb"><b>SCMR</b> ${esc(scmr)} cases</span></div></div>`}):'';
  const recParts=[parl,elec,law].filter(Boolean);
  const record=recParts.length?`<div class="rec">${recParts.join('')}</div>`:'';
 

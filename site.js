@@ -20,6 +20,7 @@ const EX={
  'parliament':['explore-parliament.html','parliament','79 years of debates','Search 4,789 sittings from 1947 to 2026 to see when topics came up and inspect the scanned parliamentary record.'],
  'textbooks':['explore-textbooks.html','textbooks','What each grade was taught','Search 545,000 textbook pages by grade, subject, and decade, and view the OCR text next to the scanned page.'],
  'tv-dramas':['explore-dramas.html','dramas','What dramas say','Search Urdu dialogue across 24,900 episodes of 715 dramas to compare channels and jump straight to the scene.'],
+ 'urdu-digests':['explore-digests.html','digests','What the digests printed','Search 435,000 pages from 2,139 issues of 36 Urdu story magazines by word, magazine, genre, and year.'],
  'elections':['explore-elections.html','elections','The result form of any seat','Look up any 2024 constituency or city to inspect the scanned Form 48 alongside the extracted vote counts.'],
  'archives':['https://pakhtoon.semicolon.pk/','pakhtoon','Read the magazine','Search 111 issues in Pashto or in English, browse them by year, writer, place, and subject, and open each scanned page beside its text.']};
 const explorer=id=>EX[id]?{href:U(EX[id][0]),img:U('img/explore-index/'+EX[id][1]+'.jpg'),head:EX[id][2],line:EX[id][3]}:null;

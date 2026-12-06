@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore · Urdu digests</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  semicolon explore page: Urdu digests (monthly story magazines, machine-read page text).
+  Search is a word index (SQLite FTS5) over every page, asked through a small lookup service at api/digests/ .
+  Spelling variants are folded the same way in the index and in the query.
+  How it is built: explore-build/digests/README.md
+-->
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Franklin;src:url(fonts/franklin-800.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:InterTight;src:url(fonts/intertight-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:InterTight;src:url(fonts/intertight-600.woff2) format("woff2");font-weight:600}
+/* design system: sheets/design-system/ (Deep Chalk + Crisp Sharp). --mono is the label font: switch it here in one line. */
+:root{--canvas:#E6DFCF;--card:#FFFDF8;--ink:#22211E;--irgb:34,33,30;--lal:#9E2B25;--marigold:#E3AC3B;--mrgb:227,172,59;
+--soft:rgba(34,33,30,.66);--faint:rgba(34,33,30,.48);--hair:rgba(34,33,30,.11);
+--mono:"Iosevka Charon","Iosevka Aile",sans-serif;
+--t:Inter,"Helvetica Neue",Arial,sans-serif;--tt:InterTight,Inter,sans-serif;--ar:Archivo,Inter,sans-serif;--ur:"Noto Naskh Arabic","Geeza Pro",serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:400 14px/1.5 var(--t);-webkit-font-smoothing:antialiased}
+.top{max-width:1180px;margin:0 auto;padding:22px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.wm{font:800 30px/1 Franklin;font-style:italic;letter-spacing:-.022em;color:var(--lal);position:relative;display:inline-block;padding:0 .12em;text-decoration:none}
+.wm:before{content:"";position:absolute;left:-.04em;right:-.06em;top:26%;bottom:4%;background:linear-gradient(90deg,rgba(var(--mrgb),0) 0%,rgba(var(--mrgb),.92) 3%,rgba(var(--mrgb),.82) 55%,rgba(var(--mrgb),.95) 88%,rgba(var(--mrgb),0) 100%);transform:rotate(-.7deg)}
+.wm b{position:relative;font-weight:inherit}.wm i{font-style:normal}
+.top .tr{font:500 12px var(--mono);color:var(--faint)}.top .tr a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 28px 80px;display:grid;gap:16px}.wrap>*{min-width:0}
+.c{background:var(--card);border:0;border-radius:3px;box-shadow:none;padding:20px 24px}
+.search-card{background:#F4DEAC}.search-card h1{color:#22211E}
+#res{background:#FFFDF8}
+#cl{background:#EFE1CC}
+h1{font:700 26px/1.1 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:0 0 4px;color:var(--lal)}
+.sub{font:500 14.5px/1.45 var(--tt);color:var(--soft);margin:0 0 14px;max-width:86ch}.sub b{color:var(--ink);font-weight:600}
+form{display:flex;gap:8px}
+#q{flex:1;font:500 18px var(--tt);padding:11px 14px;border:0;border-radius:2px;background:#FFFDF8;color:var(--ink);min-width:0}
+#q.u{font:400 19px/1.4 var(--ur)}
+#q:focus{outline:2px solid #22211E}
+.btn{font:700 13.5px/1 var(--mono);border:0;background:#22211E;color:#FFFDF8;padding:0 18px;border-radius:2px;cursor:pointer}.btn:hover{background:#7E211C;color:#FDF8EF}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}.chips>span{font:500 12px var(--mono);color:var(--faint);margin-right:2px}
+.chip{font:500 12.5px/1 var(--mono);border:0;background:rgba(34,33,30,.10);border-radius:2px;padding:6px 10px;cursor:pointer;color:#22211E}
+.chip:hover,.chip.on{background:#22211E;color:#F4DEAC}
+.chip.u{padding:2px 10px 3px}.chip.u b{font:400 15px/1.5 var(--ur)}.chip small{font:500 11px var(--mono);color:var(--faint);margin-left:6px}.chip:hover small,.chip.on small{color:rgba(244,222,172,.75)}
+/* a select that sits in a row of chips and looks like one */
+select.chip{appearance:none;-webkit-appearance:none;padding:6px 24px 6px 10px;max-width:100%;line-height:1.1;
+ background:rgba(34,33,30,.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2322211E' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/9px}
+select.chip:hover{background-color:rgba(34,33,30,.18);color:#22211E}
+select.chip.on{color:#F4DEAC;background:#22211E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F4DEAC' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/9px}
+.chips .gap{width:8px}.chips .ours{font:400 12px/1.4 var(--mono);color:var(--faint);flex-basis:100%;margin:0}
+h2{font:650 16px/1.25 var(--ar);margin:0 0 2px}h2 em,.say em{font-style:normal;color:var(--lal)}em.u{font-family:var(--ur);font-weight:600}
+.note{font:400 12px/1.4 var(--mono);color:var(--faint);margin:0 0 10px}
+.say{font:500 19px/1.5 var(--tt);margin:0 0 16px;max-width:64ch}.say b{font-weight:600}.say .chip{vertical-align:2px;margin-left:6px}
+.two{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}.two>*{min-width:0}
+.hrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:2px}.hrow h2{margin:0}.hrow .chips{margin:0}
+#main{width:100%;display:block;cursor:pointer;user-select:none}
+#main text{font:500 11px var(--mono);fill:rgba(34,33,30,.55)}
+.key{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font:400 12px var(--mono);color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:1px;vertical-align:-1px;margin-right:5px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;row-gap:5px;align-items:center;font-size:13px}
+.bars>*{cursor:pointer}.bars .nm{font-weight:500;white-space:nowrap}.bars .v{font:500 12px var(--mono);font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.bars .b{height:14px;background:rgba(var(--irgb),.07);border-radius:1px;overflow:hidden}.bars .b i{display:block;height:100%;background:rgba(158,43,37,.45);border-radius:1px}
+.bars .on.nm{font-weight:700;color:var(--lal)}.bars .on.b i{background:var(--lal)}.bars .on.v{color:var(--lal);font-weight:700}
+.more{font:500 12px var(--mono);color:var(--soft);background:none;border:0;padding:6px 0 0;cursor:pointer;text-decoration:underline}
+.clipbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;align-items:center}.clipbar>span{font:500 12px var(--mono);color:var(--faint);margin-right:2px}
+/* the hits: no picture, the passage is the card */
+.hits{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}
+.hit{background:#FFFDF8;border-radius:2px;padding:12px 16px 13px;min-width:0}
+.hit .src{font:400 12px/1.4 var(--mono);color:var(--faint);display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between}
+.hit .src b{font:600 13.5px/1.3 var(--tt);color:var(--ink)}.hit .src button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.hit .src button:hover{color:var(--ink)}
+.hit .qt{font-family:var(--ur);direction:rtl;text-align:right;font-size:16.5px;line-height:1.95;color:var(--ink);margin-top:5px;overflow-wrap:anywhere}
+.hit .qt.l{direction:ltr;text-align:left;font:400 13.5px/1.6 'Courier Prime',Courier,monospace}
+mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radius:2px}
+.msg{color:var(--soft);font:500 14px var(--tt);padding:8px 0;margin:0}
+.loadmore{margin-top:16px}.loadmore .btn{padding:10px 18px}
+/* what is held, shown before a search */
+.held{columns:3;column-gap:28px}.held>div{break-inside:avoid;margin-bottom:16px}
+.held h3{font:650 13.5px/1.3 var(--ar);margin:0 0 4px}
+.held button{display:flex;justify-content:space-between;gap:10px;width:100%;font:500 13px/1.3 var(--tt);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--hair);padding:5px 0;cursor:pointer;text-align:left}
+.held button span{font:400 12px var(--mono);color:var(--faint);white-space:nowrap}.held button:hover{color:var(--lal)}
+.foot{font-size:12px;color:var(--faint);max-width:90ch}.foot a{color:inherit}.foot .u{font:400 14px/1 var(--ur)}
+#tt{position:fixed;z-index:90;background:#1F1D1B;color:#F4EFE6;font:12.5px/1.45 var(--t);padding:7px 10px;border-radius:3px;display:none;pointer-events:none;white-space:pre-line;max-width:320px}
+.hide{display:none!important}
+@media (max-width:900px){.two{grid-template-columns:1fr;gap:24px}.held{columns:2}}
+@media (max-width:720px){.hits{grid-template-columns:1fr}}
+@media (max-width:640px){.top{padding:16px 14px 0}.wrap{padding:14px 12px 60px;gap:12px}.c{padding:16px 14px}h1{font-size:22px}.say{font-size:17px}.held{columns:1}
+ .btn{padding:0 14px}#q.u{font-size:18px}.hit{padding:11px 12px 12px}.hit .qt{font-size:16px}}
+</style></head><body>
+<header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr">Explore / Urdu digests · <a href="sheet.html?d=urdu-digests">about this data</a></span></header><script src="site.js"></script>
+<div class="wrap">
+  <section class="c search-card">
+    <h1 id="h1">Search the pages of Urdu digests</h1>
+    <p class="sub" id="sub">Search the machine-read text of Pakistan's monthly Urdu story magazines, by magazine, by genre, and by year.</p>
+    <form id="f"><input id="q" class="u" dir="rtl" lang="ur" autocomplete="off" spellcheck="false" placeholder="محبت کی شادی" aria-label="Search words, in Urdu"><button class="btn">Search</button></form>
+    <div class="chips" id="presets"><span>Try</span></div>
+    <div class="chips" id="scope"><span>Search in</span></div>
+    <div class="chips" id="years"><span>Years</span>
+      <select class="chip" id="y0" aria-label="First year"></select><span>to</span><select class="chip" id="y1" aria-label="Last year"></select>
+      <button type="button" class="chip hide" id="yall">All years</button></div>
+  </section>
+
+  <section class="c hide" id="res">
+    <p class="say" id="say"></p>
+    <div class="two" id="two">
+      <div><div class="hrow"><h2 id="y-h">Matching pages by year</h2><div class="chips" id="view"><button type="button" class="chip" data-v="rate">Per 1,000 pages</button><button type="button" class="chip" data-v="count">Page count</button></div></div>
+        <p class="note" id="y-n"></p><svg id="main" height="200"></svg>
+        <div class="key" id="key"></div></div>
+      <div><h2>By magazine</h2><p class="note" id="b-n"></p><div class="bars" id="bars"></div><button class="more" id="more"></button><p class="note" id="b-s" style="margin-top:10px"></p></div>
+    </div>
+  </section>
+
+  <section class="c" id="cl">
+    <h2 id="cl-h"></h2><p class="note" id="cl-n"></p>
+    <div class="clipbar hide" id="cl-s"><span>Order</span><button class="chip" data-s="mix">Across issues</button><button class="chip" data-s="new">Newest first</button><button class="chip" data-s="old">Oldest first</button></div>
+    <div class="hits" id="hits"></div>
+    <div class="held hide" id="held"></div>
+    <div class="loadmore hide" id="lm"><button class="btn" id="lm-b">Show more pages</button></div>
+  </section>
+
+  <p class="foot" id="foot">Counts are by page: a page counts once however often the word is on it. A phrase must stand on one page, so words that run over a page turn are missed. The text was read from the scans by machine and nobody has checked it, so some words are misread and some mentions are missed. Spellings are matched together where only the letter form differs: Arabic and Urdu forms of ye, kaf and he, the hamza forms (<span class="u" lang="ur">لئے</span> and <span class="u" lang="ur">لیے</span>), and words with or without zabar, zer and pesh. <span class="u" lang="ur">آ</span> and <span class="u" lang="ur">ا</span> are kept apart. The genre groups are our own sorting of the titles; the magazines carry no such label. A year or a magazine with fewer than 1,000 pages held gets no share. Where two copies of an issue are held, only the fuller copy is searched. Page numbers count the pages of the scan and can differ from the printed number. <a href="sheet.html?d=urdu-digests">See the data sheet for known gaps.</a></p>
+</div>
+<div id="tt"></div>
+<script>
+const API='https://api.semicolon.pk/digests/',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],tt=$('#tt');
+const AR=/[؀-ۿ]/,LAT=/[a-z]/i,MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+// example words with a plain English gloss
+const EX=[['محبت','love'],['شادی','wedding'],['طلاق','divorce'],['جہیز','dowry'],['قتل','murder'],['پولیس','police'],['جن','jinn'],['خط','letter'],['ٹیلی فون','telephone'],['موبائل','mobile phone'],['انٹرنیٹ','internet'],['کراچی','Karachi'],['محبت کی شادی','love marriage']];
+// how a group reads inside a sentence
+const GSAY={women:"the women's digests",suspense:'the suspense and crime digests',life:'the life story digests',horror:'the horror digests',general:'the general and other digests'};
+const MINY=1000,MINT=1000,PAGE=20;   // a year, or a magazine, needs this many pages held to get a share; hits per request
+let M=null,TI={},S={q:'',group:'',titles:[],y0:null,y1:null,sort:'mix',view:'rate',all:false,T:null},seq=0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=n=>Number(n).toLocaleString('en-US');
+const J=u=>fetch(API+u).then(r=>r.json());
+function tip(t,x,y){tt.textContent=t;tt.style.display='block';tt.style.left=Math.max(8,Math.min(x+14,innerWidth-tt.offsetWidth-8))+'px';tt.style.top=(y+16)+'px'}
+function untip(){tt.style.display='none'}
+// "27 in 1,000": easier to read than a percentage
+function rate(x){if(x==null)return '';const v=x*1000;return (v>=10?N(Math.round(v)):v>=.1?v.toFixed(1).replace(/\.0$/,''):v>0?'under 0.1':'0')+' in 1,000'}
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+const pl=(n,w)=>N(n)+' '+w+(n===1?'':'s');
+const allY=()=>S.y0===M.years[0]&&S.y1===M.years[1];
+const scopeT=()=>S.titles.length?S.titles:S.group?M.groups.find(g=>g[0]===S.group)[2]:M.titles.map(t=>t[0]);
+const den=(t,y)=>((M.den[t]||{})[y]||[0,0])[0];
+const denY=y=>scopeT().reduce((a,t)=>a+den(t,y),0);                                   // pages held in a year, for the chosen magazines
+const denT=t=>{let a=0;for(let y=S.y0;y<=S.y1;y++)a+=den(t,y);return a};              // pages held of a magazine, for the chosen years
+const qparts=()=>S.q.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+const qtag=()=>qparts().map(t=>`<bdi><em class="${AR.test(t)?'u':''}">${esc(t)}</em></bdi>`).join(' or ');
+const scopeSay=()=>S.titles.length===1?`<b>${esc(TI[S.titles[0]][1])}</b>`:S.titles.length>1?`<b>${S.titles.length} chosen magazines</b>`:S.group?`<b>${GSAY[S.group]}</b>`:`all ${M.titles.length} magazines`;
+const yearSay=()=>allY()?'':S.y0===S.y1?` in <b>${S.y0}</b>`:` from <b>${S.y0} to ${S.y1}</b>`;
+const filtered=()=>S.titles.length||S.group||!allY();
+
+function state(){const u=new URL(location);['q','title','group','y0','y1','sort','view'].forEach(k=>u.searchParams.delete(k));
+ if(S.q)u.searchParams.set('q',S.q);if(S.titles.length)u.searchParams.set('title',S.titles.join(','));else if(S.group)u.searchParams.set('group',S.group);
+ if(!allY()){u.searchParams.set('y0',S.y0);u.searchParams.set('y1',S.y1)}if(S.sort!=='mix')u.searchParams.set('sort',S.sort);if(S.view!=='rate')u.searchParams.set('view',S.view);history.replaceState(null,'',u)}
+const qs=off=>`search?q=${encodeURIComponent(S.q)}`+(S.titles.length?`&title=${encodeURIComponent(S.titles.join(','))}`:S.group?`&group=${S.group}`:'')+(allY()?'':`&y0=${S.y0}&y1=${S.y1}`)+`&sort=${S.sort}&offset=${off}&limit=${PAGE}`;
+
+// the controls show the state
+function controls(){
+ $$('#scope .chip[data-g]').forEach(c=>c.classList.toggle('on',!S.titles.length&&c.dataset.g===S.group));
+ const ts=$('#tsel');ts.value=S.titles.length===1?S.titles[0]:'';ts.classList.toggle('on',S.titles.length>0);
+ ts.options[0].textContent=S.titles.length>1?`${S.titles.length} magazines chosen`:'One magazine';
+ $('#y0').value=S.y0;$('#y1').value=S.y1;$('#y0').classList.toggle('on',!allY());$('#y1').classList.toggle('on',!allY());$('#yall').classList.toggle('hide',allY());
+ $$('#view .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===S.view));
+ $$('#cl-s .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===S.sort));
+ $$('#presets .chip').forEach(c=>c.classList.toggle('on',c.dataset.q===S.q));
+ const v=$('#q').value;$('#q').dir=!v||AR.test(v)?'rtl':'ltr';$('#q').classList.toggle('u',!v||AR.test(v));
+}
+// any change of what is searched runs the search again; with no words yet it only shows what is held
+function go(){controls();if(S.q)search(S.q);else{state();wall()}}
+
+async function search(raw){
+ raw=(raw||'').trim();if(!raw){S.q='';return go()}
+ S.q=raw;$('#q').value=raw;controls();state();
+ const my=++seq;$('#held').classList.add('hide');$('#cl-n').textContent='Searching…';
+ let T;try{T=await J(qs(0))}catch(e){T={error:'down'}}
+ if(my!==seq)return;
+ $('#res').classList.remove('hide');
+ if(T.error){S.T=null;$('#two').classList.add('hide');
+  $('#say').textContent=T.error==='empty'?'Enter at least one letter or digit.':/too/.test(T.error)?`That search is too long. Use at most ${M.limits.q} characters, ${M.limits.phrases} phrases separated by commas, and ${M.limits.words} words in a phrase.`:T.error==='timeout'||T.error==='busy'?'That search took too long. Try a rarer word or a shorter phrase.':'Search didn\'t respond. Try again in a moment.';
+  $('#cl').classList.add('hide');$('#hits').innerHTML='';return}
+ S.T=T;draw();hits(T,false);
+}
+
+function draw(){
+ const T=S.T,ys=[];for(let y=M.years[0];y<=M.years[1];y++)ys.push(y);
+ const dAll=ys.filter(y=>y>=S.y0&&y<=S.y1).reduce((a,y)=>a+denY(y),0);
+ if(!T.pages){
+  const any=T.by_year.length||T.by_title.length;
+  $('#say').innerHTML=`No pages match ${qtag()} in ${scopeSay()}${yearSay()}.`+(filtered()&&any?` <button type="button" class="chip" id="wide">Search all magazines and years</button>`:` Check the spelling, or try a shorter phrase.`)+(!AR.test(S.q)&&LAT.test(S.q)?' The magazines are in Urdu script, so type the word in Urdu.':'');
+  const w=$('#wide');if(w)w.onclick=()=>{S.titles=[];S.group='';S.y0=M.years[0];S.y1=M.years[1];go()};
+  if(!any){$('#two').classList.add('hide');return}}
+ else{
+  // one plain sentence first
+  let say=`${qtag()} appears on <b>${pl(T.pages,'page')}</b> in <b>${pl(T.issues,'issue')}</b> of ${scopeSay()}${yearSay()}. That is ${rate(T.pages/dAll)} of the ${N(dAll)} pages held there.`;
+  if(!S.titles.length){const top=T.by_title.map(r=>({t:r[0],r:denT(r[0])>=MINT?r[1]/denT(r[0]):null})).filter(x=>x.r!=null&&(!S.group||TI[x.t][2]===S.group)).sort((a,b)=>b.r-a.r);
+   if(top.length>1&&top[0].r>=top[1].r*1.15)say+=` By share of pages it is most frequent in <b>${esc(TI[top[0].t][1])}</b> (${rate(top[0].r)}).`}
+  $('#say').innerHTML=say}
+ $('#two').classList.remove('hide');
+
+ // pages by year, as bars
+ const by={};T.by_year.forEach(r=>by[r[0]]=r);
+ const isR=S.view==='rate',val=y=>{const n=(by[y]||[0,0,0])[1];if(!isR)return n;const d=denY(y);return d>=MINY?n/d:null};
+ const vals=ys.map(val),mx=Math.max(isR?1e-6:1,...vals.filter(v=>v!=null));
+ const svg=$('#main'),W=svg.clientWidth||640,H=200,L=4,R=4,Tp=20,B=22,bw=(W-L-R)/ys.length,gap=bw>9?2:bw>5?1:.5;
+ let st=nice(mx/2.2);if(!isR)st=Math.max(1,Math.round(st));const top=Math.max(mx*1.14,st*1.04),x=k=>L+k*bw,yv=v=>Tp+(H-Tp-B)*(1-v/top);
+ let h='';
+ [0,1,2].forEach(k=>{const v=st*k;if(v>top)return;h+=`<line x1="${L}" x2="${W-R}" y1="${yv(v)}" y2="${yv(v)}" stroke="rgba(43,42,39,${k?.09:.3})"/>`;if(k)h+=`<text x="${L+2}" y="${yv(v)-4}">${isR?rate(v):N(v)} pages</text>`});
+ const step=bw*5>=38?5:10;
+ ys.forEach((y,k)=>{const sel=y>=S.y0&&y<=S.y1,v=vals[k];
+  if(y%step===0)h+=`<text x="${x(k)+bw/2}" y="${H-6}" text-anchor="middle">${y}</text>`;
+  if(v==null){if(denY(y)>0)h+=`<rect x="${x(k)+gap/2}" y="${yv(0)-4}" width="${bw-gap}" height="4" fill="rgba(34,33,30,${sel?.22:.1})"/>`;return}
+  if(v>0)h+=`<rect x="${(x(k)+gap/2).toFixed(1)}" y="${yv(v).toFixed(1)}" width="${(bw-gap).toFixed(1)}" height="${Math.max(1.5,yv(0)-yv(v)).toFixed(1)}" fill="rgba(158,43,37,${sel?.85:.25})"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+ const at=e=>{const r=svg.getBoundingClientRect();return Math.max(0,Math.min(ys.length-1,Math.floor(((e.clientX-r.left)/r.width*W-L)/bw)))};
+ svg.onmousemove=e=>{const y=ys[at(e)],[,n,ni]=by[y]||[y,0,0],d=denY(y),di=scopeT().reduce((a,t)=>a+((M.den[t]||{})[y]||[0,0])[1],0);
+  tip(`${y}\n`+(d?`${N(n)} of ${N(d)} pages match`+(d>=MINY?` (${rate(n/d)})`:'')+`\nin ${N(ni)} of ${pl(di,'issue')} held`+(d<MINY?'\nToo few pages held to give a share.':'')+(n?(S.y0===y&&S.y1===y?'\nClick to go back to all years.':'\nClick to see pages from this year.'):''):'No issues held for this year.'),e.clientX,e.clientY)};
+ svg.onmouseleave=untip;
+ svg.onclick=e=>{const y=ys[at(e)];if(S.y0===y&&S.y1===y){S.y0=M.years[0];S.y1=M.years[1]}else{if(!(by[y]||[0,0])[1])return;S.y0=y;S.y1=y}untip();go()};
+ $('#y-h').innerHTML=`Pages with ${qtag()} by year`;
+ $('#y-n').textContent=(isR?'Each bar is one year: the share of the pages held from that year that match.':'Each bar is one year: the number of matching pages. More issues are held from 2011 to 2018, so those bars are taller.')+' Click a year to see its pages.';
+ $('#key').innerHTML=(isR?`<span><i style="background:rgba(34,33,30,.22);height:4px;vertical-align:1px"></i>fewer than ${N(MINY)} pages held, no share</span>`:'')+(allY()?'':`<span><i style="background:rgba(158,43,37,.25)"></i>outside the chosen years</span>`);
+
+ // magazines as bars
+ const rows=T.by_title.map(r=>{const d=denT(r[0]);return{t:r[0],n:r[1],ni:r[2],d,r:d?r[1]/d:0}});
+ let list=isR?rows.filter(x=>x.d>=MINT).sort((a,b)=>b.r-a.r):rows.sort((a,b)=>b.n-a.n);
+ const small=isR?rows.filter(x=>x.d<MINT):[],bm=Math.max(1e-9,...list.map(x=>isR?x.r:x.n));
+ const shown=S.all?list.slice():list.slice(0,10);S.titles.forEach(t=>{if(!shown.find(x=>x.t===t)){const x=list.find(x=>x.t===t);if(x)shown.push(x)}});
+ const sel=new Set(S.titles.length||S.group?scopeT():[]);   // the chosen magazines, or those of the chosen group, are marked
+ $('#bars').innerHTML=shown.map(x=>{const on=sel.has(x.t)?' on':'';return `<span class="nm${on}" data-t="${x.t}">${esc(TI[x.t][1])}</span><span class="b${on}" data-t="${x.t}"><i style="width:${(100*(isR?x.r:x.n)/bm).toFixed(1)}%"></i></span><span class="v${on}" data-t="${x.t}">${isR?rate(x.r):N(x.n)}</span>`}).join('')||'<span class="msg" style="grid-column:1/-1;cursor:default">No magazine has matching pages in these years.</span>';
+ $('#more').textContent=S.all?'Show top 10 only':`Show all ${list.length} magazines with matches`;$('#more').classList.toggle('hide',list.length<=10);
+ $('#b-n').textContent=(isR?'Share of each magazine\'s pages that match':'Matching pages in each magazine')+(allY()?'':S.y0===S.y1?`, in ${S.y0}`:`, ${S.y0} to ${S.y1}`)+'. Click a magazine to search only in it.';
+ $('#b-s').textContent=small.length?`Too few pages held to give a share: ${small.map(x=>`${TI[x.t][1]} (${pl(x.n,'matching page')})`).join(', ')}.`:'';
+ $$('#bars>[data-t]').forEach(el=>{const x=rows.find(y=>y.t===el.dataset.t);
+  el.onmousemove=e=>tip(`${TI[x.t][1]}\n${N(x.n)} of ${N(x.d)} pages match (${rate(x.r)})\nin ${pl(x.ni,'issue')}`+(S.titles.length===1&&S.titles[0]===x.t?'\nClick to search every magazine again.':'\nClick to search only this magazine.'),e.clientX,e.clientY);el.onmouseleave=untip;
+  el.onclick=()=>{if(S.titles.length===1&&S.titles[0]===x.t)S.titles=[];else{S.titles=[x.t];S.group=''}untip();go()}});
+}
+
+function card(h){
+ const body=h.snip.map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join(''),txt=h.snip.join(''),ur=AR.test(txt);
+ return `<div class="hit"><div class="src"><b>${esc(h.name)}</b><span>${MON[h.month-1]} ${h.year} · scan page ${h.page} of ${h.of}</span></div><div class="qt${ur?'':' l'}" lang="${ur?'ur':'en'}">${h.cut[0]?'… ':''}${body}${h.cut[1]?' …':''}</div>`+
+  `<div class="src" style="margin-top:4px"><span>${h.n>1?`${N(h.n)} matching pages in this issue`:'The only matching page in this issue'}</span></div></div>`;
+}
+function hits(T,add){
+ $('#held').classList.add('hide');$('#cl').classList.toggle('hide',!T.pages);$('#cl-s').classList.toggle('hide',!T.pages);
+ $('#cl-h').innerHTML=T.pages?`Pages with ${qtag()}`+(filtered()?` in ${scopeSay().replace(/<\/?b>/g,'')}${yearSay().replace(/<\/?b>/g,'')}`:''):'';
+ if(!add)$('#hits').innerHTML='';
+ $('#hits').insertAdjacentHTML('beforeend',T.hits.map(card).join(''));
+ const shown=$$('#hits .hit').length;
+ $('#cl-n').textContent=T.pages?`Showing ${N(shown)} of ${pl(T.pages,'matching page')}. `+(S.sort==='mix'?'One page from each issue comes first, so the list starts wide.':S.sort==='new'?'Newest issues first.':'Oldest issues first.')+' Each passage is cut to about 30 words around the first match on the page.':'';
+ $('#lm').classList.toggle('hide',!T.more);
+ $('#lm-b').onclick=async()=>{const my=seq;$('#lm-b').disabled=true;let R;try{R=await J(qs(shown))}catch(e){R={error:1}}$('#lm-b').disabled=false;if(my!==seq)return;if(R.error){$('#lm').classList.add('hide');return}hits(R,true)};
+}
+
+// before any search: what is held, by group
+function wall(){
+ ++seq;S.T=null;$('#res').classList.add('hide');$('#cl').classList.remove('hide');$('#cl-s').classList.add('hide');$('#lm').classList.add('hide');$('#hits').innerHTML='';
+ $('#cl-h').textContent=`The ${M.titles.length} magazines`;$('#cl-n').textContent='Type an Urdu word above to search them all, or click a magazine to search only in it. The groups are our own sorting; the magazines carry no genre label.';
+ $('#held').innerHTML=M.groups.map(g=>`<div><h3>${esc(g[1])}</h3>${g[2].map(t=>{const x=TI[t];return `<button type="button" data-t="${t}" class="${S.titles.includes(t)?'on':''}">${esc(x[1])}<span>${pl(x[3],'issue')} · ${x[5]===x[6]?x[5]:x[5]+' to '+x[6]}</span></button>`}).join('')}</div>`).join('');
+ $('#held').classList.remove('hide');
+ $$('#held button').forEach(b=>b.onclick=()=>{S.titles=[b.dataset.t];S.group='';controls();state();$('#q').focus();scrollTo({top:0,behavior:'smooth'})});
+}
+
+(async()=>{
+ try{M=await J('meta');if(!M.titles)throw 0}catch(e){$('#cl-h').textContent='';$('#hits').innerHTML='<p class="msg">Can\'t reach the search service right now.</p>';return}
+ M.titles.forEach(t=>TI[t[0]]=t);S.y0=M.years[0];S.y1=M.years[1];
+ $('#h1').textContent=`Search ${N(Math.round(M.pages/1000)*1000)} pages of Urdu digests`;
+ $('#sub').innerHTML=`Search the machine-read text of <b>${N(M.issues)} issues</b> of <b>${M.titles.length} monthly Urdu story magazines</b>, ${M.years[0]} to ${M.years[1]}. Type a word or a phrase in Urdu. Separate other spellings with commas to count them together.`;
+ $('#presets').insertAdjacentHTML('beforeend',EX.map(e=>`<button type="button" class="chip u" data-q="${e[0]}"><b dir="rtl">${e[0]}</b><small>${e[1]}</small></button>`).join(''));
+ $$('#presets .chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
+ // magazine or genre
+ $('#scope').insertAdjacentHTML('beforeend',`<button type="button" class="chip" data-g="">All magazines</button>`+M.groups.map(g=>`<button type="button" class="chip" data-g="${g[0]}" title="${esc(g[2].map(t=>TI[t][1]).join(', '))}">${esc(g[1])}</button>`).join('')+
+  `<span class="gap"></span><select class="chip" id="tsel" aria-label="One magazine"><option value="">One magazine</option>${M.groups.map(g=>`<optgroup label="${esc(g[1])}">${g[2].map(t=>`<option value="${t}">${esc(TI[t][1])} (${N(TI[t][3])} issues)</option>`).join('')}</optgroup>`).join('')}</select><p class="ours">The genre groups are our own sorting of the titles. The magazines carry no such label.</p>`);
+ $$('#scope .chip[data-g]').forEach(c=>c.onclick=()=>{S.group=c.dataset.g;S.titles=[];go()});
+ $('#tsel').onchange=e=>{S.titles=e.target.value?[e.target.value]:[];S.group='';go()};
+ let o='';for(let y=M.years[0];y<=M.years[1];y++)o+=`<option>${y}</option>`;$('#y0').innerHTML=o;$('#y1').innerHTML=o;
+ $('#y0').onchange=e=>{S.y0=+e.target.value;if(S.y1<S.y0)S.y1=S.y0;go()};$('#y1').onchange=e=>{S.y1=+e.target.value;if(S.y0>S.y1)S.y0=S.y1;go()};
+ $('#yall').onclick=()=>{S.y0=M.years[0];S.y1=M.years[1];go()};
+ $$('#view .chip').forEach(c=>c.onclick=()=>{S.view=c.dataset.v;controls();state();if(S.T)draw()});
+ $$('#cl-s .chip').forEach(c=>c.onclick=()=>{if(S.sort===c.dataset.s)return;S.sort=c.dataset.s;go()});
+ $('#more').onclick=()=>{S.all=!S.all;draw()};
+ $('#f').onsubmit=e=>{e.preventDefault();search($('#q').value)};
+ $('#q').oninput=()=>{const v=$('#q').value;$('#q').dir=!v||AR.test(v)?'rtl':'ltr';$('#q').classList.toggle('u',!v||AR.test(v))};
+ // a link from another page can carry the search: ?q= and, if wanted, &title= or &group=, &y0= &y1=
+ const Q=new URLSearchParams(location.search),yr=k=>{const v=parseInt(Q.get(k),10);return v>=M.years[0]&&v<=M.years[1]?v:null};
+ S.titles=(Q.get('title')||'').split(',').map(t=>M.titles.find(x=>x[0].toLowerCase()===t.trim().toLowerCase())).filter(Boolean).map(x=>x[0]);
+ if(!S.titles.length&&M.groups.find(g=>g[0]===Q.get('group')))S.group=Q.get('group');
+ if(yr('y0')!=null)S.y0=yr('y0');if(yr('y1')!=null)S.y1=yr('y1');if(S.y0>S.y1)[S.y0,S.y1]=[S.y1,S.y0];
+ if(['new','old'].includes(Q.get('sort')))S.sort=Q.get('sort');if(Q.get('view')==='count')S.view='count';
+ $('#q').value=Q.get('q')||'';S.q=(Q.get('q')||'').trim();go();
+ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.T)draw()},150)});
+})();
+</script></body></html>

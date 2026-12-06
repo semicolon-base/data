@@ -495,14 +495,6 @@ window.SHEET = {
  },
  "questions": [
   {
-   "q": "How often does <b>divorce</b> (طلاق) come up, and has that changed?",
-   "a": "The word is said in 5,569 of the 24,942 episodes (22%), and in 572 of the 715 dramas. On the private channels it has held steady: it is in 25% of their episodes from 2015 to 2019 (1,900 of 7,645) and 24% from 2020 to 2026 (3,060 of 12,724). PTV says it far less often, in 9% of its 3,608 episodes.",
-   "explore": {
-    "href": "explore-dramas.html?q=%D8%B7%D9%84%D8%A7%D9%82",
-    "label": "Explore more"
-   }
-  },
-  {
    "q": "Do characters say <b>Khuda Hafiz</b> or <b>Allah Hafiz</b>, and did that shift?",
    "a": "It shifted. In episodes first shown before 2000, Khuda Hafiz is said in 53% (678 of 1,291) and Allah Hafiz in 7% (87). In episodes from 2020 to 2026, Allah Hafiz is said in 35% (4,853 of 13,849) and Khuda Hafiz in 29% (4,038). The episodes from before 2000 are all PTV. Within PTV the change is the same: by 2020 to 2026 Khuda Hafiz is down to 19% of its 1,125 episodes and Allah Hafiz is up to 26%.",
    "explore": {

@@ -128,7 +128,7 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 <div class="list" id="list"></div>
 <script src="site.js"></script>
 <script>
-const IDS=['newspaper-articles', 'akhbar-front-pages', 'tv-pk', 'parliament', 'elections', 'textbooks', 'law', 'archives', 'urdu-digests', 'urdu-books', 'tv-dramas', 'social-media'];IDS.splice(0,IDS.length,...IDS.filter(i=>!["chughtai-library", "law"].includes(i)));const L=document.getElementById('list');
+const IDS=['newspaper-articles', 'akhbar-front-pages', 'tv-pk', 'parliament', 'elections', 'textbooks', 'law', 'archives', 'urdu-digests', 'urdu-books', 'tv-dramas', 'social-media'];IDS.splice(0,IDS.length,...IDS.filter(i=>!["chughtai-library"].includes(i)));const L=document.getElementById('list');
 L.innerHTML=IDS.map(i=>`<a class="it no" id="i-${i}" href="sheet.html?d=${i}"><span class="m">not written</span><b>${i}</b><p></p></a>`).join('');
 (function next(k){if(k>=IDS.length)return;const id=IDS[k],sc=document.createElement('script');window.SHEET=null;sc.src='data/'+id+'.js';
  sc.onload=()=>{const S=window.SHEET,el=document.getElementById('i-'+id);if(S){el.classList.remove('no');el.querySelector('.m').textContent=S.kind+' / '+S.family;el.querySelector('b').textContent=S.title;const d=document.createElement('div');d.innerHTML=S.facts[0];el.querySelector('p').textContent=d.textContent}next(k+1)};

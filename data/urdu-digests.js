@@ -681,10 +681,6 @@ window.SHEET = {
  },
  "questions": [
   {
-   "q": "Do people in the stories part with <b>Khuda hafiz</b> or <b>Allah hafiz</b>?",
-   "a": "They switched within about fifteen years. In the four longest-running women's digests (Khawateen, Shuaa, Kiran, Pakeeza), Allah hafiz (اللہ حافظ) was 7% of the two farewells in the 67 issues before 1996, 35% in the 109 issues from 2001 to 2005, and 59% in the 101 issues from 2006 to 2010. It has stayed near 62% in the 667 issues since 2011, so the older Khuda hafiz (خدا حافظ) is still said. In the crime digests Suspense and Jasoosi the older farewell kept its lead, at 77% of farewells in their 165 issues from 2011 to 2018."
-  },
-  {
    "q": "What did a <b>digest cost</b>, and when did the price jump?",
    "a": "The cover price used to hold for years at a time, and then it more than doubled in under two years. Khawateen, Shuaa and Kiran, which come from one publisher and share a price, cost 30 rupees in 1996, 35 rupees from late 2000 to May 2008, and 70 rupees from June 2018 to May 2021. By March 2023 the price was 150 rupees. This is the price printed on the opening pages, which we could read in 568 of their 877 issues, the earliest being 5 rupees for Kiran in August 1978."
   },

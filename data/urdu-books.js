@@ -2207,8 +2207,7 @@ window.SHEET = {
    "<b>Missing years</b>: 487 books, more than a third, have no recorded year and are left out of the chart",
    "<b>Years as recorded</b>: we take each year from the library's record and have not checked it against the book. Some are the year of a reprint",
    "<b>Few early and recent books</b>: of the books with a year, 91 are from before 1940 and 31 are from 2000 onwards",
-   "<b>Rough topics</b>: the library files the books under 68 labels that mix subjects (Poetry, History) with magazine names (Nuqoosh, Nigar). We grouped them into the ten lines of the chart",
-   "<b>More books to add</b>: <span data-tip=\"2,188 more Urdu books from the Internet Archive, with their text, are held apart and are not yet part of this sheet.\" tabindex=\"0\">2,188 more Urdu books</span> that we hold are not yet part of this sheet"
+   "<b>Rough topics</b>: the library files the books under 68 labels that mix subjects (Poetry, History) with magazine names (Nuqoosh, Nigar). We grouped them into the ten lines of the chart"
   ]
  },
  "qa": [
@@ -2230,7 +2229,7 @@ window.SHEET = {
   },
   {
    "q": "Does this cover all of our Urdu books?",
-   "a": "No. This sheet covers one literary collection of 1,356 books. We also hold 2,188 more Urdu books from the Internet Archive that are not yet part of this sheet."
+   "a": "No. This sheet covers one literary collection of 1,356 books."
   },
   {
    "q": "Can I get access to this data for research purposes?",

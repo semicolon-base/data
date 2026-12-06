@@ -702,10 +702,9 @@ window.SHEET = {
    "<b>Reported cases only</b>: a journal prints the judgments its editors select. Judgments that no journal reported are not here, and neither are the district courts",
    "<b>Seven journals, not all</b>: <span data-tip=\"7,218 judgments here cite a PCrLJ report, but the volumes of that journal are not in the collection.\" tabindex=\"0\">the Pakistan Criminal Law Journal (PCrLJ)</span> and other law journals are not included",
    "<b>Missing years</b>: Pakistan Tax Decisions has no cases for 1961, 1962 and 1975 to 1979, and almost none for 1967, 1970 and 1974. Pakistan Labour Cases has almost none for 1975 and 1980",
-   "<b>Courts, judges, parties and outcomes</b> are being put into a consistent form and are <span data-tip=\"As collected, the court is blank on 20,211 cases and the judges on 35,671. In 821 cases the line naming the judges sits where a party's name should be. No field records who won. That is only in the text of the judgment.\" tabindex=\"0\">not yet reliable to filter on</span>",
    "<b>Missing text</b>: 552 cases have no judgment text, 3,598 have no headnote and <span data-tip=\"A decision date is printed for about 133,300 cases (96%). The rest can be placed only by the year of the volume.\" tabindex=\"0\">about 5,700 print no decision date</span>",
    "<b>Citations and misprints</b>: <span data-tip=\"685 of them are placed in the chart by the year of the decision. 183 cases have no usable year at all and are not plotted. Some citations use compressed codes that are only partly tidied.\" tabindex=\"0\">868 citations have a damaged or missing year</span>. Printing errors in names, dates and numbers are copied as they are, so <span data-tip=\"78 decision dates read earlier than 1947 or later than 2026. Nearly all are misprints, such as 1917 for 1977.\" tabindex=\"0\">a few dates are impossible</span>",
-   "<b>Repeats</b>: the same judgment reported in two journals is counted twice and has not been merged. <span data-tip=\"These are judgments whose text matches exactly in two journals, so the true number is higher. 181 are tax rulings of the Supreme Court printed in both PTD and SCMR.\" tabindex=\"0\">A first check found at least 312</span>"
+   "<b>Repeats</b>: the same judgment reported in two journals is counted twice. <span data-tip=\"These are judgments whose text matches exactly in two journals, so the true number is higher. 181 are tax rulings of the Supreme Court printed in both PTD and SCMR.\" tabindex=\"0\">A first check found at least 312</span>"
   ]
  },
  "qa": [
@@ -731,7 +730,7 @@ window.SHEET = {
   },
   {
    "q": "Which courts are covered?",
-   "a": "The Supreme Court of Pakistan, the High Courts at Lahore, Karachi, Peshawar, Quetta and Islamabad, the Federal Shariat Court, the courts of Azad Jammu and Kashmir and Gilgit-Baltistan, and tax, labour, service and election tribunals. Older volumes add the Federal Court, the Privy Council and the Dacca High Court. We do not give counts by court yet, because the court names are not in a consistent form."
+   "a": "The Supreme Court of Pakistan, the High Courts at Lahore, Karachi, Peshawar, Quetta and Islamabad, the Federal Shariat Court, the courts of Azad Jammu and Kashmir and Gilgit-Baltistan, and tax, labour, service and election tribunals. Older volumes add the Federal Court, the Privy Council and the Dacca High Court."
   },
   {
    "q": "Where do these come from?",

@@ -727,7 +727,7 @@ window.SHEET = {
   },
   {
    "q": "What is a page here?",
-   "a": "One page of the scanned magazine. An issue is usually 150 to 300 pages. We have not yet divided the issues into stories, so a search returns pages rather than whole stories."
+   "a": "One page of the scanned magazine. An issue is usually 150 to 300 pages. The issues are not divided into stories, so a search returns pages rather than whole stories."
   },
   {
    "q": "Can I read the original pages?",

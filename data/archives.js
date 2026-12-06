@@ -13,14 +13,7 @@ window.SHEET = {
   "Spans <b>1928 to 1960</b> in the issues we hold, which come from <span data-tip=\"1928, 1929, 1930, 1931, 1934, 1938, 1939, 1940, 1945, 1946, 1947, 1956, 1957, and 1960.\" tabindex=\"0\">14 of those 33 years</span>",
   "We have archived 7,344 scanned pages across <b>111 issues</b>"
  ],
- "actions": [
-  {
-   "label": "Open the archive",
-   "href": "https://pakhtoon.semicolon.pk/",
-   "primary": true,
-   "tip": "Read and search every issue, in Pashto and in English."
-  }
- ],
+ "actions": [],
  "coverage": {
   "label": "Scanned pages by year",
   "firstYear": 1928,

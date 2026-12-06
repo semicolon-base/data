@@ -565,6 +565,10 @@ window.SHEET = {
    "a": "No. We kept dramas that had finished and whose full episodes were on YouTube in November 2026. Dramas still on air then are left out, and so is anything a channel never posted."
   },
   {
+   "q": "Are dramas in Pakistan's regional languages included?",
+   "a": "Not yet. Every drama here is in Urdu. We are working on adding dramas in regional languages such as Pashto, Sindhi, and Punjabi."
+  },
+  {
    "q": "What is a trope?",
    "a": "A story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. We have not built a list of tropes yet. As a first step, every five-minute scene has been labelled with themes (46 of them, such as family honour or revenge) and plot events (32 of them, such as a proposal, a death, or an arrest)."
   },

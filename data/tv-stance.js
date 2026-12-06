@@ -1,37 +1,23 @@
 // One data sheet. Every fact comes from the tv-stance cards, the 2026-11-30 build note, the findings page, and queries of 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "tv-stance",
  "kind": "Derived data",
  "family": "TV",
- "title": "Stance toward political targets in Pakistani TV news",
+ "title": "Stance in TV news",
+ "lead": "<b>2.94 million evaluations</b>",
  "facts": [
-  "<b>2.94 million stance evaluations</b> toward 110 political targets across <span data-tip=\"Dunya News, ARY News, Geo News, Express News, BOL News, PTV News, Hum News, Aaj TV, 24 News, and Samaa TV.\" tabindex=\"0\">ten Pakistani news channels</span>",
-  "Extracted by <span data-tip=\"gemma-3-27b-it read each chunk and extracted every evaluation of any tracked target mentioned in it. Qwen3-32B then audited each candidate.&#10;&#10;Human reviewers haven't labelled these records.\" tabindex=\"0\"><b>a language model</b></span> from 175-word chunks of English transcripts",
-  "Captures the <b>target, stance score</b> (-2 to +2), <b>speaker voice</b>, and <span data-tip=\"Organized across three linked tables:&#10;&#10;Units: 3.48M chunks of roughly 175 words each.&#10;&#10;Pairs: 8.67M chunk-target pairs where a tracked target is mentioned, noting whether an evaluation was found.&#10;&#10;Stance records: 7.87M rows (zero or more per pair), each an evaluation or a neutral mention. Every record joins to a pair, and every pair to a unit.\" tabindex=\"0\"><b>supporting quote</b></span>",
-  "Separates <b>quoted speakers</b> (2.37M evaluations) from the <b>channel's own voice</b> (568K)",
-  "Runs from <b>May 2024 to May 2026</b>, with eight channels stopping in February 2026"
+  "<b>Stance</b> is how someone on air speaks of a person, party, institution or country: for it, against it, or neither",
+  "A language model read the news in English translation and marked each passage that judges one of <span data-tip=\"40 people, 24 institutions, 15 countries, eight parties and 23 others.\" tabindex=\"0\"><b>110 political targets</b></span>",
+  "Each evaluation has its target, a score from <b>-2 (against) to +2 (for)</b>, the words it rests on, and who is speaking",
+  "<b>2.37 million</b> evaluations come from quoted speakers, and <b>568,000</b> from the channels' own anchors and reporters",
+  "Built from the Pakistani TV news transcripts, on <span data-tip=\"Dunya News, ARY News, Geo News, Express News, BOL News, PTV News, Hum News, Aaj TV, 24 News and Samaa TV.\" tabindex=\"0\">ten channels</span>",
+  "Spans <b>May 2024 to May 2026</b>, with <span data-tip=\"Eight channels end on 9 February 2026. Only PTV News and Samaa TV have anything after that, up to 5 May 2026.\" tabindex=\"0\">eight channels ending in February 2026</span>",
+  "We have <b>2.94 million evaluations</b>, and 4.93 million neutral mentions of the same targets"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the rows.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. The text is not public."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Coverage by channel",
+  "label": "Evaluations by channel and month",
   "firstMonth": "2024-05",
   "unit": "evaluations",
   "series": [
@@ -65,7 +51,8 @@ window.SHEET = {
      0,
      0,
      0
-    ]
+    ],
+    "tip": "1,320 evaluations have no date and are not plotted."
    },
    {
     "name": "ARY News",
@@ -129,7 +116,8 @@ window.SHEET = {
      0,
      0,
      0
-    ]
+    ],
+    "tip": "4,593 evaluations have no date and are not plotted."
    },
    {
     "name": "Express News",
@@ -225,7 +213,8 @@ window.SHEET = {
      10135,
      14265,
      1674
-    ]
+    ],
+    "tip": "34 evaluations have no date and are not plotted."
    },
    {
     "name": "Hum News",
@@ -321,7 +310,8 @@ window.SHEET = {
      0,
      0,
      0
-    ]
+    ],
+    "tip": "Very little from July 2024 to April 2025."
    },
    {
     "name": "Samaa TV",
@@ -353,148 +343,121 @@ window.SHEET = {
      0,
      0,
      210
-    ]
+    ],
+    "tip": "Starts in August 2025. Nothing in March and April 2026."
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No"
-  },
-  {
-   "label": "Audited against human labels",
-   "value": "No",
-   "tip": "Audited only by a second language model, which measured target precision at 0.90, voice accuracy at 0.88, and recall at 0.55."
-  },
-  {
-   "label": "Latest broadcast",
-   "value": "May 2026",
-   "tip": "Newest chunk is from 5 May 2026 (PTV News and Samaa TV). The other eight channels end on 9 Feb 2026. Dates are video upload dates."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "Yes",
-   "tip": "110 targets from an entity list frozen on 16 Aug 2026: 40 people, 24 institutions, 15 countries, eight parties, and 23 others, matched via 500 English and 717 Urdu aliases."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Publicly shareable",
-   "value": "No",
-   "tip": "Stance records include quoted spans from copyrighted broadcasts collected for research, so we can't release them publicly."
-  }
- ],
  "samples": {
-  "label": "Sample stance records",
+  "label": "Sample evaluations and mentions",
   "items": [
    {
     "excerpt": "There is consensus that reforms are needed in the justice system, civil judges.",
     "source": "Hum News",
     "title": "Quoted speaker, evaluation",
-    "note": "21 Oct 2024 · Supreme Court · stance -1"
+    "note": "21 Oct 2024 · Supreme Court · score -1"
    },
    {
     "excerpt": "The Prime Minister expressed gratitude for the invitation to participate in the Victory Day ceremony of Azerbaijan.",
     "source": "24 News",
     "title": "Quoted speaker, evaluation",
-    "note": "7 Nov 2025 · Shehbaz Sharif · stance +1"
+    "note": "7 Nov 2025 · Shehbaz Sharif · score +1"
    },
    {
     "excerpt": "You could also call this a beautiful year in Pakistan's history.",
     "source": "Express News",
     "title": "Quoted speaker, evaluation",
-    "note": "30 Dec 2024 · Pakistan · stance +1"
+    "note": "30 Dec 2024 · Pakistan · score +1"
    },
    {
     "excerpt": "occupied Kashmir was the only area where internet… There was a closure, and the students there, especially the children, were deprived of education.",
     "source": "PTV News",
     "title": "Quoted speaker, neutral report",
-    "note": "23 Jun 2024 · India · -1, not a stance"
+    "note": "23 Jun 2024 · India · neutral report"
    }
   ]
  },
  "questions": [
-  "How often is <b>the army</b> evaluated by quoted guests versus the channel's own anchors and reporters?",
-  "Which targets are <b>mentioned frequently</b> but rarely judged positively or negatively?",
-  "How did stance toward <b>India</b> shift across 2025?",
-  "What share of evaluations target <b>foreign countries</b> compared to Pakistani political actors?"
+  {
+   "q": "Do the channels pass judgment in their <b>own voice</b>, or leave it to the people they quote?",
+   "a": "Mostly they leave it to the people they quote. Of 2.94 million evaluations, 2.37 million (81%) are by quoted speakers such as guests and politicians, and 568,000 are by the channel's own anchors and reporters. On the scale from -2 to +2, the channels' own voice averages +0.03. All evaluations taken together average -0.19."
+  },
+  {
+   "q": "How often is a politician or an institution <b>named without being judged</b>?",
+   "a": "More often than not. Of 7.87 million mentions of the 110 targets, 63% are neutral reports. 2.94 million carry a judgment."
+  },
+  "Which <b>countries</b> are spoken of most warmly on air, and which most harshly?",
+  "Which kinds of <b>quoted speakers</b> do most of the judging: ministers, opposition politicians or analysts?"
  ],
  "gaps": {
-  "label": "Known gaps & quirks",
+  "label": "Known gaps",
   "items": [
-   "No stance record has been labelled by hand; our only quality check is <span data-tip=\"In our cross-model audit, kind precision was 0.69, target precision 0.90, voice accuracy 0.88, stance within one point 0.66, wrong sign 3.2%, and recall 0.55.\" tabindex=\"0\">one model auditing another</span>",
-   "<b>Neutral reports</b>: make up 63% of all rows, yet <span data-tip=\"4.93M neutral reports still have a number from -2 to +2 in the stance column; only 22% are 0. Filter kind to 'evaluation' before counting or averaging.\" tabindex=\"0\">still have a number in the stance column</span>",
-   "<b>24 News</b> (Jul 2024 to Apr 2025): <span data-tip=\"Starting in May 2025, 24 News jumps to roughly 16,000 chunks a month; we haven't traced the full cause. Separately, 14,951 of its videos were transcribed as Hindi and never translated.\" tabindex=\"0\">only 200 to 500 chunks a month</span>",
-   "<b>Quoted speakers</b>: the speaker is <span data-tip=\"holder_entity_id is filled on 305,348 of 2.37M quoted evaluations, and a free-text speaker name appears on 29%. Government figures resolve at 86%, while the judiciary resolves at 45%.\" tabindex=\"0\">linked to a known entity on just 13%</span> of quoted evaluations",
-   "<b>Ambiguous 'ipp' alias</b>: matches <span data-tip=\"The alias for Istehkam-e-Pakistan Party also triggers on 'independent power producer'. That affects 1,571 evaluations, which we drop in our study.\" tabindex=\"0\">two unrelated meanings</span> (a political party and power producers)",
-   "<b>Hero and villain roles</b>: count them <span data-tip=\"Because multiple records can share one chunk-target pair, records repeat their pair's role about 1.38 times on average. In our checks, counting roles from the records table overcounts villains by 66%.\" tabindex=\"0\">from the pairs table, never from records</span>"
+   "<b>Checked by a second program only</b>: a second language model went over the labels. <span data-tip=\"By the same check, the label of evaluation or neutral report was right on 69%. The score was within one point on 66%, and had the wrong sign on 3.2%.\" tabindex=\"0\">It agreed on the target for 90% and on who was speaking for 88%</span>. No person has gone through them",
+   "<b>Missed evaluations</b>: by the same check, only about 55% of the evaluations on air were found. A passage with none recorded may still hold one",
+   "<b>Only named targets</b>: a passage was read only if it names one of the 110 targets. <span data-tip=\"2.75 million of 3.48 million passages of about 175 words each.\" tabindex=\"0\">About four passages in five do</span>",
+   "<b>Who is speaking</b>: for quoted evaluations, the speaker is tied to a known person or body <span data-tip=\"305,348 of 2.37 million. A name as heard is recorded on 29%.\" tabindex=\"0\">on only 13%</span>",
+   "<b>IPP</b>: the short name of the Istehkam-e-Pakistan Party is also short for independent power producer. 1,571 evaluations are caught by this",
+   "<b>Thin stretches</b>: 24 News has <span data-tip=\"200 to 500 passages a month, against about 16,000 a month from May 2025.\" tabindex=\"0\">very little from July 2024 to April 2025</span>. Eight channels end on 9 February 2026",
+   "<b>Dates</b>: the date is the day the channel posted the video. 15,872 mentions have no date"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover everything these channels said about these targets?",
-   "a": "It doesn't cover everything these channels aired about the targets. We only ran stance extraction on chunks that explicitly named one of our 110 targets (2.75M of 3.48M chunks) within videos we transcribed and translated. Recall is also 0.55, meaning a chunk with no recorded evaluation may simply have been missed."
+   "q": "What is an evaluation?",
+   "a": "A passage in which someone on air speaks for or against a target. \"You could also call this a beautiful year in Pakistan's history\" is an evaluation of Pakistan with a score of +1. A neutral report names the target without judging it."
   },
   {
-   "q": "Why are there three tables?",
-   "a": "Each of the three tables represents a different level of detail. The units table has one row per 175-word chunk (3.48M), the pairs table has one row per chunk and target mentioned (8.67M), and the stance records table has one row per evaluation or neutral mention (7.87M). Join records to pairs on unit and target, and pairs to units on unit."
+   "q": "Who are the 110 targets?",
+   "a": "40 people, 24 institutions, 15 countries, eight parties and 23 others. Examples are Shehbaz Sharif, the Supreme Court, India and PTI. Each target is recognised by the names it goes by in Urdu and in English."
   },
   {
-   "q": "Who checked these labels?",
-   "a": "Only other language models have checked these labels so far. An audit with Qwen3-32B measured target precision at 0.90, voice accuracy at 0.88, and the wrong polarity sign on 3.2% of evaluations. Under our study's filters, the table reproduces our count of 2,880,626 evaluations."
+   "q": "What does the score mean?",
+   "a": "It runs from -2, against the target, to +2, for it. The language model gave the score from the words of the passage."
   },
   {
-   "q": "Why keep the two voices apart?",
-   "a": "Separating the two voices matters because they point in opposite directions. Quoted speakers account for 81% of evaluations, pulling the overall average to -0.19, while the channels' own voice averages +0.03. Pooling them mostly reflects which guests a channel puts on air."
+   "q": "What is the channel's own voice?",
+   "a": "The channel's anchor or reporter speaking. A quoted speaker is anyone else: a guest, a politician, or a clip of someone talking. A few passages are marked unclear."
   },
   {
-   "q": "Can I rely on the dates?",
-   "a": "Dates are generally reliable to the day, though they are video upload dates that haven't been audited against YouTube, and 15,872 records have no date at all. Because stance chunks don't line up one-to-one with agenda story units, linking the two requires our separate mapping tables."
+   "q": "How was the news read?",
+   "a": "The English translation of each video was divided into passages of about 175 words. A language model read every passage that names a target and marked each evaluation or neutral mention it found."
   },
   {
-   "q": "Can this dataset be shared outside semicolon?",
-   "a": "We can't share this dataset outside semicolon because the labels and quoted spans come from copyrighted broadcasts and aren't cleared for release."
+   "q": "Can this data be shared outside the collective?",
+   "a": "We do not share this data outside the collective, because it is built on broadcasts that are under copyright. If you are a researcher with a question it could answer, email us at hello@semicolon.pk."
   }
  ],
  "table": {
-  "label": "Table preview",
+  "label": "A few evaluations and mentions",
   "columns": [
    {
     "name": "channel",
     "tip": "TV channel",
-    "width": "11%"
+    "width": "12%"
    },
    {
     "name": "date",
-    "tip": "Upload date of the video",
+    "tip": "The day the channel posted the video",
     "width": "11%"
    },
    {
     "name": "target",
-    "tip": "Tracked target the record is about",
-    "width": "15%"
+    "tip": "The target being spoken of",
+    "width": "18%"
    },
    {
     "name": "kind",
     "tip": "Evaluation or neutral report",
-    "width": "11%"
-   },
-   {
-    "name": "stance",
-    "tip": "-2 (against) to +2 (for)",
-    "width": "7%"
+    "width": "13%"
    },
    {
     "name": "voice",
     "tip": "The channel's own voice or a quoted speaker",
-    "width": "8%"
+    "width": "9%"
    },
    {
-    "name": "evidence",
-    "tip": "English span the model quoted as evidence",
+    "name": "words",
+    "tip": "The English words the label rests on",
     "width": "37%"
    }
   ],
@@ -504,7 +467,6 @@ window.SHEET = {
     "2026-02-02",
     "Bilawal Bhutto Zardari",
     "neutral report",
-    0,
     "own",
     "And today we have come from Karachi. … Bilawal."
    ],
@@ -513,7 +475,6 @@ window.SHEET = {
     "2024-11-22",
     "Army / the establishment",
     "neutral report",
-    -1,
     "own",
     "In Balochistan, there is a military operation."
    ],
@@ -522,7 +483,6 @@ window.SHEET = {
     "2026-01-03",
     "Pakistan",
     "neutral report",
-    2,
     "quoted",
     "the events of last year raised the heads of Pakistanis living around the world with pride"
    ],
@@ -531,7 +491,6 @@ window.SHEET = {
     "2025-06-18",
     "India",
     "evaluation",
-    -1,
     "quoted",
     "They have been discredited in front of the whole world, and at the military level as well, they..."
    ],
@@ -540,7 +499,6 @@ window.SHEET = {
     "2025-01-30",
     "PTI",
     "neutral report",
-    -1,
     "quoted",
     "Pervez Khattak will also not remain Chairman PTI for much longer."
    ],
@@ -549,41 +507,28 @@ window.SHEET = {
     "2025-11-15",
     "Pakistan",
     "neutral report",
-    -1,
     "quoted",
     "Amend Pakistan, amend it"
    ]
   ],
   "notes": [
    {
-    "column": "kind",
-    "note": "An evaluation judges the target; a neutral report only describes it. 63% of rows are neutral reports. Filter to evaluations before any stance count."
+    "column": "target",
+    "note": "One of the 110 targets."
    },
    {
-    "column": "stance",
-    "note": "-2 to +2 as returned by the model. On neutral reports the value is present but does not mean stance."
+    "column": "kind",
+    "note": "An evaluation judges the target. A neutral report only describes it. 63% are neutral reports."
    },
    {
     "column": "voice",
-    "note": "\"own\" is the channel's anchor or reporter (stored as outlet); \"quoted\" is a guest, politician, or clip; a few rows are \"unclear\"."
+    "note": "\"own\" is the channel's anchor or reporter. \"quoted\" is a guest, a politician or a clip."
    },
    {
-    "column": "target",
-    "note": "One of our 110 tracked targets, joined from its display name."
-   },
-   {
-    "column": "evidence",
-    "note": "Short English span from the machine translation. Often a single clause."
-   },
-   {
-    "column": "quoted speaker",
-    "note": "Stored as holder: for quoted evaluations, who expressed the view, with a free-text name (29%) and a linked entity ID (13%)."
-   },
-   {
-    "column": "unit id",
-    "note": "The chunk the record came from, as video id and chunk number. Joins to the pairs and units tables."
+    "column": "words",
+    "note": "A short piece of the English (machine translated) text, often a single clause."
    }
   ],
-  "fine": "The remaining 19 columns store pipeline metadata (snapshot name, IDs, segment boundaries, matched aliases, the unsure flag, and date source)."
+  "fine": "Each evaluation also has its score from -2 to +2 and, where it could be identified, the name of the quoted speaker."
  }
 };

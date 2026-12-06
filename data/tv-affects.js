@@ -1,37 +1,22 @@
 // One data sheet. Facts from the tv-affects card, its METHODS.md, the affects pipeline source, the TV build note, the findings page, and queries of 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "tv-affects",
  "kind": "Derived data",
  "family": "TV",
- "title": "Machine affect scores on Pakistani TV news speech",
+ "title": "Emotion in TV news",
+ "lead": "<b>17.3 million sentences</b>",
  "facts": [
-  "<b>17.3 million sentences</b> across 163,503 videos from <span data-tip=\"Geo News (8.43M sentences), BOL News (5.93M), 24 News HD (2.67M), and Dunya News (0.29M).\" tabindex=\"0\"><b>four of ten</b> Pakistani channels</span>",
-  "Scored in a single run on 29 June 2026 using <span data-tip=\"Sentiment: cardiffnlp/twitter-roberta-base-sentiment-latest.&#10;&#10;Emotion: j-hartmann/emotion-english-distilroberta-base.&#10;&#10;Evidence versus intuition: word-embedding similarity to two short word lists. Moral-emotional words: dictionary counts following Brady et al.&#10;&#10;We reused the exact setup from an earlier YouTube study so the scores can be compared across both datasets.\" tabindex=\"0\"><b>off-the-shelf English models</b></span> and word lists",
-  "Gives each <b>sentence</b> its <span data-tip=\"Three sentiment probabilities and seven emotion probabilities (anger, disgust, fear, joy, sadness, surprise, neutral). Each set sums to 1.\" tabindex=\"0\"><b>sentiment and emotion probabilities</b></span>, plus <span data-tip=\"EMI measures a sentence's similarity to an evidence word list minus its similarity to an intuition word list, standardized within each batch of 200 videos.\" tabindex=\"0\">an evidence-minus-intuition score</span>",
-  "<b>English only</b>: scored on <span data-tip=\"142,516 videos translated by Gemma 3 27B and 20,987 by Llama 3.1 70B.\" tabindex=\"0\"><b>machine translations</b></span> of Urdu broadcasts",
-  "Covers videos uploaded between <b>July 2024 and February 2026</b>"
+  "Every sentence of the news on four channels, scored for <b>sentiment</b> (negative, neutral or positive) and for <b>emotion</b> (anger, disgust, fear, joy, sadness, surprise or neutral)",
+  "The scores were given by software that reads English, working from the English (machine translated) text of the Urdu speech",
+  "Each sentence also has <span data-tip=\"How close the sentence is to a list of evidence words, minus how close it is to a list of intuition words.\" tabindex=\"0\">a score for evidence against intuition</span> and a count of <span data-tip=\"Words that appear both on a list of moral words and on a list of emotional words.\" tabindex=\"0\">moral-emotional words</span>",
+  "Built from the Pakistani TV news transcripts, for <span data-tip=\"Geo News (8.43 million sentences), BOL News (5.93 million), 24 News HD (2.67 million) and Dunya News (0.29 million).\" tabindex=\"0\"><b>four of the ten channels</b></span>",
+  "Spans <b>July 2024 to February 2026</b>",
+  "We have scores for <b>17.3 million sentences</b> from 163,503 videos"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the scores.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. The text is not public."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was scored and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Coverage by channel",
+  "label": "Scored sentences by channel and month",
   "firstMonth": "2024-07",
   "unit": "sentences",
   "series": [
@@ -114,7 +99,8 @@ window.SHEET = {
      312134,
      290628,
      70141
-    ]
+    ],
+    "tip": "About 35 videos a month from July 2024 to April 2025, then roughly 1,900 a month."
    },
    {
     "name": "Dunya News",
@@ -141,7 +127,8 @@ window.SHEET = {
      24926,
      31839,
      9777
-    ]
+    ],
+    "tip": "Only 2,639 videos have scores."
    },
    {
     "name": "ARY News",
@@ -307,35 +294,6 @@ window.SHEET = {
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No"
-  },
-  {
-   "label": "Audited against human labels",
-   "value": "No",
-   "tip": "Human reviewers haven't labelled any of these sentences, and the off-the-shelf models and word lists haven't been validated on Pakistani TV."
-  },
-  {
-   "label": "Latest video",
-   "value": "Feb 2026",
-   "tip": "Newest scored videos were uploaded in February 2026; we generated the affect scores on 29 June 2026."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "No"
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Publicly shareable",
-   "value": "No",
-   "tip": "These sentences and scores come from copyrighted broadcasts collected for research and aren't cleared for public release."
-  }
- ],
  "samples": {
   "label": "Sample scored sentences",
   "items": [
@@ -343,73 +301,72 @@ window.SHEET = {
     "excerpt": "Even though the players were practicing on the same ground, they didn't even bother to look at each other.",
     "source": "BOL News",
     "title": "Heavy Rainfall And Flood | Emergency Alert | BOL News Bulletin At 8 AM",
-    "note": "9 Sep 2025 · disgust 0.60 · neutral 0.55"
+    "note": "9 Sep 2025 · emotion: disgust 0.60 · sentiment: neutral 0.55"
    },
    {
     "excerpt": "Present, Trump, his people were always there.",
     "source": "BOL News",
     "title": "Field Marshal Played Important Role In Iran-Israel Ceasefire",
-    "note": "24 Jun 2025 · neutral 0.91 · positive 0.58"
+    "note": "24 Jun 2025 · emotion: neutral 0.91 · sentiment: positive 0.58"
    },
    {
     "excerpt": "I will appear on TV today, the full plan is to watch the match together, God willing.",
     "source": "Geo News",
     "title": "Seven passengers offloaded, gunned down in Barkhan | Geo News 12 PM Bulletin",
-    "note": "19 Feb 2025 · neutral 0.70 · positive 0.82"
-   },
-   {
-    "excerpt": "I will also quote this here, my client was…",
-    "source": "Geo News",
-    "title": "Qasim Ali Shah EXPOSES Social Media's Dark Secret on Mental Health in Jirga",
-    "note": "11 Jan 2025 · neutral 0.81 · cut mid-sentence"
+    "note": "19 Feb 2025 · emotion: neutral 0.70 · sentiment: positive 0.82"
    }
   ]
  },
  "questions": [
-  "Does <b>Geo News</b> score angrier than <b>BOL News</b> on the same news days?",
-  "Does <b>negative sentiment</b> spike in the week following a major security incident?",
-  "Which channel leans more heavily on <b>evidence</b> language than on <b>intuition</b> language?",
-  "How often do broadcasts use <b>moral-emotional language</b> across election and crisis periods?"
+  {
+   "q": "How much of TV news speech carries <b>any emotion</b> at all?",
+   "a": "Under a third, by this measure. 69% of the 17.3 million sentences come out neutral for emotion, and 71% come out neutral for sentiment."
+  },
+  "Does <b>Geo News</b> sound angrier than <b>BOL News</b> on the same day's news?",
+  "Does <b>fear</b> rise in the week after a major attack, and how long does it last?",
+  "Which channel leans more on the language of <b>evidence</b>, and which on <b>intuition</b>?",
+  "When do anchors reach for <b>moral language</b>: in elections, court verdicts or wars?"
  ],
  "gaps": {
-  "label": "Known gaps & quirks",
+  "label": "Known gaps",
   "items": [
-   "Scores haven't been checked against human judgment on Pakistani TV",
-   "<b>Six missing channels</b>: ARY, Samaa, Express, Hum, Aaj, and PTV News were never scored",
-   "<b>24 News HD</b> (Jul 2024 to Apr 2025): averages about 35 videos a month before jumping to <span data-tip=\"14,951 of its transcribed videos were decoded as Hindi, have no English translation, and therefore weren't scored.\" tabindex=\"0\">roughly 1,900</span>",
-   "<b>Dunya News</b>: only 2,639 videos were scored, out of 70,176 translated to date",
-   "<b>Sentence splitting</b>: breaks after abbreviations like Mr. and Dr., creating <span data-tip=\"Rows consisting solely of Mr., Dr., Mrs., or Ms. Another 0.85M rows are three words or fewer, like 'Okay.' and 'Yes.'\" tabindex=\"0\">13,981 rows that are just an honorific</span>",
-   "<b>Translation noise</b>: because every score reads the English text, <span data-tip=\"Geo News videos were translated by two different models (Gemma and Llama).\" tabindex=\"0\">translation errors</span> flow straight into the scores"
+   "<b>Four channels only</b>: ARY News, Samaa TV, Express News, Hum News, Aaj TV and PTV News have no scores",
+   "<b>Dunya News</b>: only 2,639 of its videos have scores",
+   "<b>24 News HD</b>: about 35 videos a month from July 2024 to April 2025, then <span data-tip=\"14,951 of its videos were written out in Hindi letters, have no English translation, and so have no scores.\" tabindex=\"0\">roughly 1,900 a month</span>",
+   "<b>Odd scores</b>: the software was made for other kinds of English text, and some scores are plainly off. \"I was about to talk to you just a little while ago\" scores 0.46 for joy",
+   "<b>Translation</b>: every score is read from the English, so a mistake in the translation becomes a mistake in the score",
+   "<b>Filler</b>: promos and small talk are scored like the news. \"Subscribe and press the bell\" appears 15,408 times and \"Okay.\" 10,406 times. About 5% of sentences are three words or fewer",
+   "<b>Broken sentences</b>: a sentence is cut after Mr., Dr., Mrs. and Ms., which leaves 13,981 sentences that are only a title"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover all Pakistani TV news?",
-   "a": "It only covers four of our ten Pakistani channels, scored once over the translations available on 29 June 2026. Geo News and BOL News account for 83% of all rows, while Dunya News has only 2,639 videos."
+   "q": "What do the scores mean?",
+   "a": "For each sentence the software gives three numbers for sentiment that add up to 1, and seven numbers for emotion that add up to 1. The largest is taken as the sentence's label. \"Kamala Harris is losing her popularity\" comes out as sadness (0.73) and negative (0.85). The label is the software's reading. No person rated the sentences."
   },
   {
-   "q": "What is an affect label here?",
-   "a": "Each label reflects a model's top probability rather than a human judgment. Every sentence receives three sentiment probabilities and seven emotion probabilities, and we take the highest score as its label. Overall, 69% of sentences come out neutral on emotion and 71% neutral on sentiment."
+   "q": "What is the score for evidence against intuition?",
+   "a": "A number for whether a sentence leans toward the language of evidence or the language of intuition. It is how close the sentence is to a list of evidence words, minus how close it is to a list of intuition words."
   },
   {
-   "q": "Has anyone checked the labels?",
-   "a": "Nobody has checked these scores against human ratings on Pakistani TV broadcasts. Because the models were trained on English text from other domains, quirky scores are easy to spot: \"I was about to talk to you just a little while ago\" scores 0.46 for joy."
+   "q": "What are moral-emotional words?",
+   "a": "Words that are on both a list of moral words and a list of emotional words. We count how many each sentence has."
   },
   {
-   "q": "How clean is the text?",
-   "a": "The text is noisy, with broadcast filler and channel promos scored alongside actual reporting. \"Okay.\" appears 10,406 times and \"Subscribe and press the bell\" appears 15,408 times, while roughly 5% of all rows are three words or fewer."
+   "q": "Which channels are here, and how much of each?",
+   "a": "Geo News has 8.43 million sentences and BOL News 5.93 million. Together they are 83% of the total. 24 News HD has 2.67 million and Dunya News 0.29 million."
   },
   {
-   "q": "Can I join it to dates and stories?",
-   "a": "You can join the scores to video metadata using the video ID. The table itself has no date column, so dates come from our videos table (where 2,902 scored videos only have an approximate date), and segment numbers refer to the translation file rather than the raw transcript."
+   "q": "How is a sentence dated?",
+   "a": "By the day the channel posted its video. 2,902 of the videos have only an approximate date."
   },
   {
-   "q": "Can this dataset be shared outside semicolon?",
-   "a": "We can't share this dataset outside semicolon yet because the sentences are translated from copyrighted broadcasts and the scores aren't cleared for release."
+   "q": "Can this data be shared outside the collective?",
+   "a": "We do not share this data outside the collective, because it is built on broadcasts that are under copyright. If you are a researcher with a question it could answer, email us at hello@semicolon.pk."
   }
  ],
  "table": {
-  "label": "Table preview",
+  "label": "A few scored sentences",
   "columns": [
    {
     "name": "channel",
@@ -418,33 +375,33 @@ window.SHEET = {
    },
    {
     "name": "date",
-    "tip": "Upload date, from the videos table",
+    "tip": "The day the channel posted the video",
     "width": "11%"
    },
    {
     "name": "sentence",
-    "tip": "One sentence of the English translation",
-    "width": "35%"
+    "tip": "One sentence of the English (machine translated) text",
+    "width": "34%"
    },
    {
     "name": "emotion",
-    "tip": "Top emotion and its probability",
+    "tip": "The strongest emotion and its score",
     "width": "12%"
    },
    {
     "name": "sentiment",
-    "tip": "Top sentiment and its probability",
+    "tip": "The strongest sentiment and its score",
     "width": "12%"
    },
    {
-    "name": "emi",
-    "tip": "Evidence minus intuition, z-scored per batch",
-    "width": "9%"
+    "name": "evidence vs intuition",
+    "tip": "Above zero leans toward evidence words, below zero toward intuition words",
+    "width": "11%"
    },
    {
-    "name": "moral",
+    "name": "moral words",
     "tip": "Count of moral-emotional words",
-    "width": "10%"
+    "width": "9%"
    }
   ],
   "rows": [
@@ -505,26 +462,26 @@ window.SHEET = {
   ],
   "notes": [
    {
-    "column": "date",
-    "note": "Not in this table. Taken from the videos table by video id; usually the upload day."
+    "column": "sentence",
+    "note": "One sentence of the English (machine translated) text. The speech is predominantly in Urdu."
    },
    {
     "column": "emotion",
-    "note": "Seven probabilities that sum to 1: anger, disgust, fear, joy, sadness, surprise, neutral. The table keeps all seven; the preview shows the largest."
+    "note": "Seven scores that add up to 1: anger, disgust, fear, joy, sadness, surprise, neutral. The preview shows the largest."
    },
    {
     "column": "sentiment",
-    "note": "Three probabilities that sum to 1: negative, neutral, positive."
+    "note": "Three scores that add up to 1: negative, neutral, positive. The preview shows the largest."
    },
    {
-    "column": "emi",
-    "note": "Similarity to an evidence word list minus similarity to an intuition word list, z-scored within batches of 200 videos. The raw, unscaled difference is kept too."
+    "column": "evidence vs intuition",
+    "note": "Closeness to a list of evidence words minus closeness to a list of intuition words."
    },
    {
-    "column": "moral",
-    "note": "Words found in both a morality and an affect dictionary. Separate counts for moral-only, emotion-only, positive, and negative words."
+    "column": "moral words",
+    "note": "How many words in the sentence are on both a list of moral words and a list of emotional words."
    }
   ],
-  "fine": "The remaining columns store evidence and intuition similarities, additional word counts, speaker labels, segment timings, and pipeline metadata (IDs, snapshot name, join flag)."
+  "fine": "Each sentence also has all seven emotion scores, all three sentiment scores and its place in the video."
  }
 };

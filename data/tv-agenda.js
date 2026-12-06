@@ -1,39 +1,25 @@
 // One data sheet. Every fact here comes from the dataset cards, their METHODS.md, the build note, the findings page, and queries of 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "tv-agenda",
  "kind": "Derived data",
  "family": "TV",
- "title": "Issue labels for Pakistani TV news story units",
+ "title": "Issues in TV news",
+ "lead": "<b>4.27 million stories</b>",
  "facts": [
-  "<b>4.27 million story units</b> tagged with issues across <span data-tip=\"Geo News, ARY News, Express News, Dunya News, BOL News, Aaj TV, Hum News, PTV News, Samaa TV, and 24 News HD.\" tabindex=\"0\">ten Pakistani TV news channels</span>",
-  "Classified by <span data-tip=\"Run at temperature 0 on the English translation of each unit, using a prompt listing all 70 issues under our 14-domain codebook.\" tabindex=\"0\"><b>gemma-3-27b-it</b></span> against a <b>fixed 70-issue codebook</b>",
-  "Assigns one <b>issue</b>, its broader <b>domain</b>, a <span data-tip=\"The model picks from a small set of discrete scores rather than a smooth range: 78% of labels are scored 0.95.\" tabindex=\"0\">confidence score</span>, and a <span data-tip=\"Usually four to eight words written by the model, such as &quot;terrorist arrests near afghanistan border&quot;, along with boilerplate and public-affairs flags.\" tabindex=\"0\">short subject line</span>",
-  "Separates <span data-tip=\"Our study's public-affairs scope includes every issue except eight non-news or non-policy categories: national cricket, sports and events, cricket administration, South Asian sports, programme filler, weather, personal lives, and kite flying.\" tabindex=\"0\"><b>public-affairs</b></span> coverage (3.39M units) from <b>eight excluded categories</b> like sports and filler (0.87M)",
-  "Runs from <b>May 2024 through May 2026</b>, though eight channels end in February 2026"
+  "Every story in Pakistani TV news, labelled with the <b>issue</b> it is about, such as the security situation, the Israel-Palestine conflict, or political rallies",
+  "A language model read each story in English translation and chose one issue from <span data-tip=\"The 70 issues are grouped under 11 broader subjects. 4,254 stories (0.10%) fitted none of the 70.\" tabindex=\"0\"><b>a fixed list of 70</b></span>",
+  "Each story also has <span data-tip=\"Usually four to eight words written by the language model, such as &quot;terrorist arrests near afghanistan border&quot;.\" tabindex=\"0\">a short subject line</span>",
+  "<b>3.39 million</b> stories are about public affairs. The other 0.87 million fall under <span data-tip=\"The eight are national cricket, cricket administration, South Asian sports, other sports and events, weather, personal lives, kite flying and programme filler.\" tabindex=\"0\">eight issues such as sport, weather and programme filler</span>",
+  "Built from the Pakistani TV news transcripts, on <span data-tip=\"Geo News, ARY News, Express News, Dunya News, BOL News, Aaj TV, Hum News, PTV News, Samaa TV and 24 News HD.\" tabindex=\"0\">ten channels</span>",
+  "Spans <b>May 2024 to May 2026</b>, with <span data-tip=\"Eight channels stop on 9 February 2026. PTV News runs to 4 May 2026 and Samaa TV to 5 May 2026.\" tabindex=\"0\">eight channels ending in February 2026</span>",
+  "We have an issue for each of <span data-tip=\"4,266,850 stories.\" tabindex=\"0\"><b>4.27 million stories</b></span>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the rows.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. The text is not public."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Coverage by channel",
+  "label": "Labelled stories by channel and month",
   "firstMonth": "2024-05",
-  "unit": "story units",
+  "unit": "stories",
   "series": [
    {
     "name": "Geo News",
@@ -321,7 +307,8 @@ window.SHEET = {
      0,
      0,
      275
-    ]
+    ],
+    "tip": "Starts on 24 August 2025. Nothing in March and April 2026."
    },
    {
     "name": "24 News HD",
@@ -353,149 +340,116 @@ window.SHEET = {
      0,
      0,
      0
-    ]
+    ],
+    "tip": "Fewer than 1,000 stories a month from July 2024 to April 2025."
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No"
-  },
-  {
-   "label": "Audited against human coders",
-   "value": "No",
-   "tip": "We don't have a human-labelled benchmark yet. Internal checks confirm the table reproduces our study's 3,335,317 public-affairs units and 486,491 daily events.&#10;&#10;Moving the labelling server to a different GPU changed 7.60% of issue labels. On the broader domain layer, the model agreed with itself 46.6% of the time under the 14-domain codebook and 88.2% under the 11-domain version."
-  },
-  {
-   "label": "Latest story unit",
-   "value": "May 2026",
-   "tip": "PTV News runs through 4 May 2026 and Samaa TV through 5 May 2026. The other eight channels stop on 9 Feb 2026. Dates are inherited from the story units."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "Issues only",
-   "tip": "One issue label per unit; people, parties, and places aren't tagged in this table."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Publicly shareable",
-   "value": "No",
-   "tip": "The issue labels and subject lines are built on copyrighted broadcasts collected for research, and aren't cleared for public release."
-  }
- ],
  "samples": {
-  "label": "Sample story units",
+  "label": "Sample labelled stories",
   "items": [
    {
     "excerpt": "The Punjab government has placed a bounty of one crore on the heads of twenty dacoits. Hezbollah and Israel are attacking each other.",
     "source": "ARY News",
     "title": "israel hezbollah conflict escalation attacks",
-    "note": "25 Aug 2024 · Israel Palestine Conflict · 0.95"
+    "note": "25 Aug 2024 · Israel Palestine Conflict"
    },
    {
     "excerpt": "Which party is it that is no longer part of this government that 'drowned' PIA? I want to make this clear to all my friends, it is not my responsibility to fix PIA.",
     "source": "ARY News",
     "title": "pia sale and government responsibility",
-    "note": "3 Nov 2024 · Pakistani Institutions & Media · 0.95"
-   },
-   {
-    "excerpt": "I am talking about the Sir Wajjar project. This industrial… this which is ahead… So, going to Karachi… The biggest bridge.",
-    "source": "BOL News",
-    "title": "industrial bridge project inauguration karachi",
-    "note": "23 Dec 2025 · AI Youth & Infrastructure · 0.85"
+    "note": "3 Nov 2024 · Pakistani Institutions & Media"
    },
    {
     "excerpt": "We, on the 9th… We are, God willing, holding a large gathering in Swabi. Upon which, God willing, a liveable [or 'limbal'] update will be given going forward.",
     "source": "Dunya News",
     "title": "pti rally announcement swabi rights",
-    "note": "2 Nov 2024 · Political Rallies & Public Protest · 0.95"
+    "note": "2 Nov 2024 · Political Rallies & Public Protest"
    }
   ]
  },
  "questions": [
-  "How much coverage did each channel give to <b>Israel and Palestine</b> each month?",
+  {
+   "q": "How much of what news channels air is <b>sport, weather and filler</b>?",
+   "a": "About one story in five. Of 4.27 million stories, 0.87 million fall under eight issues: national cricket, cricket administration, South Asian sports, other sports and events, weather, personal lives, kite flying and programme filler. The other 3.39 million are about public affairs."
+  },
+  {
+   "q": "How often do <b>several channels</b> carry the same story on the same day?",
+   "a": "We grouped stories that cover the same news on the same day into 685,063 events. 70% of the events are a single story on a single channel. 48,106 events, about 7%, run on three or more channels. Talk shows are left out of this grouping."
+  },
   "Which issues get far more airtime on <b>one channel</b> than on the other nine?",
-  "How did the share of <b>sports and filler</b> versus public-affairs news change across major political crises?",
-  "Which news events drew coverage across <b>three or more channels</b> on the same day?"
+  "Which issues drop out of the news when a <b>political crisis</b> takes over?",
+  "Do <b>talk shows</b> and bulletins give their time to the same issues?"
  ],
  "gaps": {
-  "label": "Known gaps & quirks",
+  "label": "Known gaps",
   "items": [
-   "Human coders haven't validated the issue labels at scale",
-   "<b>24 News HD</b> (Jul 2024 to Apr 2025): fewer than 1,000 units a month, before jumping to about 22,000",
-   "<b>Samaa TV</b>: begins 24 Aug 2025, with no labelled units in March or April 2026",
-   "<b>Hardware sensitivity</b>: <span data-tip=\"Measured in a separate test. We didn't record which host or GPU ran the appended channels.\" tabindex=\"0\">switching to a different GPU changed 7.60%</span> of issue labels",
-   "<b>Two domain columns</b>: <span data-tip=\"domain_pred is the model's raw guess under the 14-domain codebook. domain_derived maps each issue to our 11-domain codebook. Always aggregate using domain_derived, never domain_pred.\" tabindex=\"0\">derived from two different codebooks</span>; always use the derived column",
-   "<b>Event clusters</b>: <span data-tip=\"825,157 talk-show and boilerplate units aren't grouped into events. Clustering runs one month at a time, so a story crossing a month boundary splits into two events.\" tabindex=\"0\">talk shows aren't clustered</span>, and 70% of events contain just a single unit"
+   "<b>Labels can shift</b>: the issues were chosen by a language model. When the same labelling was run again on a different computer, 7.6% of stories got a different issue",
+   "<b>One issue per story</b>: a story that touches two issues is filed under one of them",
+   "<b>No names</b>: the people, parties and places in a story are not labelled",
+   "<b>24 News HD</b>: fewer than 1,000 stories a month from July 2024 to April 2025, then about 22,000 a month",
+   "<b>Samaa TV</b>: nothing before 24 August 2025, and nothing in March or April 2026",
+   "<b>After February 2026</b>: eight channels stop on 9 February 2026",
+   "<b>Events</b>: <span data-tip=\"825,157 stories, from talk shows and programme filler, are left out of the grouping.\" tabindex=\"0\">talk shows are not grouped into events</span>. A story that runs across the end of a month is split into two events"
   ]
  },
  "qa": [
   {
-   "q": "Does every story unit have a label?",
-   "a": "Every Pakistani story unit in this snapshot has exactly one issue label (4,266,850 units in all), with 4,254 (0.10%) falling into none_of_these. Keep in mind that eight channels end in February 2026 and 24 News HD is sparse before May 2025."
+   "q": "What is an issue?",
+   "a": "The subject a story is about, chosen from a fixed list of 70. Examples are Pakistan Security Situation, Israel Palestine Conflict, Political Rallies & Public Protest, and Deaths and Accidents. The 70 issues are grouped under 11 broader subjects. Every story gets exactly one issue."
   },
   {
-   "q": "How were the labels checked?",
-   "a": "We checked the table against our own study totals rather than human coders, confirming that it reproduces our 3,335,317 public-affairs units and 486,491 daily events. No issue labels have been audited against human coders at scale."
+   "q": "What is a story?",
+   "a": "One stretch of a news broadcast about one subject: an item in a bulletin, or a stretch of a talk show."
+  },
+  {
+   "q": "Who decided which issue a story is about?",
+   "a": "A language model. It read the English translation of each story, picked the issue from the list of 70, and wrote the short subject line."
+  },
+  {
+   "q": "What counts as public affairs?",
+   "a": "Every issue except eight: national cricket, cricket administration, South Asian sports, other sports and events, weather, personal lives, kite flying and programme filler."
   },
   {
    "q": "What is an event?",
-   "a": "An event groups story units covering the same news story on the same day across all ten channels. We embedded each unit with BGE-M3, linked pairs with cosine similarity of 0.70 or higher, and clustered them using Leiden. That groups 3.44M units into 685,063 events; the median event is a single unit, while 48,106 events span three or more channels."
+   "a": "A group of stories that cover the same news on the same day, across all ten channels. 3.44 million stories fall into 685,063 events. Most events are a single story."
   },
   {
-   "q": "Which domain column should I use?",
-   "a": "Always use domain_derived. It maps cleanly from each issue under our 11-domain codebook and is safe to aggregate across time and channels. The other column, domain_pred, is the model's raw guess under the 14-domain codebook used in the prompt and shouldn't be aggregated."
+   "q": "Does every story have an issue?",
+   "a": "Yes. Each of the 4,266,850 stories has exactly one. 4,254 of them, or 0.10%, fitted none of the 70 issues and are marked that way."
   },
   {
-   "q": "Can I compare Pakistan with other countries?",
-   "a": "You can't compare countries issue by issue. While this dataset also includes 165,649 labels for Germany, the US, Brazil, Bangladesh, and India, we built each country's codebook separately from its own broadcasts (86 to 123 issues each). Any matching issue name across two countries is coincidental."
-  },
-  {
-   "q": "Can this dataset be shared outside semicolon?",
-   "a": "We can't share this dataset publicly yet because the labels and text come from copyrighted broadcasts, and the codebooks belong to a study we haven't published yet."
+   "q": "Can this data be shared outside the collective?",
+   "a": "We do not share this data outside the collective, because it is built on broadcasts that are under copyright. If you are a researcher with a question it could answer, email us at hello@semicolon.pk."
   }
  ],
  "table": {
-  "label": "Table preview",
+  "label": "A few labelled stories",
   "columns": [
    {
     "name": "channel",
     "tip": "TV channel",
-    "width": "10%"
+    "width": "11%"
    },
    {
     "name": "date",
-    "tip": "Broadcast date of the story unit",
+    "tip": "Date of the story",
     "width": "11%"
    },
    {
     "name": "issue",
-    "tip": "One of 70 codebook issues, or none_of_these",
-    "width": "16%"
-   },
-   {
-    "name": "domain",
-    "tip": "domain_derived, from the 11-domain codebook",
-    "width": "14%"
-   },
-   {
-    "name": "conf",
-    "tip": "Model's stated confidence",
-    "width": "6%"
+    "tip": "One of the 70 issues",
+    "width": "21%"
    },
    {
     "name": "subject",
-    "tip": "Short subject line written by the model",
-    "width": "17%"
+    "tip": "Short subject line written by the language model",
+    "width": "22%"
    },
    {
     "name": "text",
-    "tip": "English translation of the unit, from tv-story-units (truncated here)",
-    "width": "26%"
+    "tip": "English (machine translated), cut short here",
+    "width": "35%"
    }
   ],
   "rows": [
@@ -503,8 +457,6 @@ window.SHEET = {
     "Hum News",
     "2024-11-27",
     "PTI Founder Imprisonment Proceedings",
-    "pti_legal_proceedings",
-    "0.95",
     "bushra bibi car incident firing reports",
     "After that, it was said about the container that the generator, it is damaged, so all the lights went off. The generator moved forward. Bushra Sahiba messaged me"
    ],
@@ -512,8 +464,6 @@ window.SHEET = {
     "Geo News",
     "2025-03-06",
     "Pakistan Security Situation",
-    "national_security_pakistan",
-    "0.95",
     "terrorist arrests near afghanistan border",
     "Security forces yesterday, in an operation in the Toba Kakri area close to the Pakistan-Afghanistan border in Balochistan, successfully arrested four major terrorists."
    ],
@@ -521,8 +471,6 @@ window.SHEET = {
     "24 News HD",
     "2025-09-21",
     "Personal Lives & Society",
-    "social_issues_pakistan",
-    "0.95",
     "remembering qawwal maqbool ahmed sabri",
     "The renowned qawwal, Maqbool Ahmed Sabri, has been gone for fourteen years. The Sabri Brothers, who gained fame throughout the world through Qawwali and the singing"
    ],
@@ -530,8 +478,6 @@ window.SHEET = {
     "ARY News",
     "2025-10-24",
     "Personal Lives & Society",
-    "social_issues_pakistan",
-    "0.90",
     "family grief, abusive videos, police response",
     "Some are hitting, some are kicking, some are cursing and shouting. They kept us roaming around all day. Around seven or eight o'clock, they brought us here to eat."
    ],
@@ -539,8 +485,6 @@ window.SHEET = {
     "PTV News",
     "2026-03-21",
     "Deaths and Accidents",
-    "social_issues_pakistan",
-    "0.95",
     "father mourns son's death in conflict",
     "Sir, my son was also martyred before this. After that, I am also standing here. And there are children, they are also standing behind the army. Shama Kashana are standing."
    ],
@@ -548,8 +492,6 @@ window.SHEET = {
     "Hum News",
     "2024-10-06",
     "Program Filler Content",
-    "broadcast_program_content",
-    "0.95",
     "unintelligible speech filling broadcast time",
     "Our tradition is... Our tradition is... that in bad times Left in the public, left in power. Now IG Sahib, after that… They have begun to break courage. Thank you."
    ]
@@ -557,29 +499,17 @@ window.SHEET = {
   "notes": [
    {
     "column": "issue",
-    "note": "Chosen by gemma-3-27b-it from the Pakistani 70-issue codebook. Issue names and definitions are in the codebook table (tv-agenda-codebooks)."
+    "note": "One of 70 issues, chosen by a language model. 4,254 stories fitted none of them."
    },
    {
-    "column": "domain",
-    "note": "Mapped from the issue under our 11-domain codebook. The model's raw guess under the 14-domain codebook is kept in domain_pred and shouldn't be aggregated."
-   },
-   {
-    "column": "confidence",
-    "note": "The model's own score. It takes 18 values; 0.95 on 78% of rows and 0.85 on 12%."
-   },
-   {
-    "column": "public affairs",
-    "note": "True for every issue except eight excluded categories in our study, such as sport, weather, and programme filler (true on 3.39M of 4.27M units)."
-   },
-   {
-    "column": "boilerplate",
-    "note": "Set by the model on 115,093 units (2.7%), such as station idents and sign-offs."
+    "column": "subject",
+    "note": "A few words on what the story is about, as the language model wrote them."
    },
    {
     "column": "text",
-    "note": "Not in this table. It is joined from tv-story-units on story_id, and is the English translation of Urdu speech."
+    "note": "English (machine translated), uncorrected. The speech is predominantly in Urdu."
    }
   ],
-  "fine": "The remaining columns are IDs (story, video, document), join flags, and the event table's own fields (event_id, outlet, date, duration)."
+  "fine": "Each story also has its broader subject, a mark for public affairs, a mark for filler, and the event it belongs to."
  }
 };

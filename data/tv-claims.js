@@ -1,37 +1,22 @@
 // One data sheet. Every fact here comes from the dataset cards, their METHODS.md, the build notes, the extraction run books, and queries of 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "tv-claims",
  "kind": "Derived data",
  "family": "TV",
- "title": "Factual claims from Pakistani TV news",
+ "title": "Claims in TV news",
+ "lead": "<b>16.3 million claims</b>",
  "facts": [
-  "<b>16.3 million claims</b> extracted from 2.81M story units across <span data-tip=\"ARY News, Geo News, Dunya News, Express News, BOL News, Aaj News, Hum News, Samaa, 24 News, and PTV News.\" tabindex=\"0\">ten Pakistani news channels</span>",
-  "Extracted by <span data-tip=\"An open-weights model reading each unit's Urdu transcript and English translation together.&#10;&#10;We only ran basic automated checks verifying that quoted evidence appears in the story and parsing numeric quantities. Planned follow-up checks (entailment verification, a second attribution pass, and a recheck) weren't run.\" tabindex=\"0\"><b>Qwen3-14B</b></span>, without <b>human review</b>",
-  "Stores each <b>claim</b> with its <span data-tip=\"Predicate, agent, patient, place, time, polarity, modality, and quantity, each filled in by the model.\" tabindex=\"0\"><b>structured fields</b></span>, <b>attribution</b>, and quoted evidence",
-  "Summarized in <b>English</b>, with supporting quotes in both <b>Urdu</b> and English",
-  "Covers broadcasts from <b>May 2024 through May 2026</b>, though eight channels end in February 2026"
+  "A <b>claim</b> is one statement of fact made on air that could be checked, such as \"Since the ceasefire, the death toll has exceeded four hundred\"",
+  "A language model read each story in Urdu and in English translation and wrote out the claims it found, each as one English sentence",
+  "Each claim records <span data-tip=\"Also any number given, and whether the statement was asserted, reported, hedged, hypothetical or denied.\" tabindex=\"0\">who did what, where and when</span>, who it was credited to, and the Urdu and English words it rests on",
+  "Built from the Pakistani TV news transcripts, on <span data-tip=\"ARY News, Geo News, Dunya News, Express News, BOL News, Aaj News, Hum News, Samaa, 24 News and PTV News.\" tabindex=\"0\">ten channels</span>",
+  "Spans <b>May 2024 to May 2026</b>, with <span data-tip=\"Eight channels end on 9 February 2026. PTV News stops in April 2025. All 784 claims from May 2026 are from Samaa.\" tabindex=\"0\">eight channels ending in February 2026</span>",
+  "We have <b>16.3 million claims</b> from 2.81 million stories"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the claims.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. The claims are not public."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was extracted and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Coverage by channel",
+  "label": "Claims by channel and month",
   "firstMonth": "2024-05",
   "unit": "claims",
   "series": [
@@ -289,7 +274,8 @@ window.SHEET = {
      0,
      0,
      784
-    ]
+    ],
+    "tip": "Starts in August 2025. Nothing in March and April 2026."
    },
    {
     "name": "24 News",
@@ -321,7 +307,8 @@ window.SHEET = {
      0,
      0,
      0
-    ]
+    ],
+    "tip": "Few claims before May 2025."
    },
    {
     "name": "PTV News",
@@ -353,40 +340,11 @@ window.SHEET = {
      0,
      0,
      0
-    ]
+    ],
+    "tip": "Stops in April 2025. 117,600 of its stories were never read for claims."
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No"
-  },
-  {
-   "label": "Audited against transcripts",
-   "value": "No",
-   "tip": "Human reviewers haven't checked the extracted claims or their attributions; our internal review form collected no responses."
-  },
-  {
-   "label": "Latest claim",
-   "value": "May 2026",
-   "tip": "Newest claims are from 5 May 2026 (all 784 May claims come from Samaa). Eight channels end on 9 February 2026, and PTV News stops in April 2025."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "Yes",
-   "tip": "Every claim inherits its story unit's agenda issue (71 values) and domain. Agents and places are free text and aren't linked to an entity registry."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Publicly shareable",
-   "value": "No",
-   "tip": "Claims and quoted evidence are derived from copyrighted broadcasts collected for research, so we can't share them publicly."
-  }
- ],
  "samples": {
   "label": "Sample claims",
   "items": [
@@ -401,66 +359,62 @@ window.SHEET = {
     "source": "ARY News",
     "title": "News has come regarding President Asif Ali Zardari in the past few days.",
     "note": "7 Aug 2025 · reported, named source"
-   },
-   {
-    "excerpt": "کے ذریعے عدلیہ کو کنٹرول کیا گیا",
-    "source": "24 News",
-    "title": "The judiciary was controlled through [something].",
-    "note": "11 Nov 2025 · own voice, aired twice"
-   },
-   {
-    "excerpt": "عاصم منیر دوہزار تیس تک فوج کے سبرہ ہوں گے",
-    "source": "ARY News",
-    "title": "Asim Munir will be the COAS until 2023.",
-    "note": "4 Dec 2025 · Urdu says 2030 · 22% flagged unsure"
    }
   ]
  },
  "questions": [
-  "How often does each channel <b>attribute claims</b> to a named source?",
-  "Who shows up most often as the <b>subject or actor</b> of claims on each channel?",
-  "Do some channels <b>hedge or attribute</b> claims more often than they state them outright?",
-  "Which claims aired across <b>several channels</b> on the same day?"
+  {
+   "q": "How many <b>claims of fact</b> does one news story make?",
+   "a": "About six. We have 16.3 million claims from 2.81 million stories. A claim is usually a single sentence of about 65 characters, and many are routine remarks."
+  },
+  {
+   "q": "How often does a channel <b>repeat</b> the same claim within a day?",
+   "a": "About one claim in eight is a repeat. 18.68 million claims were found in all. Where a channel made the same claim more than once on the same day we count it once, which leaves 16.30 million."
+  },
+  "Which channel is <b>first</b> with a claim that the others then repeat?",
+  "Do some channels <b>hedge</b> their claims more often than they state them outright?",
+  "How often do the <b>numbers</b> in a claim, such as a death toll, differ from one channel to the next?"
  ],
  "gaps": {
-  "label": "Known gaps & quirks",
+  "label": "Known gaps",
   "items": [
-   "Extracted claims and attributions remain unverified by human annotators",
-   "<b>Own voice</b>: <span data-tip=\"13.16M of 16.30M claims. Even a claim spoken by a guest is labelled own voice if the detector misses a quoting cue, which can reverse rankings across channels.\" tabindex=\"0\">81% of claims</span> are labelled own voice, which only means no quoting cue was detected",
-   "<b>PTV News</b>: only partly processed by design; 117,600 units were never attempted and 14% of attempts failed",
-   "<b>24 News</b> (before May 2025) and <b>Samaa</b> (before Aug 2025): few or no claims extracted",
-   "<b>Missing agents</b>: <span data-tip=\"5.73M claims have an empty agent field, and another 1.64M use a pronoun or the word 'unknown'.\" tabindex=\"0\">empty on 35% of claims</span>, and often just a pronoun when filled",
-   "<b>Polarity and numbers</b>: noisy; <span data-tip=\"Rephrasing a single sentence can flip its polarity, and the number parser merges ranges into one figure.\" tabindex=\"0\">\"eight to ten people\" gets parsed as 18</span>"
+   "<b>Said on air</b>: a claim records what was said. Nothing here says whether it is true",
+   "<b>Mistakes</b>: the claims were written by a language model, which marked 22% of its own claims as unsure. <span data-tip=\"The English words match the story on 98.9% of claims and the Urdu words on 97.2%. This was checked by software.\" tabindex=\"0\">The words quoted in support nearly always appear in the story</span>",
+   "<b>Who said it</b>: <span data-tip=\"13.16 million of 16.30 million.\" tabindex=\"0\">81% of claims</span> are marked as the channel's own voice. That only means no sign of a quotation was found, so a claim made by a guest can be marked as the channel's own",
+   "<b>Who it is about</b>: 35% of claims do not say who acted, and another 1.64 million give only a pronoun or the word \"unknown\"",
+   "<b>Numbers and negatives</b>: \"eight to ten people\" is recorded as 18, and rewording a sentence can turn a yes into a no",
+   "<b>PTV News and talk shows</b>: PTV News stops in April 2025, and 117,600 of its stories were never read for claims. Talk shows were left out",
+   "<b>24 News and Samaa</b>: few or no claims from 24 News before May 2025 and from Samaa before August 2025"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover every story on these channels?",
-   "a": "It doesn't cover every broadcast. Our extractor ran on 3.40M story units, producing claims for 2.81M of them. Most of PTV News wasn't attempted, talk shows were skipped by design, and eight channels end on 9 February 2026."
-  },
-  {
-   "q": "Which model extracted the claims, and what checked them?",
-   "a": "We extracted the claims in three passes using Qwen3-14B, an open-weights model. Only automated consistency checks ran: the quoted English evidence matches the story text on 98.9% of claims, and the Urdu evidence matches on 97.2%. We didn't run entailment verification, a second attribution pass, or human review."
-  },
-  {
-   "q": "Does a unit with no claims mean nothing was said?",
-   "a": "A story unit without claims doesn't always mean nothing was said. Out of the units we ran, 458,438 returned zero claims and 15,443 failed during extraction, while unattempted units have no row at all. Our companion status table, tv-claims-stories, separates those three cases."
-  },
-  {
-   "q": "Is one row one statement?",
-   "a": "Each row is usually a single sentence of about 65 characters. When the same channel repeats a claim on the same day, we collapse the repeats into one row with a repeat count, reducing 18.68M raw extractions to 16.30M rows."
+   "q": "What is a claim?",
+   "a": "One statement of fact that could be checked, for example that something happened or that a number stands at a certain figure. Each claim is written as one short English sentence, with the Urdu and English words from the broadcast that it rests on."
   },
   {
    "q": "Are the claims true?",
-   "a": "These claims haven't been fact-checked. The extractor records what was said on air, not whether it's true, and many entries are routine or trivial remarks. The model itself flagged 22% of claims as uncertain."
+   "a": "We do not know. A claim records what was said on air, and many are routine or trivial remarks."
   },
   {
-   "q": "Can this dataset be shared outside semicolon?",
-   "a": "We can't release this dataset outside semicolon because the claims and evidence quotes are derived from copyrighted broadcasts collected for research."
+   "q": "What does \"credited to\" tell me?",
+   "a": "Whether the claim was put in someone's mouth. It is marked as a named source, as the channel's own voice, or as undetermined. Own voice is the label given when no sign of a quotation was found."
+  },
+  {
+   "q": "Does a story with no claims mean nothing was said?",
+   "a": "No. 458,438 stories were read and gave no claims, and for 15,443 the reading failed. Stories that were never read, such as most of PTV News and the talk shows, have no claims either."
+  },
+  {
+   "q": "What is a story?",
+   "a": "One stretch of a news broadcast about one subject: an item in a bulletin, or a stretch of a talk show."
+  },
+  {
+   "q": "Can this data be shared outside the collective?",
+   "a": "We do not share this data outside the collective, because it is built on broadcasts that are under copyright. If you are a researcher with a question it could answer, email us at hello@semicolon.pk."
   }
  ],
  "table": {
-  "label": "Table preview",
+  "label": "A few claims",
   "columns": [
    {
     "name": "channel",
@@ -469,33 +423,28 @@ window.SHEET = {
    },
    {
     "name": "date",
-    "tip": "Date of the story unit",
+    "tip": "Date of the story",
     "width": "10%"
    },
    {
     "name": "claim",
-    "tip": "The claim as the model wrote it, in English",
-    "width": "24%"
+    "tip": "The claim as the language model wrote it, in English",
+    "width": "32%"
    },
    {
-    "name": "agent",
-    "tip": "Who or what the claim is about, as the model filled it",
-    "width": "11%"
-   },
-   {
-    "name": "modality",
+    "name": "how stated",
     "tip": "Asserted, reported, hedged, hypothetical, or denied",
-    "width": "9%"
+    "width": "10%"
    },
    {
-    "name": "attribution",
+    "name": "credited to",
     "tip": "Own voice, named source, or undetermined",
     "width": "11%"
    },
    {
-    "name": "evidence",
-    "tip": "The Urdu span the claim rests on",
-    "width": "24%"
+    "name": "Urdu words",
+    "tip": "The Urdu words the claim rests on",
+    "width": "26%"
    }
   ],
   "rows": [
@@ -503,7 +452,6 @@ window.SHEET = {
     "Samaa",
     "2025-10-28",
     "The remains returned yesterday were part of the bodies that were given previously.",
-    "(empty)",
     "asserted",
     "own voice",
     "کل جو باقیات واپس کی وہ پہلے دی گئی لاشوں کا حصہ تھی"
@@ -512,7 +460,6 @@ window.SHEET = {
     "ARY News",
     "2025-08-22",
     "They come inside, within a safe environment, to Stout.",
-    "they",
     "asserted",
     "own voice",
     "تاکہ یہ ایک سیف انوائرمنٹ کے اندر سٹوٹ کے اندر آئے"
@@ -521,7 +468,6 @@ window.SHEET = {
     "Geo News",
     "2024-10-23",
     "In October, at eight o'clock, Belgium's theatre play 'Party Revolution' will be performed.",
-    "(empty)",
     "asserted",
     "own voice",
     "اکتوبر کو رات آٹھ بجے بیلجیم کا تھیئرٹر پلے بارٹی ریولوشن"
@@ -530,7 +476,6 @@ window.SHEET = {
     "ARY News",
     "2024-08-29",
     "The university also received angry, demanding emails.",
-    "unknown",
     "reported",
     "named source",
     "یونیورسٹی کو غصے سے بھری مطالب ایمیلز بھی ملی"
@@ -539,7 +484,6 @@ window.SHEET = {
     "Geo News",
     "2025-07-07",
     "There are still fifty more buildings in Lyari that are dilapidated.",
-    "(empty)",
     "asserted",
     "own voice",
     "ابھی بھی پچاس ایسی عمارتیں اور ہیں لیاری میں جو مخدوش ہیں"
@@ -548,7 +492,6 @@ window.SHEET = {
     "Aaj News",
     "2025-12-21",
     "Since the ceasefire, the death toll has exceeded four hundred.",
-    "death toll",
     "asserted",
     "own voice",
     "جنگ بندی موہدے کے بعد سے شہدتی چار سو سے زائد ہو گئی"
@@ -557,33 +500,21 @@ window.SHEET = {
   "notes": [
    {
     "column": "claim",
-    "note": "One falsifiable statement, written in English by the model from the Urdu transcript and its translation. Placeholders like [something] mark words the model could not fill."
+    "note": "One checkable statement, written in English by a language model. A placeholder such as [something] marks a word it could not fill."
    },
    {
-    "column": "agent",
-    "note": "Free text from the model. Empty on 35% of claims, shown here as (empty)."
+    "column": "how stated",
+    "note": "Asserted, reported, hedged, hypothetical or denied."
    },
    {
-    "column": "attribution",
-    "note": "\"Own voice\" means the cue detector found no quoting cue. It does not mean the channel itself asserted the claim."
+    "column": "credited to",
+    "note": "\"Own voice\" means no sign of a quotation was found. It does not mean the channel itself made the claim."
    },
    {
-    "column": "evidence",
-    "note": "Spans copied by the model from the Urdu transcript and the English translation. A check flags spans that do not match the story: 1.1% of English and 2.8% of Urdu."
-   },
-   {
-    "column": "repeat count",
-    "note": "How many times the same claim aired on one channel on one day, folded into this row."
-   },
-   {
-    "column": "flags",
-    "note": "Automated warnings such as a generic agent, a disputed attribution or polarity, or a number that differs between the Urdu and English text."
-   },
-   {
-    "column": "issue",
-    "note": "The agenda issue of the story unit, from the agenda layer."
+    "column": "Urdu words",
+    "note": "The words the claim rests on, copied from the story. 2.8% do not match the story."
    }
   ],
-  "fine": "The remaining 47 columns store the other extracted fields (predicate, patient, place, time, quantity), model confidence, IDs, event links, and pipeline metadata."
+  "fine": "Each claim also has who acted, the place, the time and any number mentioned, the English words it rests on, how many times it was repeated that day, and the issue of its story."
  }
 };

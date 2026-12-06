@@ -148,6 +148,12 @@ a.box.pic:hover,a.box.away:hover,a.box.doc:hover{filter:brightness(.96)}
 .links a:hover,.pills button:hover{background:rgba(34,33,30,.16)}
 .pills button[aria-pressed=true]{background:#22211E;color:#F4DEAC}
 .stack img{border-color:rgba(34,33,30,.14)}
+/* phones: the filter buttons and the links to data sheets are a finger tall; a box of links grows to hold them */
+@media(max-width:899px){
+ .pills{gap:6px}.pills button{min-height:40px;padding:5px 14px}
+ .box.chips{height:auto;min-height:var(--bh)}.chips{gap:6px}
+ .chips a,.chips button{font-size:12px;padding:11px 9px}
+}
 </style><link rel="stylesheet" href="../type-store.css">
 </head><body><div class="wrap">
 <div class="top" style="margin-bottom:0"><span class="wm"><b>semicolon<i>;</i></b></span></div><script src="../site.js"></script>

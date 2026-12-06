@@ -111,6 +111,14 @@ mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radiu
 .ln .en{font:400 14.5px/1.5 'Courier Prime',Courier,monospace}.ln .ur{font-family:'Noto Nastaliq Urdu',var(--ur);font-size:14.5px;line-height:2.5;color:var(--soft)}
 body.en .ln .ur,body.ur .ln .en{display:none}
 @media (max-width:900px){.clips{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.rdc{grid-template-columns:1fr;grid-template-rows:auto 1fr}#rd{padding:8px}}
+/* phones: narrower margins; chips and buttons a finger tall */
+@media (max-width:640px){
+ .top{padding:16px 14px 0}.wrap{padding:14px 12px 60px;gap:12px}.c{padding:16px 14px}
+ .chip{min-height:40px}
+ .x{min-width:40px;min-height:40px}
+ .btn{min-height:44px}
+ html body .foot{font-size:12px}
+}
 </style><link rel="stylesheet" href="type-explore.css">
 </head><body>
 <header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr">Explore / Pakistani TV news · <a href="sheet.html?d=tv-pk">about this data</a></span></header><script src="site.js"></script>
@@ -201,7 +209,7 @@ function draw(){
  const mx=Math.max(1e-6,...lines.flatMap(l=>l.pts).filter(v=>v!=null)),st=nice(mx/2.2),top=Math.max(mx*1.18,st*1.04),unit=top>=.02?100:1000,x=i=>L+(W-L-R)*(i+.5)/N,y=v=>T+(H-T-B)*(1-v/top);
  let h='';
  [0,1,2].forEach(k=>{const v=st*k;if(v>top)return;h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(34,33,30,${k?.09:.3})"/>`;if(k)h+=`<text x="${L+2}" y="${y(v)-4}">${rate(v,unit)} minutes</text>`});
- M.weeks.forEach((w,i)=>{const d=new Date(w+'T00:00:00Z'),mo=d.getUTCMonth();if(d.getUTCDate()<=7&&mo%3===0)h+=`<line x1="${x(i)}" x2="${x(i)}" y1="${H-B}" y2="${H-B+4}" stroke="rgba(34,33,30,.3)"/><text x="${x(i)}" y="${H-5}" text-anchor="middle">${MN[mo]} ${d.getUTCFullYear()}</text>`});
+ M.weeks.forEach((w,i)=>{const d=new Date(w+'T00:00:00Z'),mo=d.getUTCMonth();if(d.getUTCDate()<=7&&mo%3===0)h+=`<line x1="${x(i)}" x2="${x(i)}" y1="${H-B}" y2="${H-B+4}" stroke="rgba(34,33,30,.3)"/>`+(W>=520||mo%6===0?`<text x="${x(i)}" y="${H-5}" text-anchor="middle">${MN[mo]} ${d.getUTCFullYear()}</text>`:'')}); /* a narrow chart names every second quarter */
  if(S.w){const i=M.weeks.indexOf(S.w);h+=`<rect x="${x(i)-5}" y="${T}" width="10" height="${H-T-B}" rx="2" fill="rgba(227,172,59,.45)"/>`}
  [...lines].reverse().forEach(l=>{let d='',pen=false;l.pts.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true});h+=`<path d="${d}" fill="none" stroke="${l.col}" stroke-width="${l.wd}" stroke-linejoin="round" stroke-linecap="round"/>`});
  const l0=lines[0],pk=peak(l0.pts);if(pk){const i=M.weeks.indexOf(pk),px=x(i),py=y(l0.pts[i]);h+=`<circle cx="${px}" cy="${py}" r="4" fill="${l0.col}"/><text class="pk" x="${px>W*.75?px-8:px+8}" y="${Math.max(12,py-6)}" text-anchor="${px>W*.75?'end':'start'}">peak: ${wk(pk)}</text>`}

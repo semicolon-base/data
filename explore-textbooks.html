@@ -102,6 +102,15 @@ mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radiu
 #page .ln.u{font:400 16px/2 var(--ur)}
 #page .ln.hit{background:rgba(var(--mrgb),.16)}
 @media (max-width:900px){.clips{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.rdc{grid-template-columns:1fr;grid-template-rows:45% 55%}#rd{padding:8px}.heat{grid-template-columns:96px repeat(9,1fr)}}
+/* phones: narrower margins; chips and buttons a finger tall */
+@media (max-width:640px){
+ .top{padding:16px 14px 0}.wrap{padding:14px 12px 60px;gap:12px}.c{padding:16px 14px}
+ .chip{min-height:40px}
+ .x{min-width:40px;min-height:40px}
+ .btn{min-height:44px}
+ html body .foot{font-size:12px}
+ .wrap>*{min-width:0}.heat{grid-template-columns:80px repeat(9,minmax(0,1fr));gap:2px}.heat .h{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;justify-self:center;align-self:end;padding:0;margin-bottom:5px;line-height:1}.heat .h br{display:none}.heat i{height:30px}
+}
 </style><link rel="stylesheet" href="type-explore-textbooks.css">
 </head><body>
 <header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr">Explore / Pakistani school textbooks · <a href="sheet.html?d=textbooks">about this data</a></span></header><script src="site.js"></script>

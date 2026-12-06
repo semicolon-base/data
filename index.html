@@ -257,7 +257,7 @@ svg.g{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 #evl{display:none;list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--hair);columns:2;column-gap:18px;font-size:13px}
 #evl li{break-inside:avoid;margin:0 0 6px;display:flex;gap:7px}#evl i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;background:#9E2B25;color:#fff;font:600 10.5px/18px Inter;text-align:center}
 #evl b{font-weight:600;margin-right:4px}
-@media(max-width:699px){#leg,#evl{display:block}}
+@media(max-width:833px){#leg,#evl{display:block}}
 </style>
 <link rel="stylesheet" href="home-ds.css">
 <style>
@@ -317,6 +317,13 @@ svg.g{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 #tip .th{border-radius:2px}
 #tip .cite{background:#F3EFE6;margin:0;padding:0;border:0}
 #evl i{border-radius:2px}
+/* phones: the debate quote goes under its page instead of in a sliver beside it, each platform's two accounts sit under its count, buttons are a finger tall, captions are 12px */
+@media(max-width:720px){
+ .rec .house{grid-template-columns:minmax(0,1fr);gap:18px}
+ .online .pf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.online .pf .row{grid-column:1/-1;margin-bottom:4px}
+ .yrs button,.dates button{min-height:40px;padding:7px 14px}
+ html body .lb,html body .acc i,html body .pf .row i{font-size:12px}
+}
 </style><link rel="stylesheet" href="../type-index.css">
 </head><body>
 <div class="wrap">
@@ -620,7 +627,7 @@ function nameSVG(r,x,yb,fs,col,cls,li,anchor){
 const nameW=(r,fs)=>Math.round(fs*1.2)+6+tw(r.short,`650 ${fs}px Archivo`);
 
 function draw(){
- const W=tl.clientWidth,mob=W<640,L=4,R=W-4;
+ const W=tl.clientWidth,mob=W<750,L=4,R=W-4; /* under 750 wide (a phone, or a tablet held upright) the full labels run off the left edge, so the numbered form is drawn */
  // two speeds: 1925 to 2020 compressed by decade, then 2020 to 2027 drawn wider
  const K=[[T0,0],[2020,mob?.46:.45],[T1,1]];
  const x=t=>{t=Math.min(Math.max(t,T0),T1);for(let i=1;i<K.length;i++)if(t<=K[i][0]){const f=K[i-1][1]+(t-K[i-1][0])/(K[i][0]-K[i-1][0])*(K[i][1]-K[i-1][1]);return L+f*(R-L)}};

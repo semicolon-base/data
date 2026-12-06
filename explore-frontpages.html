@@ -93,6 +93,15 @@ h2{font:650 16px/1.25 var(--ar);margin:0 0 2px}
 kbd{font:500 11px var(--mono);border:0;background:rgba(34,33,30,.09);border-radius:2px;padding:0 4px;color:var(--soft)}
 @media (max-width:1000px){.wall{grid-template-columns:repeat(5,1fr)}.ovc{grid-template-columns:1fr 280px}}
 @media (max-width:700px){.wall{grid-template-columns:repeat(3,1fr)}.ovc{grid-template-columns:1fr;grid-template-rows:1fr auto}#ov{padding:6px}.cal{grid-template-columns:34px repeat(31,1fr);gap:2px}}
+/* phones: narrower margins; chips and buttons a finger tall */
+@media (max-width:640px){
+ .top{padding:16px 14px 0}.wrap{padding:14px 12px 60px;gap:12px}.c{padding:16px 14px}
+ .chip{min-height:40px}
+ .x{min-width:40px;min-height:40px}
+ .btn{min-height:44px}
+ html body .foot{font-size:12px}
+ .nav{flex-wrap:wrap}.cal i{height:28px}html body .pg b{font-size:12.5px}
+}
 </style><link rel="stylesheet" href="type-explore-frontpages.css">
 </head><body>
 <header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr">Explore / Front pages · <a href="sheet.html?d=akhbar-front-pages">about this data</a></span></header><script src="site.js"></script>

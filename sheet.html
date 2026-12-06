@@ -205,6 +205,27 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 @media (max-width:640px){.cwall.b3,.cwall.sp{flex-wrap:wrap;justify-content:flex-start;gap:16px 14px}.yr{grid-template-columns:20px minmax(0,1fr) auto auto;row-gap:2px}.yr .trk{grid-column:1/-1;min-width:0}}
 @media (max-width:900px){.wrap{grid-template-columns:1fr!important;grid-template-areas:"hero" "status" "cov" "ask" "ex" "gaps" "tbl" "qa"!important}.res{grid-template-columns:1fr 1fr}.mapc,.bookrow,.bopen{grid-template-columns:1fr!important}
  .wrap.solo{grid-template-areas:"hero" "qa" "cov" "ex" "ask" "gaps" "tbl"!important}}
+/* phones: narrower margins, labels that can run to two lines, the table scrolls sideways in its own box, chart rows stack */
+@media (max-width:640px){
+ .top{padding:16px 14px 0}.wrap{padding:22px 12px 56px}.c{padding:28px 16px 18px}
+ .k{position:relative;top:auto;left:auto;display:table;margin:-41px 0 16px 2px;line-height:1.2}
+ .btn{padding:14px 14px 13px}.seg button{padding:13px 12px}
+ .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(90deg,#FFFDF8 30%,rgba(255,253,248,0)) 0 0/40px 100% no-repeat local,linear-gradient(270deg,#FFFDF8 30%,rgba(255,253,248,0)) 100% 0/40px 100% no-repeat local,linear-gradient(90deg,rgba(34,33,30,.28),rgba(34,33,30,0)) 0 0/14px 100% no-repeat scroll,linear-gradient(270deg,rgba(34,33,30,.28),rgba(34,33,30,0)) 100% 0/14px 100% no-repeat scroll}
+ .dt{min-width:660px}
+ .yr{align-items:stretch}.yr>*{height:auto;min-height:28px}
+ .yr .nm,.yr.tall .nm{white-space:normal;overflow:visible;line-height:1.25;padding:5px 0}
+ .yr .trk{height:40px;min-height:0;touch-action:pan-y}.yr .trk svg{height:38px}
+ .yr .e{display:none}.yr .ax{grid-column:1/-1;height:18px;min-height:0}
+ .bc .cols{touch-action:pan-y}
+ .cv figcaption,.cv figcaption span{white-space:normal;max-width:none}
+ #tt{max-width:calc(100vw - 24px)}
+ .askl summary{padding:8px 0;margin:-4px 0}
+ html body .dt{font-size:12.5px}html body .cv figcaption,html body .mn,html body .mlg,html body .bc .ax,html body .bc .gl b,html body .yr .ax{font-size:12px}
+}
+/* touch screens have no hover: a tap shows the note, and a note that leads somewhere carries its link */
+.yr .trk.tch .cur,.yr .trk.tch .dot{display:block}
+#tt.pin{pointer-events:auto}#tt.pin a{display:block;margin-top:7px;padding:9px 0 3px;border-top:1px solid rgba(244,239,230,.22);color:#EBC05C;font-weight:600;text-decoration:none}
+@media (hover:none){[data-tip]{cursor:pointer}}
 </style><link rel="stylesheet" href="type-sheet.css">
 </head><body>
 <header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr"><span class="meta" id="meta"></span></span></header>
@@ -255,7 +276,9 @@ function render(S){
  $('#gaps-l').textContent=S.gaps.label;$('#todo').innerHTML=S.gaps.items.map(g=>`<li>${g}</li>`).join('');
  const qa=(l,o)=>`<div>${l.map((x,i)=>`<details${o&&i===0?' open':''}><summary>${x.q}</summary><p>${x.a}</p></details>`).join('')}</div>`;$('#qa').innerHTML=qa(S.qa,true);
  // every hover note opens something: the source it cites (data-href), or else this sheet's explore page
- document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))return;const s=e.target.closest&&e.target.closest('.pts [data-tip],.todo [data-tip],.askl [data-tip]');if(!s)return;const xp=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;const u=s.dataset.href||(xp&&xp.href);if(u)window.open(u,'_blank','noopener')});
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))return;const s=e.target.closest&&e.target.closest('.pts [data-tip],.todo [data-tip],.askl [data-tip]');if(!s)return;const xp=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;const u=s.dataset.href||(xp&&xp.href);if(!u)return;
+  // by touch the first tap shows the note, with the link inside it; a mouse click opens the link at once, as before
+  if(byTouch()){const r=s.getBoundingClientRect();tipAt(s.dataset.tip,r.left,r.bottom+8,u,s.dataset.href?'Open the source':'Explore the data')}else window.open(u,'_blank','noopener')});
  // one answer open at a time, in the example questions and in the Q&A (the name attribute does this in new browsers; this covers the rest)
  for(const box of ['#ask','#qa'])$(box).addEventListener('toggle',e=>{if(e.target.open)$(box).querySelectorAll('details[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
  const C=S.coverage||{series:[],label:''};C.series=C.series||[];const MO=!!C.firstMonth,N=C.series.length?C.series[0].counts.length:1;$('#cov-l').textContent=C.label;
@@ -270,7 +293,10 @@ function render(S){
  else{const st=[1,2,5,10,20,25,50].find(x=>N/x<=9)||100;for(let y=Math.ceil(Y0/st)*st;y<Y0+N;y+=st)ticks.push([y-Y0,String(y)])}
  h+='<span class="e"></span><span class="e"></span><span class="e"></span><span class="e"></span><div class="ax">'+ticks.map(t=>`<span style="left:${(100*(t[0]+.5)/N).toFixed(2)}%">${t[1]}</span>`).join('')+'</div>';$('#yr').innerHTML=h;
  document.querySelectorAll('.trk').forEach(el=>{const s=C.series[+el.dataset.k],a=s.counts,m=Math.max(...a)||1,cur=el.querySelector('.cur'),dot=el.querySelector('.dot');
-  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N))),x=(i+.5)/N*100;cur.style.left=dot.style.left=x+'%';dot.style.top=((24-22*a[i]/m)/26*r.height)+'px';tipAt(`${s.name} · ${binName(i)}\n${a[i].toLocaleString()} ${s.unit||C.unit}`,e.clientX+14,r.bottom+6)});
+  const at=(cx,up)=>{const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((cx-r.left)/r.width*N))),x=(i+.5)/N*100;cur.style.left=dot.style.left=x+'%';dot.style.top=((24-22*a[i]/m)/26*r.height)+'px';tipAt(`${s.name} · ${binName(i)}\n${a[i].toLocaleString()} ${s.unit||C.unit}`,cx+14,up?Math.max(8,r.top-62):r.bottom+6)};
+  el.addEventListener('mousemove',e=>at(e.clientX));
+  // a finger on the line, or dragged along it, reads the count; the note sits above the row, clear of the finger
+  const tm=e=>{const t=e.touches[0];if(!t)return;document.querySelectorAll('.trk.tch').forEach(x=>{if(x!==el)x.classList.remove('tch')});el.classList.add('tch');at(t.clientX,1)};el.addEventListener('touchstart',tm,{passive:true});el.addEventListener('touchmove',tm,{passive:true});
   el.addEventListener('mouseleave',()=>tt.style.display='none')});
  // one series and no status box: a full-width row of bars by year, with empty years hatched, in place of one thin line
  const SOLO=C.series.length===1&&!ST.length&&!C.map&&!C.bars;$('.wrap').classList.toggle('solo',SOLO);
@@ -282,10 +308,14 @@ function render(S){
    +`<div class="bp">${gl.map(v=>`<i class="gl" style="bottom:${(100*v/m).toFixed(2)}%"><b>${v.toLocaleString()}</b></i>`).join('')}<div class="cols trk">${a.map((n,i)=>`<span class="col${n?'':' z'}">${n?`<u style="height:${(100*n/m).toFixed(2)}%"></u>`:''}${i===pk?`<em style="bottom:100%">${n.toLocaleString()}</em>`:''}</span>`).join('')}</div></div>`
    +`<div class="ax">${ticks.map(t=>`<span style="left:${(100*(t[0]+.5)/N).toFixed(2)}%">${t[1]}</span>`).join('')}</div>`;
   const cols=el.querySelector('.cols'),cs=[...cols.children],off=()=>cs.forEach(c=>c.classList.remove('on'));
-  cols.addEventListener('mousemove',e=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));off();cs[i].classList.add('on');tipAt(`${s.name} · ${binName(i)}\n${a[i].toLocaleString()} ${u}`,e.clientX+14,r.bottom+6)});
-  cols.addEventListener('mouseleave',()=>{off();tt.style.display='none'});
+  const at=(cx,up,hr)=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((cx-r.left)/r.width*N)));off();cs[i].classList.add('on');tipAt(`${s.name} · ${binName(i)}\n${a[i].toLocaleString()} ${u}`,cx+14,up?Math.max(8,r.top-(hr?96:62)):r.bottom+6,hr,hr&&'Open '+binName(i));return i};
+  cols.addEventListener('mousemove',e=>at(e.clientX));
+  // a finger on the bars, or dragged along them, reads each count; the note sits above the chart, clear of the finger
+  const tm=e=>{const t=e.touches[0];if(t)at(t.clientX,1)};cols.addEventListener('touchstart',tm,{passive:true});cols.addEventListener('touchmove',tm,{passive:true});
+  cols.addEventListener('mouseleave',e=>{if(e.relatedTarget&&tt.contains(e.relatedTarget))return;off();tt.style.display='none'});
    // coverage.barHref, with {year} in it, makes each bar that holds something a link (the archive's issues of that year)
-   if(C.barHref&&!MO){cs.forEach((c,i)=>{if(a[i])c.style.cursor='pointer'});cols.addEventListener('click',e=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));if(a[i])window.open(C.barHref.replace('{year}',Y0+i),'_blank','noopener')})}}
+   // by touch the tap shows the count with the link inside the note; a mouse click opens the link at once, as before
+   if(C.barHref&&!MO){cs.forEach((c,i)=>{if(a[i])c.style.cursor='pointer'});cols.addEventListener('click',e=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));if(!a[i])return;const hr=C.barHref.replace('{year}',Y0+i);if(byTouch())at(e.clientX,1,hr);else window.open(hr,'_blank','noopener')})}}
   // A chart of several lines beside a taller facts box: grow the rows so the lines fill the box instead of leaving it half empty.
   if(!SOLO&&!ST.length&&C.series.length>1){const yr=$('#yr'),cov=$('.cov'),n=C.series.length;
    const fitRows=()=>{yr.style.setProperty('--rh','28px');if(innerWidth<=900)return;
@@ -299,9 +329,9 @@ function render(S){
  if(S.samples.style==='covers'&&S.samples.items.length){
   const ex=$('#exs'),pp=$('#pop');ex.className='res cwall'+(S.samples.book?' b3':'')+(S.samples.spread?' sp':'');if(S.samples.height)ex.style.setProperty('--ch',S.samples.height+'px');
   ex.innerHTML=S.samples.items.map((e,i)=>`<figure class="cv${e.ltr?' l':''}" tabindex="0" data-i="${i}"><span class="bi"><i class="bb"></i><i class="pg"></i><img src="${e.picture}" alt=""></span><figcaption>${e.title||e.source}${e.note?`<span>${e.note}</span>`:''}</figcaption></figure>`).join('');
-  if(S.samples.book||S.samples.spread){const H=S.samples.height||168,fit=()=>{const im=[...ex.querySelectorAll('.cv img')];if(im.some(i=>!i.naturalWidth))return;const r=im.map(i=>i.naturalWidth/i.naturalHeight),n=im.length,pad=S.samples.book?26:14,W=ex.clientWidth-8-pad*n,h=Math.max(60,Math.min(H,Math.floor(W/r.reduce((a,b)=>a+b,0))));ex.style.setProperty('--ch',h+'px');im.forEach((i,k)=>{const w=Math.round(h*r[k]);i.style.width=w+'px';i.style.height=h+'px';i.closest('.cv').style.width=w+'px'})};
+  if(S.samples.book||S.samples.spread){const H=S.samples.height||168,fit=()=>{const im=[...ex.querySelectorAll('.cv img')];if(im.some(i=>!i.naturalWidth))return;const r=im.map(i=>i.naturalWidth/i.naturalHeight),n0=im.length,n=innerWidth<=640?Math.min(n0,3):n0,pad=S.samples.book?26:14,W=ex.clientWidth-8-pad*n,sum=r.reduce((a,b)=>a+b,0),h=Math.max(60,Math.min(H,Math.floor(W/(n===n0?sum:sum*n/n0))));/* on a phone the row wraps, about three to a line */ex.style.setProperty('--ch',h+'px');im.forEach((i,k)=>{const w=Math.round(h*r[k]);i.style.width=w+'px';i.style.height=h+'px';i.closest('.cv').style.width=w+'px'})};
    ex.querySelectorAll('.cv img').forEach(i=>{i.complete?0:i.addEventListener('load',fit)});fit();addEventListener('resize',fit)}
-  ex.querySelectorAll('.cv').forEach(c=>{const e=S.samples.items[+c.dataset.i];c.onmouseenter=c.onfocus=()=>{pp.querySelector('img').src=e.popout||e.picture;const r=c.getBoundingClientRect(),w=300,hh=408;let x=r.right+14;if(x+w>innerWidth-8)x=r.left-w-14;pp.style.left=x+'px';pp.style.top=Math.min(Math.max(12,r.top-120),innerHeight-hh-12)+'px';pp.classList.add('on')};c.onmouseleave=c.onblur=()=>pp.classList.remove('on')});
+  ex.querySelectorAll('.cv').forEach(c=>{const e=S.samples.items[+c.dataset.i];c.onmouseenter=c.onfocus=()=>{pp.querySelector('img').src=e.popout||e.picture;const r=c.getBoundingClientRect(),w=300,hh=408;let x=r.right+14;if(x+w>innerWidth-8)x=r.left-w-14;if(innerWidth<=640)x=Math.max(8,(innerWidth-w)/2);pp.style.left=x+'px';pp.style.top=Math.min(Math.max(12,r.top-120),innerHeight-hh-12)+'px';if(!pp.classList.contains('on'))pp._t=Date.now();pp.classList.add('on')};c.onmouseleave=c.onblur=()=>pp.classList.remove('on');c.onclick=()=>popTap(pp,c)});
  }
  if(S.samples.style==='books'&&S.samples.items.length){
   const BC=[['#9E2B25'],['#22211E'],['#E3AC3B',1],['#5E6B4E'],['#7B4A2B'],['#F3DAA1',1],['#3F4E63']],IT=S.samples.items,ex=$('#exs');
@@ -312,7 +342,7 @@ function render(S){
    $('#bopen').innerHTML=`<div class="bpg">${e.popout||e.picture?`<img src="${e.popout||e.picture}" alt="">`:''}</div><div class="bmeta"><div class="src"><b>${e.source}</b></div><div class="hd${AR.test(e.title)?' u':''}">${e.title}</div><div class="tag">${e.note}</div>${e.excerpt?`<div class="bx${AR.test(e.excerpt)?' u':''}">${e.excerpt}</div>`:''}</div>`};
   ex.querySelectorAll('.bk').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);
  }
- const pop=$('#pop');document.querySelectorAll('.r').forEach((c,i)=>{const p=S.samples.items[i].popout;if(!p)return;c.onmouseenter=c.onfocus=()=>{pop.querySelector('img').src=p;const r=c.getBoundingClientRect(),w=300,hh=408;let x=r.right+14;if(x+w>innerWidth-8)x=r.left-w-14;pop.style.left=x+'px';pop.style.top=Math.min(Math.max(12,r.top-120),innerHeight-hh-12)+'px';pop.classList.add('on')};c.onmouseleave=c.onblur=()=>pop.classList.remove('on')});
+ const pop=$('#pop');document.querySelectorAll('.r').forEach((c,i)=>{const p=S.samples.items[i].popout;if(!p)return;c.onmouseenter=c.onfocus=()=>{pop.querySelector('img').src=p;const r=c.getBoundingClientRect(),w=300,hh=408;let x=r.right+14;if(x+w>innerWidth-8)x=r.left-w-14;if(innerWidth<=640)x=Math.max(8,(innerWidth-w)/2);pop.style.left=x+'px';pop.style.top=Math.min(Math.max(12,r.top-120),innerHeight-hh-12)+'px';if(!pop.classList.contains('on'))pop._t=Date.now();pop.classList.add('on')};c.onmouseleave=c.onblur=()=>pop.classList.remove('on');c.onclick=()=>popTap(pop,c)});
  const T=S.table||{label:'',columns:[],rows:[],notes:[]};$('#tbl-l').textContent=T.label;
  $('#rows').innerHTML=`<colgroup>${T.columns.map(c=>`<col style="width:${c.width}">`).join('')}</colgroup><tr>${T.columns.map(c=>`<th data-tip="${c.tip}">${c.name}</th>`).join('')}</tr>`+T.rows.map(r=>'<tr>'+r.map(v=>`<td class="${AR.test(v)?'u':typeof v==='number'||/^\d{4}-\d\d-\d\d$/.test(v)?'num':''}">${v}</td>`).join('')+'</tr>').join('');
  $('#cn').innerHTML=`<table class="cn">${T.notes.map(n=>`<tr><td>${n.column}</td><td>${n.note}</td></tr>`).join('')}</table><div class="fine">${T.fine||''}</div>`;
@@ -357,8 +387,15 @@ function drawMap(C){
  el.querySelectorAll('.ml [data-i]').forEach(x=>{x.onmouseenter=()=>el.querySelector(`.col[data-i="${x.dataset.i}"]`).classList.add('hi');x.onmouseleave=()=>el.querySelector(`.col[data-i="${x.dataset.i}"]`).classList.remove('hi')});
 }
 const tt=$('#tt');
-function tipAt(txt,x,y){tt.textContent=txt;tt.style.display='block';x=Math.min(x,innerWidth-tt.offsetWidth-10);if(y+tt.offsetHeight>innerHeight-8)y=y-tt.offsetHeight-28;tt.style.left=Math.max(8,x)+'px';tt.style.top=y+'px'}
-document.addEventListener('mouseover',e=>{if(e.target.closest('.trk'))return;const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();tipAt(t.dataset.tip,r.left,r.bottom+8)}else tt.style.display='none'});
+// was the last press a finger? Touch screens have no hover, so a tap shows a note first where a mouse click would open its link.
+let TCH=0;addEventListener('touchstart',()=>{TCH=Date.now()},{capture:true,passive:true});const byTouch=()=>Date.now()-TCH<1500;
+// a note; with u (an address) and lab (its label) the note also carries that link, for touch screens
+function tipAt(txt,x,y,u,lab){tt.textContent=txt;tt.classList.toggle('pin',!!u);if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=lab+' ↗';tt.appendChild(a)}tt.style.display='block';x=Math.min(x,innerWidth-tt.offsetWidth-10);if(y+tt.offsetHeight>innerHeight-8)y=y-tt.offsetHeight-28;tt.style.left=Math.max(8,x)+'px';tt.style.top=y+'px'}
+document.addEventListener('mouseover',e=>{if(e.target.closest('.trk')||e.target.closest('#tt'))return;const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();tipAt(t.dataset.tip,r.left,r.bottom+8)}else{tt.style.display='none';tt.classList.remove('pin')}});
 document.addEventListener('focusin',e=>{const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();tipAt(t.dataset.tip,r.left,r.bottom+8)}});
-document.addEventListener('focusout',()=>tt.style.display='none');
+document.addEventListener('focusout',()=>{if(!tt.classList.contains('pin'))tt.style.display='none'}); // a note that carries a link stays, so the link can be pressed
+// by touch a second tap on a sample puts its enlarged picture away, and a tap after that brings it back (a mouse click does nothing, as before)
+function popTap(pp,c){if(!byTouch())return;if(pp.classList.contains('on')&&Date.now()-pp._t>400)pp.classList.remove('on');else c.onmouseenter()}
+// by touch a note or a picture brought up by a tap goes away when the page scrolls
+addEventListener('scroll',()=>{if(Date.now()-TCH>4000)return;tt.style.display='none';tt.classList.remove('pin');const p=$('#pop');if(p)p.classList.remove('on')},{capture:true,passive:true});
 </script></body></html>

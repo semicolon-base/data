@@ -88,6 +88,14 @@ mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radiu
 #tt{position:fixed;z-index:90;background:#1F1D1B;color:#F4EFE6;font:12.5px/1.45 var(--t);padding:7px 10px;border-radius:3px;display:none;pointer-events:none;white-space:pre-line;max-width:340px}
 .hide{display:none!important}
 @media (max-width:980px){.abars{grid-template-columns:1fr}.it{grid-template-columns:40px 1fr}.it .go{grid-column:2;justify-self:start}}
+/* phones: narrower margins; chips and buttons a finger tall */
+@media (max-width:640px){
+ .top{padding:16px 14px 0}.wrap{padding:14px 12px 60px;gap:12px}.c{padding:16px 14px}
+ .chip{min-height:40px}
+ .btn{min-height:44px}
+ html body .foot{font-size:12px}
+ .it .go{min-height:40px;display:inline-flex;align-items:center}
+}
 </style><link rel="stylesheet" href="type-explore-parliament.css">
 </head><body>
 <header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr">Explore / National Assembly debates · <a href="sheet.html?d=parliament">about this data</a></span></header><script src="site.js"></script>
@@ -182,15 +190,15 @@ function draw(){
 
 function drawYears(){
  const has=S.hit!=null&&S.hit.size>0,svg=$('#yr'),W=svg.clientWidth||1000,Y0=M.years[0],Y1=M.years[M.years.length-1]+1;
- const L=4,R=4,T=24,HB=168,SY=HB+24,SH=24,H=SY+SH+38;
+ const L=4,R=4,T=24,HB=168,SY=HB+24,SH=24,NAR=W<560,H=SY+SH+38+(NAR?28:0); /* a narrow chart sets every second ruler's label one step lower, so the labels do not run into each other */
  const X=v=>L+(v-Y0)/(Y1-Y0)*(W-L-R),cw=(W-L-R)/(Y1-Y0);
  const val=k=>has?share(k):(DEN[k]||null);
  const vals=M.years.map((_,k)=>val(k)).filter(v=>v!=null),mx=Math.max(1e-6,...vals);
  const st=has?nice(mx/2.2):nice(mx/2.2),top=Math.max(mx*1.12,st*1.04),Yv=v=>HB-(HB-T)*v/top;
  let h=`<defs><pattern id="hz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(43,42,39,.13)" stroke-width="2"/></pattern></defs>`;
  // empty stretches with their rulers
- GAPS.forEach(g=>{const a=X(yf(g.f)),b=X(yf(g.t)),m=(a+b)/2;h+=`<rect class="gp" data-tip="${esc(g.tip)}" x="${a}" y="${T-6}" width="${b-a}" height="${SY+SH-T+6}" fill="url(#hz)"/>`;
-  h+=`<text class="gl" x="${m}" y="${SY+SH+15}" text-anchor="middle">military rule</text><text class="gn" x="${m}" y="${SY+SH+29}" text-anchor="middle">${g.who}</text>`});
+ GAPS.forEach((g,gi)=>{const a=X(yf(g.f)),b=X(yf(g.t)),m=(a+b)/2,dy=NAR&&gi%2?28:0;h+=`<rect class="gp" data-tip="${esc(g.tip)}" x="${a}" y="${T-6}" width="${b-a}" height="${SY+SH-T+6}" fill="url(#hz)"/>`;
+  h+=`<text class="gl" x="${m}" y="${SY+SH+15+dy}" text-anchor="middle">military rule</text><text class="gn" x="${m}" y="${SY+SH+29+dy}" text-anchor="middle">${g.who}</text>`});
  // grid
  [1,2].forEach(k=>{const v=st*k;if(v>top)return;h+=`<line x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="rgba(43,42,39,.09)"/><text x="${L+2}" y="${Yv(v)-4}">${has?rate(v,top>=.02?100:1000)+' sittings':v.toLocaleString()+' sittings'}</text>`});
  h+=`<line x1="${L}" x2="${W-R}" y1="${HB}" y2="${HB}" stroke="rgba(43,42,39,.3)"/>`;

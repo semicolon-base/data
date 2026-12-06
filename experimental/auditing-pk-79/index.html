@@ -164,6 +164,9 @@ mjx-container{color:var(--ink)}
  .strip-row img{height:124px}.strip:before{height:130px;width:36px}
  .eq{padding:13px 12px;text-align:left}
  .body>.eq{width:auto}
+ sup.fn a{padding:13px 8px;margin:-13px -8px} /* a footnote mark is a small thing to press: its pressable area is wider than its number */
+ /* a formula wider than the screen scrolls in its box: a shadow at the cut edge shows there is more, and goes when the end is reached */
+ .eq{background:linear-gradient(90deg,#F5F3EE 30%,rgba(245,243,238,0)) 0 0/30px 100% no-repeat local,linear-gradient(270deg,#F5F3EE 30%,rgba(245,243,238,0)) 100% 0/30px 100% no-repeat local,linear-gradient(90deg,rgba(34,33,30,.26),rgba(34,33,30,0)) 0 0/12px 100% no-repeat scroll,linear-gradient(270deg,rgba(34,33,30,.26),rgba(34,33,30,0)) 100% 0/12px 100% no-repeat scroll,#F5F3EE}
  .ur{padding-left:0;padding-right:0}.ur .rtl{font-size:19px}
  .notes{padding-top:16px;padding-bottom:16px}
 }

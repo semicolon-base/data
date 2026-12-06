@@ -66,7 +66,8 @@ css.textContent=`
 .sc-th button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid rgba(34,33,30,.22);padding:0;margin-left:10px;cursor:pointer}
 .sc-th button:hover{border-bottom-color:#E3AC3B}
 .sc-th button[aria-pressed=true]{color:#22211E;font-weight:700;border-bottom-color:transparent}
-@media(max-width:640px){.sc-nav a{padding:8px 10px;font-size:12.5px}.sc-foot{padding:0 16px 36px}.sc-path{font-size:14px;gap:2px 7px}.sc-path li{gap:7px}}
+@media(max-width:640px){.sc-nav a{padding:0 12px;min-height:40px;font-size:12.5px}.sc-foot{padding:0 16px 36px;gap:14px 18px}.sc-path{font-size:14px;gap:2px 7px}.sc-path li{gap:7px}
+.sc-path a,.sc-foot a{padding:10px 0;margin:-10px 0}.sc-l .wm:after{content:"";position:absolute;inset:-5px 0}}
 @media print{.sc-nav,.sc-foot{display:none}}`;
 document.head.appendChild(css);
 if(!document.querySelector('link[href*="Iosevka+Charon"]')){const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Iosevka+Charon:wght@400;500;700&display=swap';document.head.appendChild(f)}
@@ -110,4 +111,7 @@ if(false){
   document.cookie='theme='+b.dataset.th+';path=/;max-age='+(b.dataset.th?31536000:0)+';SameSite=Lax';location.reload()});
  foot.appendChild(th)}
 (document.readyState==='loading'?f=>addEventListener('DOMContentLoaded',f):f=>f())(()=>document.body.appendChild(foot));
+// touch screens have no hover: a note that a tap brought up (the #tt box of a page) goes away when the page scrolls
+let touched=0;addEventListener('touchstart',()=>{touched=Date.now()},{capture:true,passive:true});
+addEventListener('scroll',()=>{if(Date.now()-touched>4000)return;const t=document.getElementById('tt');if(t&&t.style.display!=='none')t.style.display='none'},{capture:true,passive:true});
 })();

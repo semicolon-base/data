@@ -681,16 +681,24 @@ window.SHEET = {
  },
  "questions": [
   {
-   "q": "How often does <b>divorce</b> (طلاق) come up, and has that changed?",
-   "a": "It is in almost every issue: 2,047 of 2,139 use the word. The word has become a little less frequent: 68 uses per 1,000 pages before 1996 and 52 since 2011."
+   "q": "Do people in the stories part with <b>Khuda hafiz</b> or <b>Allah hafiz</b>?",
+   "a": "They switched within about fifteen years. In the four longest-running women's digests (Khawateen, Shuaa, Kiran, Pakeeza), Allah hafiz (اللہ حافظ) was 7% of the two farewells in the 67 issues before 1996, 35% in the 109 issues from 2001 to 2005, and 59% in the 101 issues from 2006 to 2010. It has stayed near 62% in the 667 issues since 2011, so the older Khuda hafiz (خدا حافظ) is still said. In the crime digests Suspense and Jasoosi the older farewell kept its lead, at 77% of farewells in their 165 issues from 2011 to 2018."
   },
   {
-   "q": "When does the <b>mobile phone</b> (موبائل) enter the stories?",
-   "a": "It is rare before 1996, when one issue in ten uses the word. From 2002 on, every issue we hold does, and by the 2020s it appears about once every six pages."
+   "q": "What did a <b>digest cost</b>, and when did the price jump?",
+   "a": "The cover price used to hold for years at a time, and then it more than doubled in under two years. Khawateen, Shuaa and Kiran, which come from one publisher and share a price, cost 30 rupees in 1996, 35 rupees from late 2000 to May 2008, and 70 rupees from June 2018 to May 2021. By March 2023 the price was 150 rupees. This is the price printed on the opening pages, which we could read in 568 of their 877 issues, the earliest being 5 rupees for Kiran in August 1978."
   },
   {
-   "q": "How often does <b>dowry</b> (جہیز) come up?",
-   "a": "In four issues out of five (1,716 of 2,139), and more in women's digests (86% of issues) than in suspense digests (66%). It is used half as often per page as it was before 1996."
+   "q": "How long can a <b>serial</b> run?",
+   "a": "The longest ones run for well over a decade. Ali Sufyan Afaqi's film memoir in Sarguzasht reached instalment 237 in March 2015, in the issue that also carries prayers for the late author, and at one instalment a month that is close to twenty years. In the horror digest Darr, the serial Roloka (رولوکا) by A. Waheed goes from instalment 80 in January 2012 to instalment 151 in December 2017, one each month. In the women's digests that number their instalments the highest we see is 40, in Aanchal, and Khawateen, Shuaa and Kiran do not number theirs."
+  },
+  {
+   "q": "Do the country's <b>crises</b> show up in the women's digests?",
+   "a": "Yes, in stories, letters and interviews alike, and they fade again once the crisis passes. In the four longest-running women's digests, the coronavirus and lockdown (کورونا، لاک ڈاؤن) are named in none of the 695 issues from 1996 to 2018, in 72% of the 74 issues from 2020 and 2021, and in 9% of the 94 issues from 2024 and 2025. Load-shedding (لوڈ شیڈنگ) is in 12% of the 256 issues from 1996 to 2006 and in 57% of the 166 issues from 2009 to 2013. Terrorism and bomb blasts are named in 61% of the 310 issues from 2009 to 2016 and in 19% of the 185 issues from 2022 to 2025."
+  },
+  {
+   "q": "Which <b>technologies</b> have come and gone in the women's digests?",
+   "a": "The landline and the text message have almost gone, and WhatsApp has overtaken Facebook. In the four longest-running women's digests the word telephone (ٹیلی فون) is in 97% of the 227 issues from 1996 to 2005 and in 27% of the 228 issues from 2021 to 2025. SMS (ایس ایم ایس) is first seen in December 2003, is in 65% of the 235 issues from 2011 to 2015, and is in 14% of the issues from 2021 to 2025. Facebook is first seen in September 2010 and WhatsApp in January 2014, and in 2021 to 2025 WhatsApp is in 81% of issues against 62% for Facebook."
   }
  ],
  "gaps": {

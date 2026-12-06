@@ -1,44 +1,29 @@
 // One data sheet. Every fact here comes from the four social cards, their METHODS.md, the build note, the findings page, and queries made on 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "social-media",
  "kind": "Raw data",
  "family": "Social media",
- "title": "Pakistani influencers from YouTube, TikTok, and X",
+ "title": "Pakistani social media accounts",
+ "lead": "<b>1.69 million accounts</b>",
  "facts": [
-  "<b>1.69 million social accounts</b> and <span data-tip=\"Four linked tables: 1.69M accounts, 585,466 X following links, 26.2M TikTok videos (337.5B total views), and 2.24M automated topic labels.\" tabindex=\"0\"><b>26.2 million TikTok videos</b></span> linked to Pakistan",
-  "Built from <span data-tip=\"X: accounts from a 2022 to 2023 sampled stream plus the following lists of 1,899 seed accounts, which we collected (22 Oct to 30 Nov 2026).&#10;&#10;YouTube and TikTok: Pakistan-related extracts from larger platform datasets maintained by partner labs outside semicolon.\" tabindex=\"0\"><b>our own X collection</b></span> and Pakistan-related extracts from partner-lab datasets",
-  "Each row has an account's <b>handle, followers, and bio</b>, or a video's <span data-tip=\"Captions, hashtags, on-screen text, and engagement counts exist only for the 1.24M TikTok videos with 10,000+ views (95.2% of total views).\" tabindex=\"0\"><b>views and caption</b></span>",
-  "Split across <b>X</b> (1.04M), <b>YouTube</b> (539K), and <b>TikTok</b> (109K) accounts",
-  "X account creation spans <b>2006 to 2026</b>; TikTok videos begin in <b>September 2025</b>"
+  "A collection of <b>accounts on X, YouTube, and TikTok</b>, and of <b>TikTok videos</b>, that are <span data-tip=\"The link is a loose one: a country tag, the language, a mention of Pakistan, or a place named on the profile. Many of the accounts are not Pakistani.\" tabindex=\"0\">linked to Pakistan</span>",
+  "Most are <b>ordinary accounts</b> and not those of political or public figures. <span data-tip=\"The median X account in the collection has 69 followers.\" tabindex=\"0\">Half the X accounts have 69 followers or fewer</span>",
+  "X accounts were opened between <b>2006 and 2026</b>. The TikTok videos were posted from <b>September 2025</b> to October 2026",
+  "We have <b>1.69 million accounts</b>: <b>X</b> (1.04M), <b>YouTube</b> (539K), and <b>TikTok</b> (109K)",
+  "We have <b>26.2 million TikTok videos</b>, <span data-tip=\"The 1.24 million videos with at least 10,000 views have 95.2% of those views. Only they come with a caption, hashtags, on-screen text, and engagement figures.\" tabindex=\"0\">viewed 337.5 billion times</span> in all",
+  "For 1,899 X accounts we also have <span data-tip=\"585,466 following links. A following link is one X account following another.\" tabindex=\"0\">the accounts they follow</span>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the accounts and videos.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. Social media data stays strictly internal."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Dated records by table",
+  "label": "Accounts, following links, and videos by year",
   "firstYear": 2006,
   "unit": "records",
   "series": [
    {
     "name": "X accounts",
     "unit": "accounts",
-    "tip": "Plotted by account creation year for the 224,822 collected X accounts only (812,976 stream-registry X accounts, plus all YouTube and TikTok accounts, have no creation date).",
+    "tip": "By the year the account was opened. Only 224,822 X accounts have that date. The other 812,976 X accounts, and all YouTube and TikTok accounts, do not.",
     "total": 224822,
     "span": "2006 to 2026",
     "counts": [
@@ -68,7 +53,7 @@ window.SHEET = {
    {
     "name": "X following links",
     "unit": "following links",
-    "tip": "Plotted by collection date (Oct to Nov 2026), not when the follow happened. Covers 1,899 of 5,683 seed accounts.",
+    "tip": "All shown under 2026, the year we recorded them. We do not know when each follow began. They are the following lists of 1,899 accounts.",
     "total": 585466,
     "span": "2026",
     "counts": [
@@ -98,7 +83,7 @@ window.SHEET = {
    {
     "name": "TikTok videos",
     "unit": "videos",
-    "tip": "Plotted by upload year (Sep 2025 to 3 Oct 2026; 1.3M to 3.4M videos/month). 22.1M are tagged PK and ~4.2M are other countries (2.4M US) matched by language or mentions.",
+    "tip": "By the year the video was posted, from September 2025 to 3 October 2026. 22.1 million are tagged as from Pakistan. About 4.2 million are tagged with another country, 2.4 million of them the United States, and are here because of their language or mentions.",
     "total": 26242601,
     "span": "2025 to 2026",
     "counts": [
@@ -127,41 +112,6 @@ window.SHEET = {
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No",
-   "tip": "Frozen snapshot taken on 30 Nov 2026. Collection from X has been limited since 21 Nov 2026 due to platform restrictions."
-  },
-  {
-   "label": "Collected",
-   "value": "Oct 2026 to now",
-   "tip": "Our collection of X following lists began on 22 Oct 2026 and is still running; this snapshot is from 30 Nov 2026. TikTok authors were looked up from 20 Oct to 3 Nov 2026, and we don't know when the YouTube extracts were pulled."
-  },
-  {
-   "label": "Audited against platforms",
-   "value": "No"
-  },
-  {
-   "label": "Latest data",
-   "value": "Nov 2026",
-   "tip": "X following links collected through 30 Nov 2026; newest X account created 28 Nov 2026; newest TikTok video posted 3 Oct 2026."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "Partly",
-   "tip": "Automated topic labels cover 16,797 YouTube channels and 1.24M TikTok videos (Pakistan, politics, religion, format), plus keyword flags on 979K more videos. X accounts have no labels."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Access",
-   "value": "By email",
-   "tip": "Email hello@semicolon.pk to ask for the data for research."
-  }
- ],
  "samples": {
   "label": "Six independent public accounts",
   "round": true,
@@ -172,7 +122,7 @@ window.SHEET = {
     "excerpt": "Chairman Pakistan Tehreek-e-Insaf & former Prime Minister of Islamic Republic of Pakistan",
     "source": "X",
     "title": "Imran Khan",
-    "note": "20.6M followers on 30 Nov 2026"
+    "note": "20.6M followers in November 2026"
    },
    {
     "picture": "img/social-media/tariq-jamil.jpg",
@@ -180,7 +130,7 @@ window.SHEET = {
     "excerpt": "The History of Pakistan by Molana Tariq Jamil · Lecture To Politicians By Molana Tariq Jamil",
     "source": "YouTube",
     "title": "Tariq Jamil",
-    "note": "8.82M subscribers in our table · labeled religious 0.9"
+    "note": "8.82M subscribers"
    },
    {
     "picture": "img/social-media/ispr.jpg",
@@ -188,13 +138,13 @@ window.SHEET = {
     "excerpt": "Tri Services Joint Press Conference · Press release on Babur Cruise Missile launch",
     "source": "YouTube",
     "title": "ISPR Official",
-    "note": "6.29M subscribers in our table · labeled official, relevance 0.95"
+    "note": "6.29M subscribers"
    },
    {
     "excerpt": "ARY News is a leading news channel of Pakistan. - Har Lamha Bakhabar",
     "source": "TikTok",
     "title": "ARY NEWS",
-    "note": "14.6M followers in our table, read 21 Oct 2026"
+    "note": "14.6M followers in October 2026"
    }
   ],
   "items": [
@@ -204,86 +154,94 @@ window.SHEET = {
     "excerpt": "Nawaz Sharif, Imran Khan, 9th May, TTP and Afghan Refugees · Pakistan's Legal and Constitutional Crisis - Salman Akram Raja",
     "source": "YouTube",
     "title": "The Pakistan Experience",
-    "note": "318K subscribers in our table · labeled podcast, relevance 0.95"
+    "note": "318K subscribers"
    },
    {
     "picture": "img/social-media/imran-riaz-khan.jpg",
     "source": "YouTube",
     "title": "Imran Riaz Khan",
-    "excerpt": "A journalist's own channel. Our label puts about 75% of it on Pakistani politics",
-    "note": "5.99M subscribers in our table · labeled individual, relevance 0.95"
+    "excerpt": "A journalist's own channel, mostly on Pakistani politics",
+    "note": "5.99M subscribers"
    },
    {
     "picture": "img/social-media/matiullah-jan.jpg",
     "source": "X",
     "title": "Matiullah Jan",
     "excerpt": "Journalist, Court reporter, writer, RTs no endorsement. host of #MJtv",
-    "note": "1.22M followers on 30 Nov 2026"
+    "note": "1.22M followers in November 2026"
    },
    {
     "picture": "img/social-media/engineer-mirza.jpg",
     "source": "YouTube",
     "title": "Engineer Muhammad Ali Mirza",
     "excerpt": "Imran Khan Vs Nawaz Sharif, Judiciary Vs Pak Army · Army Chief 12 points, Mufti Usmani vs Marwat",
-    "note": "3.11M subscribers in our table · labeled religious 0.85"
+    "note": "3.11M subscribers"
    },
    {
     "picture": "img/social-media/mufti-tariq-masood.jpg",
     "source": "YouTube",
     "title": "Ask Mufti Tariq Masood",
-    "excerpt": "Islamic rulings and religious guidance. Our label finds no regular political content",
-    "note": "2.06M subscribers in our table · labeled religious 1.0"
+    "excerpt": "Islamic rulings and religious guidance",
+    "note": "2.06M subscribers"
    },
    {
     "picture": "img/social-media/ghamidi.jpg",
     "source": "X",
     "title": "Javed Ahmad Ghamidi",
     "excerpt": "Official account of Javed Ghamidi. Tweets are Javed Ghamidi's own words. Tweets from the team are signed TG",
-    "note": "140K followers on 30 Nov 2026"
+    "note": "140K followers in November 2026"
    }
   ]
  },
  "questions": [
-  "Which accounts do Pakistani journalists and politicians <b>follow most often</b> on X?",
-  "How do <b>religious and political</b> channels compare in YouTube subscribers?",
-  "Which hashtags and topics drive the most <b>TikTok views</b> in Pakistan?",
-  "How concentrated are <b>TikTok views</b> among the top 1% of viral videos?"
+  {
+   "q": "How much of the <b>TikTok audience</b> goes to a handful of videos?",
+   "a": "Most of it. The 52,473 videos with at least a million views are 0.2% of the 26.2 million videos, and they have 63% of the 337.5 billion views. The 1.24 million videos with at least 10,000 views, about 5% of the total, have 95.2%."
+  },
+  "How much of Pakistan's most-watched TikTok is about <b>politics</b>, and how much about <b>religion</b>?",
+  "Do <b>religious</b> channels on YouTube draw more subscribers than <b>political</b> ones?",
+  "Which accounts turn up most often in the <b>following lists</b> we hold from X?",
+  "Which <b>hashtags</b> draw the most TikTok views in Pakistan?"
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "<b>Broad pool, not verified political accounts</b>: loose filters let in many ordinary, apolitical, and non-Pakistani accounts (the median X account has 69 followers)",
-   "<b>Country field</b>: blank (ZZ) for all 1.58M X and YouTube accounts; ~4.2M of 26.2M TikTok videos are tagged outside Pakistan (2.4M US)",
-   "<b>X profile fields</b>: creation date, bio, and post count exist only for the <span data-tip=\"224,822 accounts collected through following lists. The other 812,976 come from the 2022 to 2023 stream registry with only handle, name, location, and followers; 47,179 X rows also lack a numeric user ID.\" tabindex=\"0\">225K collected accounts</span>",
-   "<b>X follow lists</b>: <span data-tip=\"Collection stops near 400 follows per seed (1,031 seeds hit 400+), returning X's default order. 2,061 seed-target pairs were captured twice; timestamps record when we collected a link, not when the follow happened.\" tabindex=\"0\">truncated near 400 follows per seed</span>, and timestamps show when we collected a link, not when the follow happened",
-   "<b>TikTok text &amp; language</b>: 95% of videos (25.0M) have no caption or engagement, 16.7M have unknown language, and <span data-tip=\"TikTok's auto-language tags sometimes mark Roman Urdu captions as Hindi (hi). No videos precede September 2025.\" tabindex=\"0\">Roman Urdu can be tagged as Hindi</span>",
-   "<b>Unvalidated labels</b>: <span data-tip=\"TikTok's 95% accuracy check was scored on the same 200 videos used to tune the prompt, and the model flags Pakistani politics (pkpol, 8.8%) more often than general politics (pol, 6%), which should be impossible. YouTube's only check is 26 channels from a 2025 blocking order, and its religious score has a bug that matches 'Islamabad'.\" tabindex=\"0\">never tested on held-out data</span>, with known label bugs"
+   "<b>A broad pool</b>: many accounts are ordinary, apolitical, or not Pakistani at all. Being in the collection does not make an account a political one",
+   "<b>Country</b>: not recorded for any of the 1.58 million X and YouTube accounts. About 4.2 million of the 26.2 million TikTok videos are tagged with a country other than Pakistan, 2.4 million of them the United States",
+   "<b>X profiles</b>: the date an account was opened, its bio, and its post count are known for <span data-tip=\"224,822 accounts. For the other 812,976 we have only the handle, name, location, and follower count.\" tabindex=\"0\">225K of the 1.04 million X accounts</span> only",
+   "<b>X following lists</b>: <span data-tip=\"1,031 of the 1,899 lists reach 400 or more. 2,061 links appear twice.\" tabindex=\"0\">cut off at about 400 accounts each</span>, and they do not say when a follow began. We have lists for 1,899 of the 5,683 accounts we set out to cover",
+   "<b>TikTok captions and language</b>: 25.0 million videos (95%) have no caption or engagement figures. 16.7 million have no known language, and <span data-tip=\"The language tag is TikTok's own. The author's handle is known for 184,372 videos.\" tabindex=\"0\">Roman Urdu is sometimes marked as Hindi</span>",
+   "<b>Topic labels</b>: the labels for politics, religion, and format were made by software and <span data-tip=\"Pakistani politics is marked on 8.8% of videos and politics in general on 6%, which cannot both be right. On YouTube the religion label is set off by the word Islamabad. The labels cover 16,797 YouTube channels and the 1.24 million most-viewed TikTok videos. X accounts have none.\" tabindex=\"0\">have known faults</span>"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover every Pakistani political account?",
-   "a": "No. This is a broad starting pool built from loose filters and an unfinished X collection frozen on 30 Nov 2026: we have the following lists for 1,899 of 5,683 seed accounts so far, and most accounts in the table aren't political figures."
+   "q": "Is this a list of Pakistani politicians and influencers?",
+   "a": "No. Well-known accounts are in it, and the six shown above are journalists, religious scholars, and a podcast. They are a small part of a pool that is mostly ordinary people."
   },
   {
-   "q": "How can I tell which accounts are actually Pakistani?",
-   "a": "You can't rely on the country column, which is blank (ZZ) on all 1.58M X and YouTube accounts. On X, 773,760 accounts have a Pakistan-core flag from the stream registry (though we don't have the exact filter rule) and 21% mention Pakistan in their bio location."
+   "q": "Where does it come from?",
+   "a": "It brings together public profile information that we collected and material shared with us by other research groups."
   },
   {
-   "q": "Why do 95% of TikTok videos have no caption or author?",
-   "a": "Full metadata (captions, hashtags, engagement) was only fetched for the 1.24M videos with at least 10,000 views. Those 5% of videos account for 95.2% of all 337.5B views (and 52,473 videos with 1M+ views account for 63%), while author handles are resolved for 184,372 videos."
+   "q": "How do I know an account is Pakistani?",
+   "a": "Often you cannot. No country is recorded for X or YouTube accounts. On X, 773,760 accounts carry a flag that marks them as core Pakistani accounts, and 21% name Pakistan in their profile location."
   },
   {
-   "q": "How reliable are the automated topic labels?",
-   "a": "Use them only for a first pass, not as final counts. TikTok's 95% agreement was measured on the same 200 videos used to write the prompt, Pakistani politics (8.8%) is somehow flagged more often than general politics (6%), and YouTube's religious score has a bug that matches 'Islamabad'. The scores are raw model ratings, not true probabilities."
+   "q": "What do we know about each account and video?",
+   "a": "For an account: the platform, the name, the follower or subscriber count, and the handle where there is one. For 225K X accounts there is also the bio, the date the account was opened, and the number of posts. For a video: when it was posted and how many times it was viewed. The 1.24 million most-viewed videos also have their caption, hashtags, and on-screen text."
   },
   {
-   "q": "Will the X table keep growing?",
-   "a": "This snapshot is frozen as of 30 Nov 2026. Collection from X has been limited since 21 Nov 2026 due to platform restrictions."
+   "q": "What is a following link?",
+   "a": "A record that one X account follows another. The links come from the following lists of 1,899 accounts, and each list stops at about 400."
+  },
+  {
+   "q": "Is the collection still growing?",
+   "a": "What is described here stops in November 2026. The newest TikTok video was posted on 3 October 2026."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
@@ -296,32 +254,32 @@ window.SHEET = {
    },
    {
     "name": "handle",
-    "tip": "Public handle in data; private individuals masked on this sheet",
+    "tip": "Public handle. Private individuals are masked on this sheet",
     "width": "19%"
    },
    {
     "name": "followers",
-    "tip": "Followers or subscribers at profile fetch time",
+    "tip": "Followers or subscribers",
     "width": "11%"
    },
    {
     "name": "posts",
-    "tip": "Post or video count from source file (definition varies by platform)",
+    "tip": "Number of posts or videos (counted differently on each platform)",
     "width": "9%"
    },
    {
     "name": "created",
-    "tip": "Account creation date (collected X accounts only)",
+    "tip": "Date the account was opened (some X accounts only)",
     "width": "12%"
    },
    {
     "name": "location",
-    "tip": "Free-text bio location on X; declared country on TikTok",
+    "tip": "Location as written on the X profile, or the declared country on TikTok",
     "width": "18%"
    },
    {
     "name": "found by",
-    "tip": "Which source list or collection found the account",
+    "tip": "How the account came into the collection",
     "width": "20%"
    }
   ],
@@ -384,29 +342,25 @@ window.SHEET = {
   "notes": [
    {
     "column": "handle",
-    "note": "Real public handle in the underlying table; private individuals are masked on this preview (random sample happened to draw six private accounts). Only 1,256 YouTube channels have handles."
-   },
-   {
-    "column": "country",
-    "note": "Stored as ZZ (unknown) on all X and YouTube accounts. On TikTok, reflects the profile's declared country where present."
-   },
-   {
-    "column": "created",
-    "note": "Account creation date for the 224,822 collected X accounts only; null everywhere else."
+    "note": "The real public handle is in the underlying table. Private individuals are masked in this preview. Only 1,256 YouTube channels have a handle."
    },
    {
     "column": "posts",
-    "note": "Source-reported post or video count. Meaning varies across platforms (on YouTube it may count videos in the lab sample rather than channel totals)."
+    "note": "As reported for the account. Its meaning varies by platform, and on YouTube it may count only some of a channel's videos."
    },
    {
-    "column": "x pk core",
-    "note": "True/false Pakistan-core flag from the X stream registry (true for 773,760 accounts); we don't have the exact rule used to set it."
+    "column": "created",
+    "note": "The date the account was opened, for 224,822 X accounts only. Empty everywhere else."
    },
    {
-    "column": "registry fields",
-    "note": "Source metadata stored as JSON: stream signals, YouTube stage-1 scores (note the religious-score bug matching 'Islamabad'), or TikTok lookup fields."
+    "column": "country",
+    "note": "Not recorded for X and YouTube accounts. On TikTok it is the country the profile declares, where it declares one."
+   },
+   {
+    "column": "Pakistan flag",
+    "note": "Marks 773,760 X accounts as core Pakistani accounts. We do not have the rule by which it was set."
    }
   ],
-  "fine": "Remaining columns store display name, bio, source flags, full X profile JSON, and pipeline metadata. X following links, TikTok videos, and automated topic labels live in three companion tables."
+  "fine": "One row per account. Following links, TikTok videos, and topic labels are kept in separate tables."
  }
 };

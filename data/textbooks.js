@@ -1,43 +1,27 @@
 // One data sheet. Every fact here comes from the dataset cards, their METHODS.md, the build notes, and queries of 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "textbooks",
  "kind": "Raw data",
  "family": "Books",
  "title": "Pakistani school textbooks",
+ "lead": "<b>3,839 textbooks</b>",
  "facts": [
-  "<b>563K pages</b> from <span data-tip=\"3,200 books from an online library's textbook archive, 221 current Punjab curriculum PDFs, and 418 comparison files (396 Indian NCERT chapters, 15 Bangladeshi NCTB books, and 7 provincial files).&#10;&#10;102 books were OCR'd a second time, so 16,935 rows are duplicate re-OCR pages.\" tabindex=\"0\">3,839 school textbooks</span>, 92% of them from <b>Punjab</b>",
-  "Full text is <span data-tip=\"3,421 scanned PDFs were converted to searchable text page by page; 414 Indian and Bangladeshi comparison files already carried native PDF text.\" tabindex=\"0\"><b>searchable page by page</b></span> across all 3,839 books",
-  "Each row holds one page's <b>extracted text</b> alongside <b>board, grade, subject</b>, and year",
-  "Split between <b>Urdu</b> (307K pages) and <b>English</b> (211K), plus <span data-tip=\"Arabic 10,275, Punjabi 10,079, Persian 7,052, Sindhi 2,658, Bengali 142, and 14,900 unknown.&#10;&#10;Language comes from the library catalogue, not script detection.\" tabindex=\"0\">five other languages</span>",
-  "Spans <b>1836 to 2025</b>, with 94% of dated pages falling between <b>1974 and 2020</b>"
+  "The <b>textbooks</b> of Pakistan's schools, for <span data-tip=\"With a few books for the years before grade 1. Grade 9 alone is about a third of the pages.\" tabindex=\"0\">every grade from 1 to 12</span>, in subjects such as mathematics, science, social studies, civics, history, and Urdu literature",
+  "Most were published by the <b>Punjab Textbook Board</b>. <span data-tip=\"Punjab Textbook Board: 3,037 books, 1965 to 2019.&#10;Punjab Curriculum and Textbook Board: 221 books, 2020 to 2025.&#10;Sindh Textbook Board: 34 books.&#10;Khyber Pakhtunkhwa: 4.&#10;Another 130 books, among them nearly all those from before 1965, are catalogued under a private library and not under a board.\" tabindex=\"0\">92% of the pages are from Punjab</span>",
+  "Written in <b>Urdu</b> (more than half the pages) and <b>English</b> (more than a third), with <span data-tip=\"Arabic, Punjabi, Persian, Sindhi, and Bengali. The language is the one the catalogue gives for the book.\" tabindex=\"0\">some books in five other languages</span>",
+  "Spans <b>1836 to 2025</b>, with 94% of dated pages falling between <b>1974 and 2020</b>",
+  "We have archived <b>546K pages</b> from <span data-tip=\"3,428 are Pakistani books. The rest are kept for comparison: 396 chapters from Indian NCERT textbooks and 15 Bangladeshi NCTB books.\" tabindex=\"0\">3,839 school textbooks</span>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the textbook pages.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. Textbook scans and OCR stay internal."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Coverage by board",
+  "label": "Pages by publisher and year",
   "firstYear": 1836,
   "unit": "pages",
   "series": [
    {
     "name": "Punjab board",
-    "tip": "Punjab Textbook Board (3,037 books; excludes 16,935 re-OCR duplicate pages). Grade 9 alone is roughly a third of the dataset.",
+    "tip": "Punjab Textbook Board, 3,037 books. Grade 9 alone is about a third of all the pages.",
     "total": 473417,
     "span": "1965 to 2019",
     "counts": [
@@ -235,7 +219,7 @@ window.SHEET = {
    },
    {
     "name": "Jhandir Library",
-    "tip": "Masood Faisal Jhandir Library (130 books; private collection listed in the board field, including all pre-1965 books except two).",
+    "tip": "130 books catalogued under the Masood Faisal Jhandir Library, a private collection, and not under a textbook board. They include all but two of the books from before 1965.",
     "total": 33596,
     "span": "1836 to 2021",
     "counts": [
@@ -433,7 +417,7 @@ window.SHEET = {
    },
    {
     "name": "Punjab current",
-    "tip": "Punjab Curriculum and Textbook Board (221 books). Half the pages (15,492 of 31,455) have no year in their filenames, so the line plots only the dated half.",
+    "tip": "Punjab Curriculum and Textbook Board, 221 books. Half of their pages (15,492 of 31,455) have no year, so the line shows only the dated half.",
     "total": 31455,
     "span": "2020 to 2025",
     "counts": [
@@ -631,7 +615,7 @@ window.SHEET = {
    },
    {
     "name": "Sindh board",
-    "tip": "Sindh Textbook Board (34 books). Undated comparison groups (NCERT 1,082 rows, KP 350, NCTB 147) are omitted from this time chart.",
+    "tip": "Sindh Textbook Board, 34 books. The Indian, Bangladeshi, and Khyber Pakhtunkhwa books have no years and are not on this chart.",
     "total": 5609,
     "span": "2016 to 2020",
     "counts": [
@@ -829,7 +813,7 @@ window.SHEET = {
    },
    {
     "name": "Iqbal Academy",
-    "tip": "Two historical volumes from 1929 to 1937 listed under Iqbal Academy in the board field.",
+    "tip": "Two volumes from 1929 to 1937, catalogued under Iqbal Academy.",
     "total": 583,
     "span": "1929 to 1937",
     "counts": [
@@ -1027,42 +1011,8 @@ window.SHEET = {
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No"
-  },
-  {
-   "label": "Collected",
-   "value": "Aug to Sep 2026",
-   "tip": "We downloaded the 3,208 library textbook PDFs in Aug and Sep 2026 without logging the exact days, and we don't have download dates for the comparison files (Indian, Bangladeshi, provincial, and current Punjab books)."
-  },
-  {
-   "label": "Audited against page scans",
-   "value": "No"
-  },
-  {
-   "label": "Latest book",
-   "value": "2025",
-   "tip": "Newest publication year comes from a current Punjab curriculum filename. Years are drawn from library metadata or filenames, not verified against title pages."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "No",
-   "tip": "Subject and grade come from catalogue metadata. Only a separate Gandhi/founders derived table tags specific historical figures by keyword."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Access",
-   "value": "By email",
-   "tip": "Email hello@semicolon.pk to ask for the data for research."
-  }
- ],
  "samples": {
-  "label": "Sample books",
+  "label": "Eight textbooks",
   "style": "covers",
   "book": true,
   "previous": [
@@ -1080,7 +1030,7 @@ window.SHEET = {
     "popout": "img/textbooks/pctb.jpg",
     "source": "Punjab Curriculum and Textbook Board",
     "title": "English Book I",
-    "note": "2020 · grade 11 · PDF page 81 (printed 77)"
+    "note": "2020 · grade 11"
    },
    {
     "picture": "img/textbooks/sindh.jpg",
@@ -1088,7 +1038,7 @@ window.SHEET = {
     "popout": "img/textbooks/sindh.jpg",
     "source": "Sindh Textbook Board",
     "title": "Riyāz̤ī (mathematics, in Sindhi)",
-    "note": "2019 · grade 8 · declared Sindhi"
+    "note": "2019 · grade 8"
    },
    {
     "picture": "img/textbooks/lib.jpg",
@@ -1096,7 +1046,7 @@ window.SHEET = {
     "popout": "img/textbooks/lib.jpg",
     "source": "Masood Faisal Jhandir Library",
     "title": "اردوکورس پانچویں جماعت کے لہے",
-    "note": "1928 · grade 5 · illustration page (37 OCR chars)"
+    "note": "1928 · grade 5"
    },
    {
     "picture": "img/textbooks/wood.jpg",
@@ -1104,7 +1054,7 @@ window.SHEET = {
     "popout": "img/textbooks/wood.jpg",
     "source": "Punjab Textbook Board",
     "title": "فن چوب کاری",
-    "note": "1989 · grade 8 · woodworking · PDF page 142 (printed 132)"
+    "note": "1989 · grade 8 · woodworking"
    }
   ],
   "items": [
@@ -1163,45 +1113,59 @@ window.SHEET = {
   ]
  },
  "questions": [
-  "How did <b>Pakistan Studies</b> textbooks frame 1971 across decades?",
-  "Do <b>Urdu- and English-medium</b> books for the same grade teach the same lessons?",
-  "How often do <b>women</b> appear in primary Urdu readers from the 1970s to the 2010s?",
-  "Which <b>subjects</b> took up more or fewer pages between the 1980s and 2010s?"
+  {
+   "q": "How do the textbooks write about <b>Gandhi and Nehru</b> beside <b>Jinnah and Iqbal</b>?",
+   "a": "We do not have a finished answer. 20,286 sentences in 1,861 books name Jinnah, Iqbal, Gandhi, Nehru, or Mujib. A language model has scored 1,684 of those sentences for tone and hostility, and nobody has checked the scores by hand.",
+   "explore": {
+    "href": "explore-textbooks.html?q=Gandhi",
+    "label": "Explore more"
+   }
+  },
+  "How did <b>Pakistan Studies</b> textbooks tell the story of <b>1971</b>, decade by decade?",
+  "Do Indian and Pakistani textbooks give the same account of <b>Partition</b>?",
+  "Do <b>Urdu-medium and English-medium</b> books for the same grade teach the same lessons?",
+  "How are <b>women</b> shown in primary Urdu readers, and did that change between the 1970s and the 2010s?"
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "<b>1958 to 1972</b>: almost empty; the entire 1960s has just 703 pages across three books",
-   "<b>Outside Punjab</b>: <span data-tip=\"Comparison files add 396 Indian NCERT chapters (from 39 archive items, not full books) and 15 Bangladeshi NCTB books, none with publication years; 369 comparison files have no page breaks and sit as single-file rows.\" tabindex=\"0\">Sindh has 34 books and KP just 4 files</span> (92% of pages are Punjab)",
-   "<b>Duplicate re-OCR</b>: <span data-tip=\"An internal check flagged 102 books for poor OCR and re-read them with a Gemini vision model. Both versions remain in the table under separate source names; 1,058 re-OCR pages failed and are empty.\" tabindex=\"0\">102 books appear twice</span> (once per OCR engine)",
-   "<b>Blank &amp; failed pages</b>: 1,204 pages have zero text and 9,521 have under 50 characters, with no way to separate blank leaves from OCR failures",
-   "<b>Unprocessed syllabi</b>: <span data-tip=\"76 syllabus PDFs (1.48 GB) sit in grade folders 1 to 12 and pre1, some compressed, with no extracted text and no notes on where they came from.\" tabindex=\"0\">76 syllabus PDFs</span> sit beside the books with no OCR text or source notes"
+   "<b>Thin outside Punjab</b>: Sindh has 34 books and Khyber Pakhtunkhwa only 4. Grade 9 alone is about a third of the pages",
+   "<b>1958 to 1972</b>: almost empty. The whole of the 1960s has 703 pages from three books",
+   "<b>Years, grades, and subjects</b> come from catalogue entries, not from the books' title pages. <span data-tip=\"Those 578 books have 26,718 pages. The two dates before 1900 are doubtful. Subject names include misspellings such as Islamyait and Chemisrty.\" tabindex=\"0\">578 books have no year</span>, and subjects are spelt 164 different ways",
+   "<b>Machine-read text</b>: the text was read off the scanned pages by software. <span data-tip=\"A page that was scanned in mirror image comes out as nonsense, for example.\" tabindex=\"0\">Older Urdu editions, mathematics, and tables come out roughest</span>, and running headers and page numbers stay in the text",
+   "<b>Empty pages</b>: 1,204 pages have no text and 9,521 have fewer than 50 characters. Some are blank leaves or pictures, and some are pages the software could not read. Eight books could not be read at all",
+   "<b>Repeated books</b>: <span data-tip=\"The second reading adds 16,935 pages, and 1,058 of them are empty.\" tabindex=\"0\">102 books are in the table twice</span>, read by two different programs. The page count on this sheet uses each book once",
+   "<b>Indian and Bangladeshi books</b>: <span data-tip=\"The Indian chapters are parts of books, and each chapter is counted as one textbook here. For 369 of these files the text is kept as one piece, not page by page.\" tabindex=\"0\">396 chapters and 15 books</span> are held for comparison. None has a year"
   ]
  },
  "qa": [
   {
+   "q": "Who published these books?",
+   "a": "Mostly the provincial textbook boards. The Punjab Textbook Board accounts for 3,037 books from 1965 to 2019, and the Punjab Curriculum and Textbook Board for 221 from 2020 to 2025. The Sindh Textbook Board has 34. Two volumes from 1929 to 1937 are catalogued under Iqbal Academy."
+  },
+  {
+   "q": "Where do the copies come from?",
+   "a": "They are scanned copies of the printed books. We gathered what we could find."
+  },
+  {
    "q": "Does this cover every Pakistani school textbook?",
-   "a": "No. Most of the collection (3,200 books) comes from one online library's textbook section, heavily skewed toward Punjab Textbook Board editions from 1974 to 2019 (Grade 9 alone is about a third of all pages). Other provinces are sparse, 1958 to 1972 is nearly empty, and eight books failed OCR."
+   "a": "No. The collection leans heavily on Punjab Textbook Board editions from 1974 to 2019. Other provinces are thin, and the years 1958 to 1972 are nearly empty."
   },
   {
-   "q": "How accurate is the OCR?",
-   "a": "We haven't measured it against human transcriptions yet. Running headers, printed page numbers, and scan defects stay in the text (one mirrored scan reads \"sholdsorbyd aliw noitosЛ E\"), and older Urdu editions, math notation, and tables come out the roughest."
+   "q": "What is a page here?",
+   "a": "One page of the scanned book, counted from the first scanned page. Its number is often a few pages ahead of the number printed on the page."
   },
   {
-   "q": "Why do 102 books appear twice in the table?",
-   "a": "An earlier check flagged 102 books as poorly OCR'd and re-ran them through a Gemini vision model (16,935 pages, of which 1,058 came back blank). Both versions stay in the table under separate source names, so filter on source before counting books or pages."
+   "q": "Why are Indian and Bangladeshi books here?",
+   "a": "For comparison with the Pakistani ones. NCERT publishes school textbooks in India and NCTB in Bangladesh. We hold 396 NCERT chapters and 15 NCTB books."
   },
   {
-   "q": "Can I trust the year, grade, subject, and language columns?",
-   "a": "They work at the book level, with a few caveats. All metadata comes from catalogue entries or filenames rather than the scans: 578 books (26,718 pages) have no year, two pre-1900 dates haven't been checked, subjects appear under 164 inconsistent spellings (including typos like \"Islamyait\"), and 34,472 pages list a library instead of a textbook board."
-  },
-  {
-   "q": "What are the Gandhi and founders tables?",
-   "a": "They are side tables built for a study of how textbooks portray historical leaders: a keyword search pulled 20,286 sentences mentioning Jinnah, Iqbal, Gandhi, Nehru, or Mujib across 1,861 books, and a language model scored 1,684 of those rows for tone and hostility. None of those labels have been checked by hand."
+   "q": "Can I trust the year, grade, subject, and language given for a book?",
+   "a": "For the most part. They describe the book as a whole and come from its catalogue entry. 16,566 pages have no grade, the language is unknown for 117 books, and 34,472 pages are catalogued under a library where a textbook board should be."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
@@ -1209,12 +1173,12 @@ window.SHEET = {
   "columns": [
    {
     "name": "board",
-    "tip": "Textbook board or library source from catalogue metadata",
+    "tip": "Textbook board, or library, that the book is catalogued under",
     "width": "15%"
    },
    {
     "name": "year",
-    "tip": "Publication year from catalogue or filename",
+    "tip": "Year of publication, from the catalogue",
     "width": "7%"
    },
    {
@@ -1224,22 +1188,22 @@ window.SHEET = {
    },
    {
     "name": "subject",
-    "tip": "Raw subject name (164 inconsistent spellings)",
+    "tip": "Subject as catalogued (164 spellings)",
     "width": "14%"
    },
    {
     "name": "lang",
-    "tip": "Declared catalogue language (2-letter code)",
+    "tip": "Language as catalogued",
     "width": "8%"
    },
    {
     "name": "page",
-    "tip": "PDF page number (often differs from printed page number)",
+    "tip": "Page of the scanned book (often differs from the printed page number)",
     "width": "7%"
    },
    {
     "name": "text",
-    "tip": "Raw OCR page text (truncated here)",
+    "tip": "Text of the page (cut short here)",
     "width": "42%"
    }
   ],
@@ -1302,41 +1266,33 @@ window.SHEET = {
   "notes": [
    {
     "column": "board",
-    "note": "Raw catalogue value. Punjab appears under three spellings, and 34,472 pages list a library (such as Jhandir Library) rather than a textbook board."
+    "note": "As catalogued. Punjab appears under three spellings, and 34,472 pages are listed under a library where a textbook board should be."
    },
    {
     "column": "year",
-    "note": "From library metadata or filenames (for current Punjab books). Null on 26,718 pages (578 books)."
+    "note": "From the catalogue. Missing on 26,718 pages (578 books)."
    },
    {
     "column": "grade",
-    "note": "Grades 1 to 12, plus ranges like 9-10 and pre1. Null on 16,566 pages."
+    "note": "Grades 1 to 12, plus ranges such as 9-10 and pre1. Missing on 16,566 pages."
    },
    {
     "column": "subject",
-    "note": "164 inconsistent spellings, including typos such as Islamyait and Chemisrty."
+    "note": "164 different spellings, including misspellings such as Islamyait and Chemisrty."
    },
    {
     "column": "lang",
-    "note": "Declared language from catalogue metadata, not measured from text. Unknown on 117 books, and occasionally disagrees with the page's actual script."
+    "note": "The language the catalogue gives, not measured from the text. Unknown for 117 books, and it sometimes disagrees with the page itself."
    },
    {
     "column": "page",
-    "note": "PDF page index, not the printed book page number (which usually remains inside the OCR text)."
+    "note": "Counted from the first scanned page. The printed page number usually stays inside the text."
    },
    {
     "column": "text",
-    "note": "Raw extracted page text, uncleaned (formatting artifacts stripped in this preview)."
-   },
-   {
-    "column": "ocr engine",
-    "note": "Text extraction method: main batch OCR (3,421 files), vision-model re-read for dense or tricky pages (106 files), or native PDF text (414 comparison files)."
-   },
-   {
-    "column": "unit",
-    "note": "'page' on 562,805 rows; 'file' on 369 comparison files extracted without page breaks."
+    "note": "Read off the page by software and not cleaned."
    }
   ],
-  "fine": "Remaining 20 columns store book metadata (title, publisher, country) and pipeline metadata (IDs, source paths, character counts, ingestion timestamps)."
+  "fine": "One row per page. Other columns hold the book's title, publisher, and country."
  }
 };

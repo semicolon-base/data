@@ -1,72 +1,21 @@
 // One data sheet. Every fact here comes from the dataset cards, their METHODS.md, the build note, and queries of 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "elections",
  "kind": "Raw data",
  "family": "Elections",
- "title": "Form 48 results from Pakistan's 2024 election",
+ "title": "2024 election result forms",
+ "lead": "<b>4.19 million vote counts</b>",
  "facts": [
-  "<b>4.19 million vote cells</b> extracted from <span data-tip=\"Form 48 is the consolidated constituency tally issued by the returning officer: one row per polling station, one column per candidate, plus Valid, Invalid, and Total (not handwritten Form 45 station slips or Form 47 summaries).&#10;&#10;Covers 9,099 pages across 853 constituencies.\" tabindex=\"0\">9,099 scanned Form 48 pages</span>",
-  "Extracted by merging <span data-tip=\"Three OCR passes combined into one consensus: Qwen3-VL-32B on full pages, plus Chandra-OCR-2 on full pages and on 8-row strips.\" tabindex=\"0\"><b>three OCR passes</b></span>, then verified against <span data-tip=\"Each polling station's candidate votes should sum to Valid, and each candidate column should sum to the printed total. 96.6% of polling-station rows pass row sums, while 50% of 3.59M scored cells pass both row and column sums.\" tabindex=\"0\"><b>form arithmetic</b></span> and a <span data-tip=\"35 pages read twice, blind, by a separate model (no human ground truth, and no Punjab provincial pages). The merged table matches it on 98.8% of cells.\" tabindex=\"0\"><b>35-page benchmark</b></span>",
-  "Each row is <b>one cell</b>: a <b>candidate's votes</b> at one polling station, or its <span data-tip=\"Also keeps the raw first-pass value, row-level sum flags, reader agreement label, and a pointer back to the scanned page.\" tabindex=\"0\"><b>valid, invalid, or total</b></span> count",
-  "Split between the <b>National Assembly</b> (2.01M cells) and <span data-tip=\"Punjab 1.29M (31%), Sindh 456,000 (11%), Khyber Pakhtunkhwa 292,000 (7%), Balochistan 138,000 (3%).\" tabindex=\"0\"><b>four provincial assemblies</b></span> (2.18M)",
-  "Covers <span data-tip=\"The six missing seats (NA-8, PP-178, PP-266, PK-22, PK-91, PB-21) match the six seats listed as polled after 8 February.\" tabindex=\"0\"><b>853 of 859 seats</b></span> from the <b>8 February 2024</b> general election"
+  "<b>Form 48</b> is the official result sheet for one seat, drawn up by its returning officer. It gives <span data-tip=\"One row for each polling station and one column for each candidate, plus the station's valid, invalid, and total votes. It is not the handwritten Form 45 from a single polling station, and it is not the Form 47 summary.\" tabindex=\"0\">each candidate's votes at every polling station</span>",
+  "Covers <b>853 of 859 seats</b> contested in the general election of <b>8 February 2024</b>. <span data-tip=\"NA-8, PP-178, PP-266, PK-22, PK-91, and PB-21. They match the six seats listed as polled after 8 February.\" tabindex=\"0\">Six seats have no form here</span>",
+  "We have <b>9,099 scanned Form 48 pages</b>, holding <span data-tip=\"A vote cell is one box on the form: the votes of one candidate at one polling station, or that station's valid, invalid, or total votes.\" tabindex=\"0\"><b>4.19 million vote cells</b></span>",
+  "Split between the <b>National Assembly</b> (2.01M cells) and <span data-tip=\"Punjab 1.29 million cells (31%), Sindh 456,000 (11%), Khyber Pakhtunkhwa 292,000 (7%), Balochistan 138,000 (3%).\" tabindex=\"0\"><b>four provincial assemblies</b></span> (2.18M)",
+  "The numbers were read off the scanned forms by software and checked against <span data-tip=\"At each polling station the candidates' votes should add up to the valid votes, and each candidate's column should add up to the printed total. 96.6% of polling-station rows add up.\" tabindex=\"0\">the form's own arithmetic</span>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the election results.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. OCR tables stay internal until validated."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No"
-  },
-  {
-   "label": "Collected",
-   "value": "Not recorded",
-   "tip": "A collaborator gathered the scans from four Google Drives, though we don't know when. We copied the files from the university server to our storage on 14 Aug 2026."
-  },
-  {
-   "label": "Audited against scans",
-   "value": "Spot-checked",
-   "tip": "We checked 30 random cells by hand against the page scans: 27 matched fully, 1 had a wrong digit from a shifted column, and 2 landed under the wrong station serial. We haven't audited the full table."
-  },
-  {
-   "label": "Election date",
-   "value": "Feb 2024",
-   "tip": "All forms are from the 8 February 2024 general election. Individual signing dates are not recorded."
-  },
-  {
-   "label": "Candidates & parties tagged",
-   "value": "Names only",
-   "tip": "Candidate names come raw from OCR (with spelling errors). There is no party affiliation column."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Access",
-   "value": "By email",
-   "tip": "Email hello@semicolon.pk to ask for the data for research."
-  }
- ],
+ "actions": [],
  "samples": {
-  "label": "Sample form pages (signatures masked)",
+  "label": "Four form pages (signatures masked)",
   "items": [
    {
     "picture": "img/elections/pp-253_p005.jpg",
@@ -74,7 +23,7 @@ window.SHEET = {
     "popout": "img/elections/pp-253_p005-pop.jpg",
     "source": "PP-253 · Punjab",
     "title": "Govt SE College Bahawalpur (Male)-I",
-    "note": "page 5 · votes match, serial off by one"
+    "note": "page 5 · votes match the form, station number off by one"
    },
    {
     "picture": "img/elections/na-16_p009.jpg",
@@ -82,7 +31,7 @@ window.SHEET = {
     "popout": "img/elections/na-16_p009-pop.jpg",
     "source": "NA-16 · National Assembly",
     "title": "Government Higher Secondary School Dalola (Female)-I",
-    "note": "page 9 · matches scan"
+    "note": "page 9 · matches the form"
    },
    {
     "picture": "img/elections/pp-101_p016.jpg",
@@ -90,7 +39,7 @@ window.SHEET = {
     "popout": "img/elections/pp-101_p016-pop.jpg",
     "source": "PP-101 · Punjab",
     "title": "Government Girls High School, Chak No.240/GB. (Female)-II",
-    "note": "page 16 · matches scan"
+    "note": "page 16 · matches the form"
    },
    {
     "picture": "img/elections/pp-143_p019.jpg",
@@ -98,51 +47,59 @@ window.SHEET = {
     "popout": "img/elections/pp-143_p019-pop.jpg",
     "source": "PP-143 · Punjab",
     "title": "Government Boys High School Mirza Virkan (Combined)-II",
-    "note": "page 19 · 2 misread as 0 (column shift)"
+    "note": "page 19 · a 2 read as 0, where a column shifted"
    }
   ]
  },
  "questions": [
-  "Which polling stations report unusually high <b>invalid vote</b> shares within their constituency?",
-  "Do <b>(Female)</b> polling stations record lower turnout than <b>(Male)</b> stations in the same seat?",
-  "Where do candidate votes <b>fail to add up</b> to the station's printed valid total?",
-  "How many candidates received <b>zero votes</b> across most polling stations in their seat?"
+  {
+   "q": "In how many seats does <b>every sum on the form</b> add up?",
+   "a": "In our reading, 104 of the 853. Row by row the forms mostly add up: in 96.6% of polling-station rows the numbers agree with the totals printed beside them. A seat fails if a single row or column is out, and the cause can be a digit we misread as well as a mistake on the form.",
+   "explore": {
+    "href": "explore-elections.html",
+    "label": "Explore more"
+   }
+  },
+  "Where a seat was won narrowly, were the <b>invalid votes</b> more than the winning margin?",
+  "Which polling stations report an unusually high share of <b>invalid votes</b> for their seat?",
+  "Do <b>women's polling stations</b> record fewer votes than men's stations in the same seat?"
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "No large-scale human audit; <span data-tip=\"In 30 random cells checked manually against scans: 27 matched, 1 had a wrong digit from a shifted column (PP-143), and 2 had the right digit under the wrong station serial (PP-253, PP-219).\" tabindex=\"0\">27 of 30 spot-checked cells</span> matched the scan",
-   "<b>Station serials</b>: misread on some pages, placing votes under the <span data-tip=\"Station numbers skip or repeat in 325 of 853 constituencies. On the 35-page test set, 53 rows across five pages had a wrong serial, most often the top row on a page read as 1. Avoid joining on serial without checking.\" tabindex=\"0\">wrong polling station</span> (station numbers skip or repeat in 325 seats)",
-   "<b>Shifted columns</b>: a dropped or inserted zero column shifts votes onto an adjacent candidate while still passing all sum checks",
-   "<b>Blanks stored as zero</b>: empty cells become 0, so the 46% zero share mixes real zeros with blank cells",
-   "<b>Missing pages</b>: <span data-tip=\"186 scanned pages yielded zero rows and 78 scans were never processed. Individual rows can also drop out mid-page; Form 47 folders in the raw scan archive are empty.\" tabindex=\"0\">264 of 9,363 scans</span> produced no cells",
-   "<b>Summary rows mixed in</b>: station-total, postal, and grand-total rows sit alongside polling stations; <span data-tip=\"Always filter on row kind: 178,770 polling-station rows, 813 station-total, 799 postal, and 790 grand-total.\" tabindex=\"0\">summing all rows</span> roughly triples vote totals"
+   "<b>Spot check</b>: <span data-tip=\"We picked 30 cells at random and compared them with the scanned form. 27 matched. One had a wrong digit because a column had shifted (PP-143). Two had the right number under the wrong polling station (PP-253, PP-219).\" tabindex=\"0\">27 of 30 vote counts</span> that we checked by hand matched the form",
+   "<b>Station numbers</b>: misread on some pages, which puts votes under the <span data-tip=\"On a test of 35 pages, 53 rows on five pages had the wrong station number. Most often it was the top row of a page, read as station 1.\" tabindex=\"0\">wrong polling station</span>. Station numbers skip or repeat in 325 of the 853 seats",
+   "<b>Shifted columns</b>: where an empty column is dropped or added, votes move to the neighbouring candidate, and the sums still add up",
+   "<b>Blanks stored as zero</b>: an empty box becomes 0. 46% of cells are zero, and a real zero cannot be told from a blank",
+   "<b>Missing pages</b>: <span data-tip=\"186 pages gave no rows and 78 were never read. Single rows can also be missing from the middle of a page.\" tabindex=\"0\">264 of 9,363 scanned pages</span> gave no numbers",
+   "<b>Total rows</b>: each form also has rows for station totals, postal ballots, and the grand total. <span data-tip=\"178,770 polling-station rows, 813 station-total rows, 799 postal rows, and 790 grand-total rows.\" tabindex=\"0\">Adding up every row</span> roughly triples the vote",
+   "<b>Candidate names</b> are kept as read off the form, with spelling errors, and no party is recorded"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover every Form 48 page from the election?",
-   "a": "Nearly, but not completely. 9,099 of 9,363 page scans produced cells (186 yielded zero rows and 78 were never processed), and six seats polled after 8 February have no pages. Individual rows can also be missing mid-page, and Form 47 folders in the raw scan archive are empty."
+   "q": "What is Form 48?",
+   "a": "The consolidated tally of the count for one constituency, issued by its returning officer. Every polling station in the seat is a row and every candidate is a column, with the valid, invalid, and total votes for each station. Form 45 is the handwritten slip from a single polling station, and Form 47 is a summary. Neither is here."
   },
   {
-   "q": "How accurate are the extracted numbers?",
-   "a": "We haven't audited them by hand at scale. Against a 35-page test set (created by another model reading each page twice, with 46 disputed cells), 98.8% of cells match (15,677 of 15,860). That test set includes zero Punjab provincial pages, even though Punjab makes up 31% of all cells."
+   "q": "Where do the forms come from?",
+   "a": "Form 48 is a public document, issued for each seat after the count. We hold scanned copies of the forms for 853 seats."
   },
   {
-   "q": "What do the arithmetic checks actually prove?",
-   "a": "Only that the extracted numbers add up to the form's printed totals, not that every digit landed under the right candidate or station. 96.6% of polling-station rows pass row-level sums, while 50% of 3.59M scored cells pass both row and column sums (104 of 853 seats pass every check)."
+   "q": "What is a vote cell?",
+   "a": "One box on the form: the votes one candidate received at one polling station, or that station's valid, invalid, or total votes. The cells sit in 178,770 polling-station rows."
   },
   {
-   "q": "Which OCR models were used, and are individual passes kept?",
-   "a": "This table merges three passes: Qwen3-VL-32B on full pages, plus Chandra-OCR-2 on full pages and on 8-row strips. A companion table preserves 15.7M individual readings across seven readers (including a collaborator's Gemini extraction); match them by content rather than row position."
+   "q": "How accurate are the numbers?",
+   "a": "On a test of 35 pages, 98.8% of cells agreed (15,677 of 15,860). That test was itself made by software, with each page read twice by a separate program, and it has no pages from the Punjab Assembly, which is 31% of all cells."
   },
   {
-   "q": "Is there an official Election Commission table to compare against?",
-   "a": "Not yet; the Election Commission website returned server errors when queried in August 2026. A reference table has 4,486 candidate totals taken from 760 Wikipedia constituency pages, though it only covers 19 Khyber Pakhtunkhwa provincial seats."
+   "q": "What does the arithmetic check show?",
+   "a": "That the numbers we read add up to the totals printed on the form. It does not show that each number sits under the right candidate or the right polling station. Half of the 3.59 million cells we could test add up both along the row and down the column."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
@@ -155,32 +112,32 @@ window.SHEET = {
    },
    {
     "name": "serial",
-    "tip": "Polling-station serial number as extracted",
+    "tip": "Polling-station number as read off the form",
     "width": "7%"
    },
    {
     "name": "polling station",
-    "tip": "Raw OCR polling-station name, uncorrected",
+    "tip": "Polling-station name as read off the form, not corrected",
     "width": "29%"
    },
    {
     "name": "form column",
-    "tip": "Raw candidate name, or Valid, Invalid, Total",
+    "tip": "Candidate's name, or Valid, Invalid, Total",
     "width": "21%"
    },
    {
     "name": "votes",
-    "tip": "Extracted integer value in this cell",
+    "tip": "The number in this box",
     "width": "8%"
    },
    {
-    "name": "ocr agreement",
-    "tip": "How many OCR passes agreed on this row",
+    "name": "readings agree",
+    "tip": "How many readings of the page agreed on this row",
     "width": "14%"
    },
    {
     "name": "sums add up",
-    "tip": "Whether this row passes both row-level sum checks",
+    "tip": "Whether this row adds up to its printed totals",
     "width": "11%"
    }
   ],
@@ -243,25 +200,25 @@ window.SHEET = {
   "notes": [
    {
     "column": "serial",
-    "note": "Polling-station serial as extracted. Misread on some pages (often the first row on a page read as 1), so do not treat it as a reliable join key."
+    "note": "Polling-station number as read. It is misread on some pages, most often the first row of a page read as 1, so it cannot be relied on to match stations."
    },
    {
     "column": "form column",
-    "note": "Raw candidate name from the column header (with OCR typos), or Valid, Invalid, Total. Filter on row kind to exclude station-total, postal, and grand-total summary rows."
+    "note": "The candidate's name from the head of the column, with misspellings, or Valid, Invalid, Total. Station-total, postal, and grand-total rows are in the same table."
    },
    {
     "column": "votes",
-    "note": "Extracted vote integer. Blank cells are stored as 0; 6,544 cells are null and 4 vote cells are negative."
+    "note": "Blank boxes are stored as 0. 6,544 cells are empty and 4 are negative."
    },
    {
-    "column": "ocr agreement",
-    "note": "consensus3 (three passes agree), consensus2 (two), single (one). The internal labels arith, base, and REVIEW are undocumented; 16.8% of rows have no label."
+    "column": "readings agree",
+    "note": "Each page was read three times. consensus3: all three readings agree. consensus2: two agree. single: one. 16.8% of rows have no label."
    },
    {
     "column": "sums add up",
-    "note": "Yes when candidate votes sum to Valid and Valid + Invalid equals Total. Confirms the numbers add up, not that every digit sits in the right column."
+    "note": "Yes when the candidates' votes add up to Valid, and Valid plus Invalid equals Total. A row can add up and still have a number in the wrong column."
    }
   ],
-  "fine": "Remaining columns store IDs, page number, first-pass OCR values, scan pointers, and internal repair flags. Sample scans above were rotated upright and returning-officer signatures masked."
+  "fine": "One row per vote cell. Other columns record the page each number came from. The sample pages above were turned upright and the returning officers' signatures masked."
  }
 };

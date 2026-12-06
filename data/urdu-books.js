@@ -7,7 +7,7 @@ window.SHEET = {
  "family": "Books",
  "title": "Archive of Urdu books",
  "facts": [
-  "<b>Urdu literary books</b> from <span data-tip=\"The Ibteda Digitization Project shared these books on the Internet Archive.\" tabindex=\"0\">the Ibteda digital library</span>: essays and criticism, fiction, poetry, history, dictionaries, and <span data-tip=\"Essays and criticism 274 books, Ghalib studies 201, fiction and drama 169, history and politics 143, literary magazines 138, dictionaries and reference 120, poetry 115, religion and philosophy 114, Iqbal studies 73, and 8 others.\" tabindex=\"0\">books on Ghalib and Iqbal</span>",
+  "<b>Urdu literary books</b> from <span data-href=\"https://archive.org/details/ibteda\" data-tip=\"The Ibteda Digitization Project shared these books on the Internet Archive. Click to open the collection there.\" tabindex=\"0\">the Ibteda digital library</span>: essays and criticism, fiction, poetry, history, dictionaries, and <span data-tip=\"Essays and criticism 274 books, Ghalib studies 201, fiction and drama 169, history and politics 143, literary magazines 138, dictionaries and reference 120, poetry 115, religion and philosophy 114, Iqbal studies 73, and 8 others.\" tabindex=\"0\">books on Ghalib and Iqbal</span>",
   "Authors include <b>Saadat Hasan Manto</b>, <b>Ismat Chughtai</b>, and Amrita Pritam, with Urdu translations of Hemingway, Turgenev, and Shakespeare",
   "It also holds <b>138 volumes of literary magazines</b>, led by <span data-tip=\"Nuqoosh 42 volumes and special numbers, Nigar 23, Funoon 14, Afkar 12, Quomi Zuban 12, Auraq 7, and six more titles. They are dated from 1946 to 2005.\" tabindex=\"0\">Nuqoosh, Nigar, and Funoon</span>",
   "We have <b>1,356 Urdu books</b> and magazine volumes in all, <span data-tip=\"The median book has 271 pages.\" tabindex=\"0\">more than 450,000 pages</span>",
@@ -2214,7 +2214,7 @@ window.SHEET = {
  "qa": [
   {
    "q": "Where do these books come from?",
-   "a": "From the Ibteda Digitization Project, which shared them on the Internet Archive. The title, author, year, and topic of each book are as written in its record there."
+   "a": "From the Ibteda Digitization Project, which shared them on the <a href=\"https://archive.org/details/ibteda\" target=\"_blank\" rel=\"noopener\">Internet Archive</a>. The title, author, year, and topic of each book are as written in its record there."
   },
   {
    "q": "What are Ghalib studies and Iqbal studies?",

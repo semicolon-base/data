@@ -1,43 +1,27 @@
 // One data sheet. Every fact here comes from the dataset cards, their METHODS.md, the build note, the findings page, and queries made on 2026-12-01.
+// Reworked 2026-12-06 from the review comments.
 window.SHEET = {
  "id": "parliament",
  "kind": "Raw data",
  "family": "Parliament",
- "title": "All of Pakistan's National Assembly debates",
+ "title": "National Assembly debates",
+ "lead": "<b>4,848 sittings</b>",
  "facts": [
-  "<b>4,848 sitting PDFs</b> (28.9 GB) downloaded from <span data-tip=\"One PDF per sitting from na.gov.pk, covering the National Assembly, Constituent Assembly, constitution-making sittings of the 1970s, and joint sittings of both houses. Senate and provincial assemblies are not included.&#10;&#10;The site listed 4,859 files: two returned 404, one had no link, and eight are held back to evaluate the parser.\" tabindex=\"0\">the National Assembly's website</span>",
-  "Extracted with <b>page-by-page OCR</b>, then segmented into speech turns by <span data-tip=\"416,431 OCR pages (93% read by OCR in 2022 and 2023). Even born-digital PDFs from ~2010 onward were OCR'd because their embedded Urdu text came out reversed.&#10;&#10;Parser v0.4.1 splits text on printed speaker labels such as 'Mr. Speaker:' or 'جناب سپیکر :'.\" tabindex=\"0\"><b>our own parser</b></span>",
-  "Each row is one <span data-tip=\"1.25M of the 1.50M rows are speech turns (median 125 characters; 27% under 50 characters). The rest are 80,002 question notices, 68,985 agenda headings, 25,015 written-answer parts, 2,627 question topics, and 70,472 unassigned passages.\" tabindex=\"0\"><b>speech turn</b></span>: <b>date, speaker label</b>, role, and text",
-  "Split between <b>English</b> (699K turns) and <b>Urdu</b> (427K), plus <span data-tip=\"Turns switching between Urdu and English. Almost all pre-1970s records are in English; Urdu becomes widespread from the 1970s onward.\" tabindex=\"0\">118K mixed</span>",
-  "Spans <b>1947 to 2026</b>, with <span data-tip=\"Zero sittings in 1959 to 1961, 1970 to 1971, 1978 to 1984, and 2000 to 2001 (plus only four sittings in 2002).\" tabindex=\"0\">no sittings across 14 years</span>"
+  "The official record of debates in Pakistan's <b>National Assembly</b>: what was said on the floor of the house, <span data-tip=\"A sitting is one meeting of the house on a given date. The Assembly publishes one report for each sitting.\" tabindex=\"0\">sitting by sitting</span>",
+  "Published by the Assembly on <span data-tip=\"na.gov.pk. The reports cover the National Assembly, the Constituent Assembly, the constitution-making sittings of the 1970s, and joint sittings of both houses. The Senate and the provincial assemblies are not included.\" tabindex=\"0\">its own website</span>, na.gov.pk",
+  "The speech is in <b>English</b> and <b>Urdu</b>: <span data-tip=\"Of the 1.25 million speech turns, 699K are in English, 427K are in Urdu, and 118K switch between the two.\" tabindex=\"0\">almost all English before the 1970s, with Urdu widespread after that</span>",
+  "Spans <b>1947 to 2026</b>, with <span data-tip=\"No sittings in 1959 to 1961, 1970 to 1971, 1978 to 1984, and 2000 to 2001. There are only four in 2002.\" tabindex=\"0\">no sittings in 14 of those years</span>",
+  "We have <span data-tip=\"The chart shows 4,836. The other 12 are second copies of a sitting already counted.\" tabindex=\"0\"><b>4,848 sittings</b></span> on 416,431 pages, divided into <span data-tip=\"A speech turn is one stretch of speech by one person. It runs from the point where the record prints a speaker's name to the point where it prints the next one.\" tabindex=\"0\"><b>1.25 million speech turns</b></span>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the debates.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. Parsed text stays internal until validated."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Parsed sittings by body",
+  "label": "Sittings by body",
   "firstYear": 1947,
   "unit": "sittings",
   "series": [
    {
     "name": "Nat. Assembly",
-    "tip": "Regular National Assembly sittings (1956 to 2026).",
+    "tip": "Regular sittings of the National Assembly, 1956 to 2026.",
     "total": 3970,
     "span": "1956 to 2026",
     "counts": [
@@ -125,7 +109,7 @@ window.SHEET = {
    },
    {
     "name": "CA legislature",
-    "tip": "Constituent Assembly sitting as the federal legislature (1948 to 1957).",
+    "tip": "The Constituent Assembly sitting as the federal legislature, 1948 to 1957.",
     "total": 252,
     "span": "1948 to 1957",
     "counts": [
@@ -213,7 +197,7 @@ window.SHEET = {
    },
    {
     "name": "Constituent",
-    "tip": "Constituent Assembly (1947 to 1956), plus 20 unchecked sittings after 1957 with this masthead label (many on 10 to 14 August).",
+    "tip": "The Constituent Assembly, 1947 to 1956. Also 20 sittings after 1957 whose first page carries this name, many of them dated 10 to 14 August.",
     "total": 217,
     "span": "1947 to 2025",
     "counts": [
@@ -389,7 +373,7 @@ window.SHEET = {
    },
    {
     "name": "NA legislature",
-    "tip": "National Assembly sitting in its legislative capacity (1972 to 1975).",
+    "tip": "The National Assembly sitting as a legislature, 1972 to 1975.",
     "total": 157,
     "span": "1972 to 1975",
     "counts": [
@@ -477,7 +461,7 @@ window.SHEET = {
    },
    {
     "name": "Constitution",
-    "tip": "Constitution-making sittings of the National Assembly (1972 to 1976).",
+    "tip": "Constitution-making sittings of the National Assembly, 1972 to 1976.",
     "total": 33,
     "span": "1972 to 1976",
     "counts": [
@@ -565,7 +549,7 @@ window.SHEET = {
    },
    {
     "name": "Unreadable",
-    "tip": "6 parsed sittings where the first-page masthead could not be read. 12 duplicate uploads are excluded from all counts.",
+    "tip": "6 sittings whose first page could not be read, so the body is not known. 12 second copies of a sitting are left out of the chart.",
     "total": 6,
     "span": "1962 to 2014",
     "counts": [
@@ -653,43 +637,8 @@ window.SHEET = {
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No"
-  },
-  {
-   "label": "Collected",
-   "value": "Not recorded",
-   "tip": "We didn't log when the PDFs were downloaded. We had them by 31 Jul 2026, when we linked them to their OCR text, and a separate pass over the site's sessions ran on 6 Sep 2026."
-  },
-  {
-   "label": "Audited against source PDFs",
-   "value": "No",
-   "tip": "We spot-checked 30 random turns against the OCR text (not the page scans); in 4 of them, the next speaker's remarks ran into the previous turn."
-  },
-  {
-   "label": "Latest sitting",
-   "value": "June 2026",
-   "tip": "Newest PDF is dated 24 June 2026."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "No",
-   "tip": "Speaker labels stay as printed; no person IDs, constituencies, or parties are linked."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Access",
-   "value": "By email",
-   "tip": "Email hello@semicolon.pk to ask for the data for research."
-  }
- ],
  "samples": {
-  "label": "Sample sitting covers",
+  "label": "Four sitting reports, 1948 to 2025",
   "items": [
    {
     "picture": "img/parliament/1948-03-04.jpg",
@@ -697,7 +646,7 @@ window.SHEET = {
     "popout": "img/parliament/1948-03-04-large.jpg",
     "source": "Constituent Assembly (Legislature)",
     "title": "The General Budget, list of demands, second stage",
-    "note": "4 Mar 1948 · 51 pages · scan"
+    "note": "4 Mar 1948 · 51 pages"
    },
    {
     "picture": "img/parliament/1967-06-08.jpg",
@@ -705,7 +654,7 @@ window.SHEET = {
     "popout": "img/parliament/1967-06-08-large.jpg",
     "source": "National Assembly",
     "title": "Starred questions and answers: T. B. hospitals",
-    "note": "8 Jun 1967 · 74 pages · scan"
+    "note": "8 Jun 1967 · 74 pages"
    },
    {
     "picture": "img/parliament/1986-07-01.jpg",
@@ -713,7 +662,7 @@ window.SHEET = {
     "popout": "img/parliament/1986-07-01-large.jpg",
     "source": "National Assembly",
     "title": "Debates, official report, 2nd session of 1986",
-    "note": "1 Jul 1986 · 74 pages · scan"
+    "note": "1 Jul 1986 · 74 pages"
    },
    {
     "picture": "img/parliament/2025-05-06.jpg",
@@ -721,51 +670,60 @@ window.SHEET = {
     "popout": "img/parliament/2025-05-06-large.jpg",
     "source": "National Assembly",
     "title": "Discussion on the Pahalgam attack and the Indus Water Treaty",
-    "note": "6 May 2025 · 93 pages · born digital"
+    "note": "6 May 2025 · 93 pages"
    }
   ]
  },
  "questions": [
-  "How did the balance of <b>Urdu and English</b> turns shift after the 1970s?",
-  "How often was <b>Kashmir</b> raised on the floor, year by year?",
-  "Do <b>joint sittings</b> focus on different issues than regular Assembly sittings?",
-  "Do <b>ministers</b> give longer speeches than ordinary members, and has that changed?"
+  {
+   "q": "Does the <b>Speaker</b> do more of the talking now than in the 1940s?",
+   "a": "Our table says so, but at least part of the rise is an error. The Chair has 23% of speech turns in the 1940s and 62% in the 2020s. Where a printed name is missed, the words are added to the turn before, and that turn is most often the Speaker's."
+  },
+  "When did members move from <b>English</b> to <b>Urdu</b>, and did ministers move later than other members?",
+  "What do <b>joint sittings</b> of the two houses debate that ordinary sittings do not?",
+  "Do <b>ministers</b> speak at greater length than other members, and has that changed?",
+  "What did members ask ministers about in <b>Question Hour</b>, and how did that change over the decades?"
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "We haven't validated speaker labels against the page scans (<span data-tip=\"We don't have a hand-checked test set yet. In 30 random turns checked against OCR text, 4 ran into the next speaker's remarks, including 2 marked 'printed'.\" tabindex=\"0\">4 of 30 spot-checked turns</span> ran into the next speaker)",
-   "<b>Missing years</b>: zero sittings in 1959 to 1961, 1970 to 1971, 1978 to 1984, and 2000 to 2001 (Senate and provincial assemblies are not included)",
-   "<b>The Chair</b>: <span data-tip=\"When a speaker label lacks a colon or sits mid-line, the parser misses it and appends the words to the prior turn, most often the Speaker's.\" tabindex=\"0\">absorbs unlabeled text</span>, climbing from 23% of turns in the 1940s to 62% in the 2020s",
-   "<b>Question Hour</b> (2011 to 2017): omitted from the published volumes (only 41 question notices across seven years)",
-   "<b>Speaker labels</b>: <span data-tip=\"One member appears under multiple labels across scripts, honorifics, titles, and OCR typos. The top eight raw labels are all variants of the Chair.\" tabindex=\"0\">40,463 distinct printed spellings</span> with no person or party ID",
-   "<b>Misdated &amp; held-out PDFs</b>: <span data-tip=\"45 sittings print an internal year two or more years off their listed date (the 13 Dec 2019 file wraps a 2019 cover around a 1957 debate). Two uploads duplicate another sitting under the wrong date; 12 duplicate uploads are excluded, and 166 pages across 4 sittings (including part of the 1998 Fifteenth Amendment debate) are held out.\" tabindex=\"0\">45 sittings print a mismatched year</span> and 166 pages are held out"
+   "<b>Missing years</b>: no sittings in 1959 to 1961, 1970 to 1971, 1978 to 1984, and 2000 to 2001, and only four in 2002",
+   "<b>Where a speech ends</b>: in <span data-tip=\"We checked 30 turns picked at random. In all 30 the name matched the printed heading. In 4, the next speaker's remarks were attached to the turn.\" tabindex=\"0\">4 of 30 turns we checked</span>, the next speaker's words ran into the turn",
+   "<b>The Chair is over-counted</b>: where a printed name is missed, the words are added to the turn before, most often the Speaker's. The Chair's share of turns rises from 23% in the 1940s to 62% in the 2020s",
+   "<b>Names as printed</b>: speakers appear under <span data-tip=\"One member can appear in English, in Urdu, under a ministerial title, or with a misread letter. The eight most common labels are all forms of the Chair.\" tabindex=\"0\">40,463 different spellings</span>, and nothing links a name to a person or a party",
+   "<b>Question Hour, 2011 to 2017</b>: left out of the published volumes. We have only 41 question notices from those seven years",
+   "<b>Wrong dates</b>: <span data-tip=\"For example, the report listed under 13 December 2019 has a 2019 cover around a debate from 1957.\" tabindex=\"0\">45 sittings</span> print a year that is two or more years away from the date they are listed under",
+   "<b>Machine-read text</b>: the pages were read by software. <span data-tip=\"Volumes from before about 2010 are scans of printed paper, and the 1980s scans are the poorest. 728 pages have almost no text.\" tabindex=\"0\">The volumes of the 1980s are the roughest</span>, and on pages that mix Urdu and English the lines can come out of order"
   ]
  },
  "qa": [
   {
+   "q": "Where do the debates come from?",
+   "a": "From the National Assembly's own website, na.gov.pk, which publishes a report of each sitting. The reports cover the National Assembly, the Constituent Assembly of 1947 to 1956, the constitution-making sittings of the 1970s, and joint sittings of the Assembly and the Senate. The Senate's own debates and the provincial assemblies are not included."
+  },
+  {
+   "q": "What is a sitting?",
+   "a": "One meeting of the house on a given date. The Assembly publishes one report for each sitting, and that report is what we count."
+  },
+  {
+   "q": "What is a speech turn?",
+   "a": "One stretch of speech by one person. A turn starts where the record prints a speaker's name, such as 'Mr. Speaker:' or 'جناب سپیکر :', and ends where it prints the next name. Most turns are short. Half are under 125 characters, and about a quarter are under 50."
+  },
+  {
    "q": "Does this cover every sitting since 1947?",
-   "a": "We can't be sure. We downloaded every National Assembly PDF listed on na.gov.pk except two dead links and one missing URL, though 14 years have no sittings at all. A separate pass over the site found 4,577 PDFs compared with our 4,856, and we haven't worked out why the counts differ. The Senate and provincial assemblies are not included."
+   "a": "We cannot be sure. The website listed 4,859 reports and we hold 4,848 of them. 166 pages from 4 sittings, including part of the 1998 debate on the Fifteenth Amendment, are not in the table."
   },
   {
-   "q": "How reliable is speaker attribution?",
-   "a": "We haven't tested it at scale. In a 30-turn spot check against OCR text, every label matched the printed heading, but 4 turns ran on into the next speaker's remarks. Missed labels tend to land under the Chair, whose share of turns climbs to 62% in the 2020s."
+   "q": "What else is in the record besides speeches?",
+   "a": "Besides the speech turns there are 80,002 question notices, 68,985 agenda headings, 25,015 parts of written answers, and 2,627 question topics. Another 70,472 passages could not be given to any speaker."
   },
   {
-   "q": "How good is the OCR?",
-   "a": "We haven't measured OCR accuracy yet. Volumes before ~2010 are scans (the 1980s at ~150 DPI are the roughest), and even born-digital PDFs from 2010 onward were OCR'd because their embedded Urdu text came out backwards. Mixed Urdu and English pages can scramble line order, 728 pages have under 100 characters, and 2,973 pages were OCR'd twice with different results."
-  },
-  {
-   "q": "What else is in the table besides speeches?",
-   "a": "Alongside 1.25M speech turns, the table includes 80,002 question notices, 68,985 agenda headings, 25,015 written-answer fragments, 2,627 question topics, and 70,472 unassigned passages (11.8% of all characters). Companion tables store sitting-level metadata (4,848 rows) and full page-level OCR (416,431 pages)."
-  },
-  {
-   "q": "Can I pull every speech by one member?",
-   "a": "Not reliably, because you have to match the raw printed labels by text. There is no person or party ID, so one member can appear in English, Urdu, under a ministerial title, or with OCR typos, while different members with similar names can get mixed together."
+   "q": "Can I find every speech by one member?",
+   "a": "Not reliably. A name is kept as the record prints it, so one member can appear in English, in Urdu, under a ministerial title, or with a misspelt name. Members with similar names can be mixed together. Nothing links a name to a party or a constituency."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
@@ -773,37 +731,37 @@ window.SHEET = {
   "columns": [
    {
     "name": "date",
-    "tip": "Sitting date as listed on na.gov.pk",
+    "tip": "Date of the sitting as listed on na.gov.pk",
     "width": "11%"
    },
    {
     "name": "body",
-    "tip": "Assembly body parsed from the first-page masthead",
+    "tip": "Which body was sitting, read from the first page of the report",
     "width": "13%"
    },
    {
     "name": "speaker",
-    "tip": "Raw speaker label as printed",
+    "tip": "Speaker's name as printed",
     "width": "16%"
    },
    {
     "name": "role",
-    "tip": "Chair, minister, member, or collective, inferred from label text",
+    "tip": "Chair, minister, member, or collective, worked out from the wording of the name",
     "width": "8%"
    },
    {
     "name": "lang",
-    "tip": "Parser language tag for the turn",
+    "tip": "Language of the turn",
     "width": "6%"
    },
    {
     "name": "grade",
-    "tip": "Parser confidence grade for the speaker label",
+    "tip": "How clearly the speaker's name was printed",
     "width": "9%"
    },
    {
     "name": "text",
-    "tip": "Turn text without the speaker label (truncated here)",
+    "tip": "What was said, without the speaker's name (cut short here)",
     "width": "37%"
    }
   ],
@@ -866,33 +824,29 @@ window.SHEET = {
   "notes": [
    {
     "column": "date",
-    "note": "Sitting date as listed on na.gov.pk. 45 sittings print an internal year two or more years off their listed date (flagged in flag_misdated_sitting)."
+    "note": "Date of the sitting as listed on na.gov.pk. 45 sittings print a year that is two or more years away from this date."
    },
    {
     "column": "body",
-    "note": "Parsed from the first-page masthead: national-assembly, constituent-assembly, legislative or constitution-making sittings, or joint-sitting. 20 post-1957 sittings have the constituent-assembly label and haven't been checked."
+    "note": "Read from the first page of the report: National Assembly, Constituent Assembly, legislative or constitution-making sittings, or joint sitting. 20 sittings after 1957 carry the Constituent Assembly name."
    },
    {
     "column": "speaker",
-    "note": "Raw printed label before the turn, in English or Urdu. Not resolved to a person or party."
+    "note": "The name as printed before the turn, in English or Urdu. It is not linked to a person or a party."
    },
    {
     "column": "role",
-    "note": "chair, minister, member, collective ('Members:'), or unknown, inferred purely from the label wording. A misspelled Chair heading can be tagged as member."
+    "note": "chair, minister, member, collective ('Members:'), or unknown, worked out from the wording of the name alone. A misspelt Chair heading can be marked as member."
    },
    {
     "column": "grade",
-    "note": "printed: standalone label with no parser warning; recovered: found mid-line or without a colon; contested: parser warning triggered; fragmentary: empty turn. Even 'printed' turns can still run into the next speaker's remarks."
+    "note": "printed: the name stood on its own. recovered: the name was found in the middle of a line or without a colon. contested: the reading is doubtful. fragmentary: the turn is empty. Even a 'printed' turn can run into the next speaker's remarks."
    },
    {
     "column": "text",
-    "note": "Raw turn text, uncleaned. Running headers, page numbers, and footnotes occasionally stay inside."
-   },
-   {
-    "column": "record type",
-    "note": "speech_turn for these rows. Five other record types (question_notice, agenda_item, document_part, question_topic, unresolved_passage) share the same table."
+    "note": "The turn as read off the page, not cleaned. Running headers, page numbers, and footnotes sometimes stay inside."
    }
   ],
-  "fine": "Remaining 57 columns store IDs, page coordinates, stable permalinks (use permalink rather than unit_id across parser versions), parser diagnostics, and question-notice fields. Sittings and pages tables join on doc_id."
+  "fine": "One row per speech turn. Other columns record where the turn sits in the report and on the page."
  }
 };

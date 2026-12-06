@@ -615,8 +615,7 @@ window.SHEET = {
      0
     ]
    }
-  ],
-  "trim": true
+  ]
  },
  "samples": {
   "label": "Nine covers, 1973 to 2010",

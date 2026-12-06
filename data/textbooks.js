@@ -5,13 +5,13 @@ window.SHEET = {
  "kind": "Raw data",
  "family": "Books",
  "title": "Pakistani school textbooks",
- "lead": "<b>3,839 textbooks</b>",
+ "lead": "<b>3,428 textbooks</b>",
  "facts": [
   "The <b>textbooks</b> of Pakistan's schools, for <span data-tip=\"With a few books for the years before grade 1. Grade 9 alone is about a third of the pages.\" tabindex=\"0\">every grade from 1 to 12</span>, in subjects such as mathematics, science, social studies, civics, history, and Urdu literature",
-  "Most were published by the <b>Punjab Textbook Board</b>. <span data-tip=\"Punjab Textbook Board: 3,037 books, 1965 to 2019.&#10;Punjab Curriculum and Textbook Board: 221 books, 2020 to 2025.&#10;Sindh Textbook Board: 34 books.&#10;Khyber Pakhtunkhwa: 4.&#10;Another 130 books, among them nearly all those from before 1965, are catalogued under a private library and not under a board.\" tabindex=\"0\">3,258 of the 3,428 Pakistani books (95%) are from Punjab</span>",
-  "Written in <b>Urdu</b> (more than half the pages) and <b>English</b> (more than a third), with <span data-tip=\"Arabic, Punjabi, Persian, Sindhi, and Bengali. The language is the one the catalogue gives for the book.\" tabindex=\"0\">some books in five other languages</span>",
+  "Most were published by the <b>Punjab Textbook Board</b>. <span data-tip=\"Punjab Textbook Board: 3,037 books, 1965 to 2019.&#10;Punjab Curriculum and Textbook Board: 221 books, 2020 to 2025.&#10;Sindh Textbook Board: 34 books.&#10;Khyber Pakhtunkhwa: 4.&#10;Another 130 books, among them nearly all those from before 1965, are catalogued under a private library and not under a board.\" tabindex=\"0\">3,258 of the 3,428 books (95%) are from Punjab</span>",
+  "Written in <b>Urdu</b> (more than half the pages) and <b>English</b> (more than a third), with <span data-tip=\"Arabic, Punjabi, Persian, and Sindhi. The language is the one the catalogue gives for the book.\" tabindex=\"0\">some books in five other languages</span>",
   "Spans <b>1836 to 2025</b>, with 94% of dated pages falling between <b>1974 and 2020</b>",
-  "We have archived <b>546K pages</b> from <span data-tip=\"3,428 are Pakistani books. The rest are kept for comparison: 396 chapters from Indian NCERT textbooks and 15 Bangladeshi NCTB books.\" tabindex=\"0\">3,839 school textbooks</span>"
+  "We have archived <b>545K pages</b> from 3,428 school textbooks"
  ],
  "actions": [],
  "coverage": {
@@ -20,8 +20,8 @@ window.SHEET = {
   "unit": "pages",
   "series": [
    {
-    "name": "Punjab board",
-    "tip": "Punjab Textbook Board, 3,037 books. Grade 9 alone is about a third of all the pages.",
+    "name": "Punjab Textbook Board",
+    "tip": "3,037 books published by the Punjab Textbook Board. Grade 9 alone is about a third of all the pages.",
     "total": 473417,
     "span": "1965 to 2019",
     "counts": [
@@ -218,8 +218,8 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Jhandir Library",
-    "tip": "130 books catalogued under the Masood Faisal Jhandir Library, a private collection, and not under a textbook board. They include all but two of the books from before 1965.",
+    "name": "Older and other books",
+    "tip": "130 books that are catalogued under a private library collection and not under a textbook board. They include all but two of the books from before 1965.",
     "total": 33596,
     "span": "1836 to 2021",
     "counts": [
@@ -416,8 +416,8 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Punjab current",
-    "tip": "Punjab Curriculum and Textbook Board, 221 books. Half of their pages (15,492 of 31,455) have no year, so the line shows only the dated half.",
+    "name": "Punjab Curriculum and Textbook Board",
+    "tip": "221 books of the current Punjab curriculum, published by the Punjab Curriculum and Textbook Board. Half of their pages (15,492 of 31,455) have no year, so the line shows only the dated half.",
     "total": 31455,
     "span": "2020 to 2025",
     "counts": [
@@ -614,8 +614,8 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Sindh board",
-    "tip": "Sindh Textbook Board, 34 books. The Indian, Bangladeshi, and Khyber Pakhtunkhwa books have no years and are not on this chart.",
+    "name": "Sindh Textbook Board",
+    "tip": "34 books published by the Sindh Textbook Board. The four Khyber Pakhtunkhwa books have no years and are not on this chart.",
     "total": 5609,
     "span": "2016 to 2020",
     "counts": [
@@ -1044,7 +1044,7 @@ window.SHEET = {
     "picture": "img/textbooks/lib.jpg",
     "focus": "50% 40%",
     "popout": "img/textbooks/lib.jpg",
-    "source": "Masood Faisal Jhandir Library",
+    "source": "a private library collection",
     "title": "اردوکورس پانچویں جماعت کے لہے",
     "note": "1928 · grade 5"
    },
@@ -1122,7 +1122,6 @@ window.SHEET = {
    }
   },
   "How did <b>Pakistan Studies</b> textbooks tell the story of <b>1971</b>, decade by decade?",
-  "Do Indian and Pakistani textbooks give the same account of <b>Partition</b>?",
   "Do <b>Urdu-medium and English-medium</b> books for the same grade teach the same lessons?",
   "How are <b>women</b> shown in primary Urdu readers, and did that change between the 1970s and the 2010s?"
  ],
@@ -1134,8 +1133,7 @@ window.SHEET = {
    "<b>Years, grades, and subjects</b> come from catalogue entries, not from the books' title pages. <span data-tip=\"Those 578 books have 26,718 pages. The two dates before 1900 are doubtful. Subject names include misspellings such as Islamyait and Chemisrty.\" tabindex=\"0\">578 books have no year</span>, and subjects are spelt 164 different ways",
    "<b>Machine-read text</b>: the text was read off the scanned pages by software. <span data-tip=\"A page that was scanned in mirror image comes out as nonsense, for example.\" tabindex=\"0\">Older Urdu editions, mathematics, and tables come out roughest</span>, and running headers and page numbers stay in the text",
    "<b>Empty pages</b>: 1,204 pages have no text and 9,521 have fewer than 50 characters. Some are blank leaves or pictures, and some are pages the software could not read. Eight books could not be read at all",
-   "<b>Repeated books</b>: <span data-tip=\"The second reading adds 16,935 pages, and 1,058 of them are empty.\" tabindex=\"0\">102 books are in our data twice</span>, read by two different programs. The page count on this sheet uses each book once",
-   "<b>Indian and Bangladeshi books</b>: <span data-tip=\"The Indian chapters are parts of books, and each chapter is counted as one textbook here. For 369 of these files the text is kept as one piece, not page by page.\" tabindex=\"0\">396 chapters and 15 books</span> are held for comparison. None has a year"
+   "<b>Repeated books</b>: <span data-tip=\"The second reading adds 16,935 pages, and 1,058 of them are empty.\" tabindex=\"0\">102 books are in our data twice</span>, read by two different programs. The page count on this sheet uses each book once"
   ]
  },
  "qa": [
@@ -1154,10 +1152,6 @@ window.SHEET = {
   {
    "q": "What is a page here?",
    "a": "One page of the scanned book, counted from the first scanned page. Its number is often a few pages ahead of the number printed on the page."
-  },
-  {
-   "q": "Why are Indian and Bangladeshi books here?",
-   "a": "For comparison with the Pakistani ones. NCERT publishes school textbooks in India and NCTB in Bangladesh. We hold 396 NCERT chapters and 15 NCTB books."
   },
   {
    "q": "Can I trust the year, grade, subject, and language given for a book?",
@@ -1236,7 +1230,7 @@ window.SHEET = {
     "درجه - سوم بچوں کی عمر، تام سال بچوں کی تعداد - ۳۰ تا ۳۵ نمبر شمار عنوان وقت سرگرمیاں شخصی حفظان صحت ہے ناخن وبالوں کی صفائی صحت و تعلیم جسمانی تاریخ ۵ مقاصد ۴۰"
    ],
    [
-    "Masood Faisal Jhandir Library",
+    "a private library collection",
     1911,
     "null",
     "Urdu",

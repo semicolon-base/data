@@ -76,6 +76,7 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .yr>*{height:var(--rh,28px);display:flex;align-items:center;border-top:1px solid var(--hair)}
 .yr img{width:16px;height:16px;border-radius:2px}
 .yr .nm{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yr.tall .nm{white-space:normal;line-height:1.25}
 .yr .n{justify-content:flex-end;font:700 13.5px var(--lbl);font-variant-numeric:tabular-nums}
 .yr .ys{color:var(--faint);font:400 12px var(--lbl);white-space:nowrap}
 .yr .trk{position:relative;width:100%;cursor:crosshair}.yr svg{width:100%;height:calc(var(--rh,28px) - 2px);display:block;overflow:visible}
@@ -286,7 +287,7 @@ function render(S){
   if(!SOLO&&!ST.length&&C.series.length>1){const yr=$('#yr'),cov=$('.cov'),n=C.series.length;
    const fitRows=()=>{yr.style.setProperty('--rh','28px');if(innerWidth<=900)return;
     const free=cov.clientHeight-(yr.offsetTop+yr.offsetHeight)-parseFloat(getComputedStyle(cov).paddingBottom);
-    if(free>n*2)yr.style.setProperty('--rh',Math.min(84,Math.floor(28+free/n))+'px')};
+    const rh=free>n*2?Math.min(84,Math.floor(28+free/n)):28;yr.style.setProperty('--rh',rh+'px');yr.classList.toggle('tall',rh>=44)};
    requestAnimationFrame(fitRows);addEventListener('load',fitRows);addEventListener('resize',fitRows);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRows)}
  const PL={YouTube:'<svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4.5" fill="#f00"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>',X:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M6.5 6h3l8 12h-3zM17.3 6l-4.4 5M11 13.2 6.7 18" stroke="#fff" stroke-width="1.5" fill="none"/></svg>',TikTok:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M13.2 5.5v8.8a2.6 2.6 0 1 1-2.6-2.6M13.2 5.5c.3 2 1.700 3.300 3.800 3.500" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
  if(!S.samples)S.samples={label:'',items:[]};$('#ex-l').textContent=S.samples.label;

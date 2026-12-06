@@ -13,7 +13,13 @@ window.SHEET = {
   "Spans <b>20 Aug to 30 Nov 2026</b>, and a new day is added every evening",
   "We have <b>4,113 front pages</b> from <span data-tip=\"We follow 48 dailies. One of them, Daily Times, has no page here.\" tabindex=\"0\">47 Pakistani daily newspapers</span>, about 41 papers on a typical day"
  ],
- "actions": [],
+ "actions": [
+  {
+   "label": "See yesterday's front pages",
+   "href": "https://akhbar.semicolon.pk/wall/{yesterday}/",
+   "tip": "Every front page we collected yesterday, laid out on a map of Pakistan by the city each paper is printed in."
+  }
+ ],
  "coverage": {
   "label": "The 47 newspapers, by city and language",
   "unit": "front pages",
@@ -570,19 +576,10 @@ window.SHEET = {
     "source": "Daily Lokaai",
     "title": "لوکائی",
     "note": "29 Aug 2026 · Lahore edition · Punjabi"
-   },
-   {
-    "picture": "img/akhbar-front-pages/rahbar-2026-08-23-sm.jpg",
-    "focus": "50% 0%",
-    "popout": "img/akhbar-front-pages/rahbar-2026-08-23.jpg",
-    "source": "Daily Rahbar",
-    "title": "روزنامہ رہبر",
-    "note": "filed as 23 Aug 2026 · the 22 Aug page again · 45 pages like this"
    }
   ]
  },
  "questions": [
-  "Do <b>Urdu and English</b> papers lead with the same story on the same morning?",
   "Do <b>Sindhi papers</b> lead with different stories from Karachi's Urdu dailies?",
   "How often does a <b>full-page advert</b> take over page one, and on which papers?",
   "Which papers ran the <b>same photograph</b> on page one on the same day?",
@@ -591,7 +588,7 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps",
   "items": [
-   "<b>Pictures only</b>: the words on the pages have not been read into text",
+   "<b>Pictures only</b>: we hold each page as a picture, without its words as text",
    "<b>Wrong dates</b>: <span data-tip=\"45 pages are exact copies of the same paper's page from an earlier day, 13 of them filed on 27 Aug. Most are Regional Times (10), Rahbar (9) and Daily Salam Gilgit Baltistan (7). Two more Pakistan Today pages are from the wrong day without being copies.&#10;&#10;All 47 were filed before 28 Sep 2026.\" tabindex=\"0\">47 pages</span> show an older edition filed under a newer date",
    "<b>Edition dates</b>: only 1,233 pages carry a date that the paper's own site states. The rest are filed by the day we collected them, which is usually but not always the date printed on the page",
    "<b>2 Oct 2026</b>: no pages at all for this day",
@@ -619,7 +616,7 @@ window.SHEET = {
   },
   {
    "q": "Where can I see the pages?",
-   "a": "Each day's front pages are shown side by side at akhbar.semicolon.pk."
+   "a": "On the akhbar wall, which lays out each day's front pages on a map of Pakistan by city. Each day has its own page, for example <a href=\"https://akhbar.semicolon.pk/wall/2026-08-20/\" target=\"_blank\" rel=\"noopener\">20 August 2026</a>, the first day we hold."
   },
   {
    "q": "Can I get access to this data for research purposes?",
@@ -632,37 +629,27 @@ window.SHEET = {
    {
     "name": "date",
     "tip": "The day the page is filed under, Pakistan time",
-    "width": "12%"
+    "width": "14%"
    },
    {
     "name": "paper",
     "tip": "Newspaper name, in English",
-    "width": "18%"
+    "width": "26%"
    },
    {
     "name": "language",
     "tip": "The paper's language",
-    "width": "10%"
-   },
-   {
-    "name": "status",
-    "tip": "ok, or failed",
-    "width": "8%"
+    "width": "14%"
    },
    {
     "name": "source",
     "tip": "Website the page came from",
-    "width": "22%"
+    "width": "28%"
    },
    {
     "name": "pixels",
     "tip": "Width by height of the picture",
-    "width": "15%"
-   },
-   {
-    "name": "site date",
-    "tip": "Edition date the paper's site itself states, if any",
-    "width": "15%"
+    "width": "18%"
    }
   ],
   "rows": [
@@ -670,55 +657,43 @@ window.SHEET = {
     "2026-10-10",
     "Daily Mahasib",
     "Urdu",
-    "ok",
     "mahasib.com.pk",
-    "995 x 1621",
-    "none"
+    "995 x 1621"
    ],
    [
     "2026-09-14",
     "The Express Tribune",
     "English",
-    "ok",
     "i.tribune.com.pk",
-    "849 x 1497",
-    "2026-09-14"
+    "849 x 1497"
    ],
    [
     "2026-11-07",
     "Daily Jinnah",
     "Urdu",
-    "ok",
     "dailyjinnah.com",
-    "995 x 1792",
-    "none"
+    "995 x 1792"
    ],
    [
     "2026-08-29",
     "Daily Dunya",
     "Urdu",
-    "ok",
     "e.dunya.com.pk",
-    "968 x 1747",
-    "2026-08-29"
+    "968 x 1747"
    ],
    [
     "2026-10-07",
     "Daily Intekhab",
     "Urdu",
-    "ok",
     "epaper.dailyintekhab.pk",
-    "1200 x 2020",
-    "none"
+    "1200 x 2020"
    ],
    [
     "2026-08-23",
     "Khabrain",
     "Urdu",
-    "ok",
     "epaper.dailykhabrain.com.pk",
-    "891 x 1566",
-    "2026-08-23"
+    "891 x 1566"
    ]
   ],
   "notes": [
@@ -727,16 +702,8 @@ window.SHEET = {
     "note": "The day the page was collected, Pakistan time. It usually agrees with the date printed on the page."
    },
    {
-    "column": "status",
-    "note": "ok or failed. 783 rows from 20 Aug to 30 Nov 2026 failed and have no picture."
-   },
-   {
     "column": "pixels",
     "note": "Never more than 2,800 pixels on the long side. The typical page is 1,024 by 1,825 pixels, and Dawn's is only 660 by 934."
-   },
-   {
-    "column": "site date",
-    "note": "Given where the paper's site states one. Blank on 2,880 of 4,113 pages."
    }
   ],
   "fine": ""

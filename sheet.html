@@ -244,6 +244,8 @@ function render(S){
  $('#facts').innerHTML=S.facts.map(f=>`<li>${f}</li>`).join('');
  // a sheet with an explore page shows it as one wide block above the other buttons
  const XP=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;document.body.classList.toggle('xp',!!XP);
+ // {yesterday} in a button's address becomes yesterday's date in Pakistan (YYYY-MM-DD): the newest day a daily collection is sure to have
+ const YD=new Date(Date.now()+5*3600e3-864e5).toISOString().slice(0,10);(S.actions||[]).forEach(a=>{if(a.href)a.href=a.href.replace('{yesterday}',YD)});
  const btns=S.actions.filter(a=>a.href&&!(XP&&/^explore/i.test(a.label)));
  $('#acts').innerHTML=(XP?`<a class="xcta" href="${XP.href}"><span class="xim"><img src="${XP.img}" alt=""></span><span class="xt"><b>${XP.head}</b><span>${XP.line}</span></span><span class="xgo">Explore the data <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>`:'')+btns.map(a=>`<a href="${a.href}" class="btn${a.primary?'':' ghost'}"${a.tip?` data-tip="${a.tip}"`:''}>${a.label}</a>`).join('');
  $('#acts').style.display=(XP||btns.length)?'':'none';

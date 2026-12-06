@@ -64,7 +64,8 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .one .st{grid-template-columns:1fr auto}.one .st dd:nth-of-type(odd){padding-right:0;border-right:0}
 
 .askl{margin:0;padding:0;list-style:none}.askl li{padding:4px 0 4px 20px;position:relative;font:500 15px/1.45 var(--tt);color:var(--soft)}.askl b{color:var(--ink);font-weight:600}
-.askl details summary{cursor:pointer;list-style:none}.askl details summary::-webkit-details-marker{display:none}.askl details summary:after{content:" +";color:#234433;font-weight:700}.askl details[open] summary:after{content:" \2212"}.askl .ans{margin:6px 0 8px;padding:9px 12px;background:#F4F6F1;border-left:3px solid #234433;font:400 13.5px/1.5 var(--tt);color:var(--ink);max-width:62ch}.askl .ans p{margin:0 0 6px}.askl .ans a{color:#234433;font-weight:600}
+.askl details summary{cursor:pointer;list-style:none}.askl details summary::-webkit-details-marker{display:none}.askl .ans{margin:6px 0 8px;padding:9px 12px;background:#F4F6F1;border-left:3px solid #234433;font:400 13.5px/1.5 var(--tt);color:var(--ink);max-width:62ch}.askl .ans p{margin:0 0 6px}.askl .ans a{color:#234433;font-weight:600}
+.pts [data-href],.todo [data-href]{cursor:pointer}
 .askl li:before{content:"";position:absolute;left:1px;top:11px;width:8px;height:8px;border-radius:2px;background:#234433}
 
 .todo{margin:0;padding:0;list-style:none;counter-reset:i}
@@ -250,6 +251,7 @@ function render(S){
  $('#ask').innerHTML=S.questions.map(x=>typeof x==='string'?`<li>${x}</li>`:`<li><details name="askq"><summary>${x.q}</summary><div class="ans"><p>${x.a}</p>${x.explore&&x.explore.href?`<a href="${x.explore.href}"${/^https?:/.test(x.explore.href)?' target="_blank" rel="noopener"':''}>${x.explore.label||'Explore more'} &rarr;</a>`:''}</div></details></li>`).join('');
  $('#gaps-l').textContent=S.gaps.label;$('#todo').innerHTML=S.gaps.items.map(g=>`<li>${g}</li>`).join('');
  const qa=(l,o)=>`<div>${l.map((x,i)=>`<details${o&&i===0?' open':''}><summary>${x.q}</summary><p>${x.a}</p></details>`).join('')}</div>`;$('#qa').innerHTML=qa(S.qa,true);
+ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-href]');if(s&&!e.target.closest('a'))window.open(s.dataset.href,'_blank','noopener')});
  // one answer open at a time, in the example questions and in the Q&A (the name attribute does this in new browsers; this covers the rest)
  for(const box of ['#ask','#qa'])$(box).addEventListener('toggle',e=>{if(e.target.open)$(box).querySelectorAll('details[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
  const C=S.coverage||{series:[],label:''};C.series=C.series||[];const MO=!!C.firstMonth,N=C.series.length?C.series[0].counts.length:1;$('#cov-l').textContent=C.label;
@@ -269,12 +271,14 @@ function render(S){
   const mag=Math.pow(10,Math.floor(Math.log10(m))),step=[5,2,1,.5,.2].map(x=>x*mag).find(x=>m/x>=2)||m,gl=[];for(let v=step;v<=m;v+=step)gl.push(v);
   const el=$('#yr');el.className='bc';
   el.innerHTML=`<div class="bh"><div class="bt"><b class="big">${s.total.toLocaleString()}</b><span class="bn"><span class="nm"${s.tip?` data-tip="${s.tip}" tabindex="0"`:''}>${s.name}</span><span class="ys">${s.span}</span></span></div>`
-   +`<div class="bl"><div><b>${held} of ${N}</b> ${bin}s have ${u}</div>${none?`<div><i></i>${none} ${bin}${none>1?'s':''} with none</div>`:''}</div></div>`
+    +`</div>`
    +`<div class="bp">${gl.map(v=>`<i class="gl" style="bottom:${(100*v/m).toFixed(2)}%"><b>${v.toLocaleString()}</b></i>`).join('')}<div class="cols trk">${a.map((n,i)=>`<span class="col${n?'':' z'}">${n?`<u style="height:${(100*n/m).toFixed(2)}%"></u>`:''}${i===pk?`<em style="bottom:100%">${n.toLocaleString()}</em>`:''}</span>`).join('')}</div></div>`
    +`<div class="ax">${ticks.map(t=>`<span style="left:${(100*(t[0]+.5)/N).toFixed(2)}%">${t[1]}</span>`).join('')}</div>`;
   const cols=el.querySelector('.cols'),cs=[...cols.children],off=()=>cs.forEach(c=>c.classList.remove('on'));
   cols.addEventListener('mousemove',e=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));off();cs[i].classList.add('on');tipAt(`${s.name} · ${binName(i)}\n${a[i].toLocaleString()} ${u}`,e.clientX+14,r.bottom+6)});
-  cols.addEventListener('mouseleave',()=>{off();tt.style.display='none'})}
+  cols.addEventListener('mouseleave',()=>{off();tt.style.display='none'});
+   // coverage.barHref, with {year} in it, makes each bar that holds something a link (the archive's issues of that year)
+   if(C.barHref&&!MO){cs.forEach((c,i)=>{if(a[i])c.style.cursor='pointer'});cols.addEventListener('click',e=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));if(a[i])window.open(C.barHref.replace('{year}',Y0+i),'_blank','noopener')})}}
  const PL={YouTube:'<svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4.5" fill="#f00"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>',X:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M6.5 6h3l8 12h-3zM17.3 6l-4.4 5M11 13.2 6.7 18" stroke="#fff" stroke-width="1.5" fill="none"/></svg>',TikTok:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M13.2 5.5v8.8a2.6 2.6 0 1 1-2.6-2.6M13.2 5.5c.3 2 1.700 3.300 3.800 3.500" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
  if(!S.samples)S.samples={label:'',items:[]};$('#ex-l').textContent=S.samples.label;
  $('#exs').style.setProperty('--n',Math.max(4,S.samples.items.length));$('#exs').innerHTML=S.samples.items.map((e,i)=>`<div class="r" tabindex="0" data-i="${i}"><div class="im"${S.samples.aspect?` style="aspect-ratio:${S.samples.aspect};height:auto"`:''}>${e.picture?`<img src="${e.picture}" style="object-position:${e.focus||'50% 30%'}" alt="">`:e.excerpt?`<span class="xc${AR.test(e.excerpt)?' u':''}">${e.excerpt}</span>`:`<span class="ph">picture</span>`}</div><div class="src">${e.icon?`<img src="${e.icon}" alt="">`:PL[e.source]||''}<b>${e.source}</b></div><div class="hd${AR.test(e.title)?' u':''}">${e.title}</div>${e.picture&&e.excerpt?`<div class="xs${AR.test(e.excerpt)?' u':''}">${e.excerpt}</div>`:''}<div class="tag">${e.note}</div></div>`).join('');

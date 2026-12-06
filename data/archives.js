@@ -311,7 +311,7 @@ window.SHEET = {
   },
   {
    "q": "Can I read it without knowing Pashto?",
-   "a": "Yes. Every page with text has an English translation made by machine, and the archive can be searched in either language. The translation is good enough to follow a piece and find a topic."
+   "a": "Yes. Every page with text has an English translation (machine translated), and the archive can be searched in either language. The translation is good enough to follow a piece and find a topic."
   },
   {
    "q": "Can I get access to this data for research purposes?",

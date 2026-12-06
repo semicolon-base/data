@@ -84,6 +84,28 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .yr .trk:hover .cur,.yr .trk:hover .dot{display:block}
 .yr .ax{position:relative;border:0;font:400 11px var(--lbl);color:var(--faint);height:18px}.yr .ax span{position:absolute;top:3px;transform:translateX(-50%)}.yr .e{border:0;height:18px}
 
+/* one series and no status box: the chart is a full-width row of bars, one per year, and the Q&A sits beside the hero */
+.bc{min-width:0}
+.bc .bh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.bc .bt{display:flex;align-items:flex-end;gap:10px}
+.bc .big{font:700 34px/.95 var(--ar);font-stretch:88%;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.bc .bn{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.bc .nm{font:600 13.5px/1.3 var(--tt)}.bc .ys{font:400 12px/1.3 var(--lbl);color:var(--faint)}
+.bc .bl{font:400 12px/1.5 var(--lbl);color:var(--soft);text-align:right}.bc .bl b{font-weight:700;color:var(--ink)}
+.bc .bl i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+.bc .bl i,.bc .col.z{background:repeating-linear-gradient(135deg,rgba(var(--irgb),.13) 0 1.5px,rgba(var(--irgb),.03) 1.5px 5px)}
+.bc .bp{position:relative;height:220px;margin:34px 0 0 38px;border-bottom:1px solid rgba(var(--irgb),.4)}
+.bc .gl{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--hair)}
+.bc .gl b{position:absolute;right:100%;top:-7px;margin-right:8px;font:400 11px/14px var(--lbl);color:var(--faint);font-variant-numeric:tabular-nums}
+.bc .cols{position:absolute;inset:0;display:flex;align-items:stretch;cursor:crosshair}
+.bc .col{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;justify-content:center}
+.bc .col u{display:block;width:76%;max-width:26px;min-height:2px;background:var(--lal);border-radius:1.5px 1.5px 0 0;text-decoration:none}
+.bc .col.z{margin:0 1px}
+.bc .col.on u{background:var(--ink)}.bc .col.on.z{background:rgba(var(--irgb),.16)}
+.bc .col em{position:absolute;left:50%;transform:translateX(-50%);margin-bottom:5px;font:700 12px/1 var(--lbl);font-style:normal;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.bc .ax{position:relative;height:20px;margin-left:38px;font:400 11px var(--lbl);color:var(--faint)}.bc .ax span{position:absolute;top:5px;transform:translateX(-50%)}
+@media (max-width:640px){.bc .bl{text-align:left}.bc .bp{height:190px}}
+
 .res{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:16px}
 .r{min-width:0;cursor:default}
 .r .im{height:108px;border-radius:2px;overflow:hidden;background:#f3f2ef;border:1px solid rgba(34,33,30,.09);transition:transform .2s}.r:hover .im{transform:translateY(-3px)}
@@ -179,7 +201,8 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .rule{margin-top:14px;background:rgba(34,33,30,.06);border-left:3px solid var(--lal);border-radius:2px;padding:9px 12px;font:500 12.5px/1.45 var(--t);color:var(--ink);white-space:pre-line}.rule b{font:400 11.5px var(--mono);color:var(--lal);display:block;margin-bottom:3px}.hero .rule{margin-top:18px}
 #nodata{max-width:620px;margin:80px auto;font:500 16px/1.5 var(--tt)}
 @media (max-width:640px){.cwall.b3,.cwall.sp{flex-wrap:wrap;justify-content:flex-start;gap:16px 14px}.yr{grid-template-columns:20px minmax(0,1fr) auto auto;row-gap:2px}.yr .trk{grid-column:1/-1;min-width:0}}
-@media (max-width:900px){.wrap{grid-template-columns:1fr!important;grid-template-areas:"hero" "status" "cov" "ask" "ex" "gaps" "tbl" "qa"!important}.res{grid-template-columns:1fr 1fr}.mapc,.bookrow,.bopen{grid-template-columns:1fr!important}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr!important;grid-template-areas:"hero" "status" "cov" "ask" "ex" "gaps" "tbl" "qa"!important}.res{grid-template-columns:1fr 1fr}.mapc,.bookrow,.bopen{grid-template-columns:1fr!important}
+ .wrap.solo{grid-template-areas:"hero" "qa" "cov" "ex" "ask" "gaps" "tbl"!important}}
 </style><link rel="stylesheet" href="type-sheet.css">
 </head><body>
 <header class="top"><a class="wm" href="index.html"><b>semicolon<i>;</i></b></a><span class="tr"><span class="meta" id="meta"></span></span></header>
@@ -224,9 +247,11 @@ function render(S){
  $('#acts').style.display=(XP||btns.length)?'':'none';
  const ST=S.status||[];$('.status').style.display=ST.length?'':'none';$('#st').innerHTML=ST.map(s=>`<dt>${s.tip?`<span data-tip="${s.tip}" tabindex="0">${s.label}</span>`:s.label}</dt><dd class="${s.value==='No'?'no':''}">${s.value}</dd>`).join('');
  // a question is a line of text, or {q, a, explore:{href,label}}: the answer opens under it, with a link to search further
- $('#ask').innerHTML=S.questions.map(x=>typeof x==='string'?`<li>${x}</li>`:`<li><details><summary>${x.q}</summary><div class="ans"><p>${x.a}</p>${x.explore&&x.explore.href?`<a href="${x.explore.href}"${/^https?:/.test(x.explore.href)?' target="_blank" rel="noopener"':''}>${x.explore.label||'Explore more'} &rarr;</a>`:''}</div></details></li>`).join('');
+ $('#ask').innerHTML=S.questions.map(x=>typeof x==='string'?`<li>${x}</li>`:`<li><details name="askq"><summary>${x.q}</summary><div class="ans"><p>${x.a}</p>${x.explore&&x.explore.href?`<a href="${x.explore.href}"${/^https?:/.test(x.explore.href)?' target="_blank" rel="noopener"':''}>${x.explore.label||'Explore more'} &rarr;</a>`:''}</div></details></li>`).join('');
  $('#gaps-l').textContent=S.gaps.label;$('#todo').innerHTML=S.gaps.items.map(g=>`<li>${g}</li>`).join('');
  const qa=(l,o)=>`<div>${l.map((x,i)=>`<details${o&&i===0?' open':''}><summary>${x.q}</summary><p>${x.a}</p></details>`).join('')}</div>`;$('#qa').innerHTML=qa(S.qa,true);
+ // one answer open at a time, in the example questions and in the Q&A (the name attribute does this in new browsers; this covers the rest)
+ for(const box of ['#ask','#qa'])$(box).addEventListener('toggle',e=>{if(e.target.open)$(box).querySelectorAll('details[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
  const C=S.coverage||{series:[],label:''};C.series=C.series||[];const MO=!!C.firstMonth,N=C.series.length?C.series[0].counts.length:1;$('#cov-l').textContent=C.label;
  const Y0=MO?+C.firstMonth.slice(0,4):C.firstYear,M0=MO?+C.firstMonth.slice(5,7)-1:0,MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const binName=i=>MO?MN[(M0+i)%12]+' '+(Y0+Math.floor((M0+i)/12)):String(Y0+i);
@@ -238,6 +263,18 @@ function render(S){
  document.querySelectorAll('.trk').forEach(el=>{const s=C.series[+el.dataset.k],a=s.counts,m=Math.max(...a)||1,cur=el.querySelector('.cur'),dot=el.querySelector('.dot');
   el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N))),x=(i+.5)/N*100;cur.style.left=dot.style.left=x+'%';dot.style.top=((24-22*a[i]/m)/26*r.height)+'px';tipAt(`${s.name} · ${binName(i)}\n${a[i].toLocaleString()} ${s.unit||C.unit}`,e.clientX+14,r.bottom+6)});
   el.addEventListener('mouseleave',()=>tt.style.display='none')});
+ // one series and no status box: a full-width row of bars by year, with empty years hatched, in place of one thin line
+ const SOLO=C.series.length===1&&!ST.length&&!C.map&&!C.bars;$('.wrap').classList.toggle('solo',SOLO);
+ if(SOLO){const s=C.series[0],a=s.counts,m=Math.max(...a)||1,u=s.unit||C.unit||'',bin=MO?'month':'year',held=a.filter(n=>n>0).length,none=N-held,pk=a.indexOf(m);
+  const mag=Math.pow(10,Math.floor(Math.log10(m))),step=[5,2,1,.5,.2].map(x=>x*mag).find(x=>m/x>=2)||m,gl=[];for(let v=step;v<=m;v+=step)gl.push(v);
+  const el=$('#yr');el.className='bc';
+  el.innerHTML=`<div class="bh"><div class="bt"><b class="big">${s.total.toLocaleString()}</b><span class="bn"><span class="nm"${s.tip?` data-tip="${s.tip}" tabindex="0"`:''}>${s.name}</span><span class="ys">${s.span}</span></span></div>`
+   +`<div class="bl"><div><b>${held} of ${N}</b> ${bin}s have ${u}</div>${none?`<div><i></i>${none} ${bin}${none>1?'s':''} with none</div>`:''}</div></div>`
+   +`<div class="bp">${gl.map(v=>`<i class="gl" style="bottom:${(100*v/m).toFixed(2)}%"><b>${v.toLocaleString()}</b></i>`).join('')}<div class="cols trk">${a.map((n,i)=>`<span class="col${n?'':' z'}">${n?`<u style="height:${(100*n/m).toFixed(2)}%"></u>`:''}${i===pk?`<em style="bottom:100%">${n.toLocaleString()}</em>`:''}</span>`).join('')}</div></div>`
+   +`<div class="ax">${ticks.map(t=>`<span style="left:${(100*(t[0]+.5)/N).toFixed(2)}%">${t[1]}</span>`).join('')}</div>`;
+  const cols=el.querySelector('.cols'),cs=[...cols.children],off=()=>cs.forEach(c=>c.classList.remove('on'));
+  cols.addEventListener('mousemove',e=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));off();cs[i].classList.add('on');tipAt(`${s.name} · ${binName(i)}\n${a[i].toLocaleString()} ${u}`,e.clientX+14,r.bottom+6)});
+  cols.addEventListener('mouseleave',()=>{off();tt.style.display='none'})}
  const PL={YouTube:'<svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4.5" fill="#f00"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>',X:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M6.5 6h3l8 12h-3zM17.3 6l-4.4 5M11 13.2 6.7 18" stroke="#fff" stroke-width="1.5" fill="none"/></svg>',TikTok:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M13.2 5.5v8.8a2.6 2.6 0 1 1-2.6-2.6M13.2 5.5c.3 2 1.700 3.300 3.800 3.500" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
  if(!S.samples)S.samples={label:'',items:[]};$('#ex-l').textContent=S.samples.label;
  $('#exs').style.setProperty('--n',Math.max(4,S.samples.items.length));$('#exs').innerHTML=S.samples.items.map((e,i)=>`<div class="r" tabindex="0" data-i="${i}"><div class="im"${S.samples.aspect?` style="aspect-ratio:${S.samples.aspect};height:auto"`:''}>${e.picture?`<img src="${e.picture}" style="object-position:${e.focus||'50% 30%'}" alt="">`:e.excerpt?`<span class="xc${AR.test(e.excerpt)?' u':''}">${e.excerpt}</span>`:`<span class="ph">picture</span>`}</div><div class="src">${e.icon?`<img src="${e.icon}" alt="">`:PL[e.source]||''}<b>${e.source}</b></div><div class="hd${AR.test(e.title)?' u':''}">${e.title}</div>${e.picture&&e.excerpt?`<div class="xs${AR.test(e.excerpt)?' u':''}">${e.excerpt}</div>`:''}<div class="tag">${e.note}</div></div>`).join('');
@@ -264,7 +301,7 @@ function render(S){
  $('#cn').innerHTML=`<table class="cn">${T.notes.map(n=>`<tr><td>${n.column}</td><td>${n.note}</td></tr>`).join('')}</table><div class="fine">${T.fine||''}</div>`;
  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#p-rows').style.display=b.dataset.k==='rows'?'':'none';$('#p-cols').style.display=b.dataset.k==='cols'?'':'none'});
  const has={cov:!!S.coverage,ex:S.samples.items.length>0,tbl:T.columns.length>0};for(const k in has)$('.'+k).style.display=has[k]?'':'none';if(!has.cov)$('.status').style.alignSelf='start';
- $('.wrap').style.gridTemplateAreas=[!ST.length?(has.cov?'"hero cov"':'"hero hero"'):has.cov?(S.statusUnder?'"hero cov" "status cov"':'"hero cov" "hero status"'):'"hero status"',has.ex?'"ex ex"':'','"ask qa" "gaps qa"',has.tbl?'"tbl tbl"':''].join(' ');
+ $('.wrap').style.gridTemplateAreas=SOLO?['"hero qa" "cov cov"',has.ex?'"ex ex"':'','"ask gaps"',has.tbl?'"tbl tbl"':''].join(' '):[!ST.length?(has.cov?'"hero cov"':'"hero hero"'):has.cov?(S.statusUnder?'"hero cov" "status cov"':'"hero cov" "hero status"'):'"hero status"',has.ex?'"ex ex"':'','"ask qa" "gaps qa"',has.tbl?'"tbl tbl"':''].join(' ');
  if(Q.has('rules'))for(const [k,v] of Object.entries(RULES))$('.'+k).insertAdjacentHTML('beforeend',`<div class="rule"><b>What goes here</b>${v}</div>`);
  if(C.map)drawMap(C);if(C.bars)drawBars(C);
 }

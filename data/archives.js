@@ -7,11 +7,11 @@ window.SHEET = {
  "title": "Pakhtoon, a Pashto magazine from Peshawar",
  "facts": [
   "<b>Pakhtoon</b> (پښتون) is a Pashto-language magazine, <span data-tip=\"Abdul Ghaffar Khan founded the monthly on his return from the Hajj in May 1928 (Wikipedia, &quot;Abdul Ghaffar Khan&quot;). One account in Dawn dates the launch to 1927 (&quot;Milestones in Pushto literature&quot;). The earliest issue we hold is dated 1 May 1928.\" tabindex=\"0\">first published in <b>May 1928</b></span> by Khan Abdul Ghaffar Khan (Bacha Khan)",
-  "It became the main publication of the nonviolent <b>Khudai Khidmatgar</b> movement, and a home for Pashtun political and literary writing",
-  "Written in <b>Pashto</b> and published in Peshawar, it carries <span data-tip=\"Of the 3,263 pieces in our copy, a first sorting by machine gives 1,749 articles, 471 poems, 345 editorials, 234 news items, and 72 readers' letters.\" tabindex=\"0\">essays, poems, editorials, news, and readers' letters</span> on politics, history, and literature",
-  "It was <span data-tip=\"Dawn records that it was closed in 1930, when Bacha Khan was arrested, and started again in 1931; after several closures and re-launches it was banned in 1948 (&quot;Milestones in Pushto literature&quot;, 22 Feb 2009). A cover from 2021 shows the magazine in print again.\" tabindex=\"0\">closed and banned more than once</span>, before and after 1947, and was in print again by 2021",
-  "Spans <b>1928 to 1960</b> in our copy, which holds issues from <span data-tip=\"1928, 1929, 1930, 1931, 1934, 1938, 1939, 1940, 1945, 1946, 1947, 1956, 1957, and 1960.\" tabindex=\"0\">14 of those 33 years</span>",
-  "We have archived 7,344 scanned pages across <b>111 issues</b>, each page with its Pashto text and an English translation"
+  "It became the main publication of the nonviolent <b>Khudai Khidmatgar</b> movement, and published Pashtun political and literary writing",
+  "Written in <b>Pashto</b> and published in Peshawar, it carries <span data-tip=\"Of the 3,263 pieces of writing in the issues we hold, a first automatic sorting gives 1,749 articles, 471 poems, 345 editorials, 234 news items, 72 readers' letters, and 392 other pieces.\" tabindex=\"0\">essays, poems, editorials, news, and readers' letters</span> on politics, history, and literature",
+  "It was <span data-tip=\"Dawn records that it was closed in 1930, when Bacha Khan was arrested, and started again in 1931. After several closures and re-launches it was banned in 1948 (&quot;Milestones in Pushto literature&quot;, 22 Feb 2009). A cover from 2021 shows the magazine in print again.\" tabindex=\"0\">closed and banned more than once</span>, before and after 1947, and was in print again by 2021",
+  "Spans <b>1928 to 1960</b> in the issues we hold, which come from <span data-tip=\"1928, 1929, 1930, 1931, 1934, 1938, 1939, 1940, 1945, 1946, 1947, 1956, 1957, and 1960.\" tabindex=\"0\">14 of those 33 years</span>",
+  "We have archived 7,344 scanned pages across <b>111 issues</b>, with Pashto text and an English translation for 6,087 of them"
  ],
  "actions": [
   {
@@ -29,7 +29,7 @@ window.SHEET = {
    {
     "name": "Scanned pages",
     "unit": "pages",
-    "tip": "Pages we hold for each year. A year with no line has no issue in our copy.",
+    "tip": "Pages we hold for each year. Where a year shows nothing, we hold no issue from it.",
     "total": 7344,
     "span": "1928 to 1960",
     "counts": [
@@ -257,7 +257,7 @@ window.SHEET = {
  "questions": [
   {
    "q": "How often does Pakhtoon mention <b>Kabul</b> or <b>Amanullah Khan</b> across issues?",
-   "a": "Kabul appears on 299 of the 6,087 pages that have text, in 90 of the 111 issues. Amanullah Khan is named on 156 pages, and 132 of them are from 1928 to 1931: he is on 8% of pages in those years and under 1% afterwards.",
+   "a": "Kabul appears on 299 of the 6,087 pages that have text, in 90 of the 111 issues. Amanullah Khan is named on 156 pages, 132 of them from 1928 to 1931. He is on 8% of pages in those years and under 1% afterwards.",
    "explore": {
     "href": "https://pakhtoon.semicolon.pk/?q=Kabul&scope=pages",
     "label": "Explore more in the archive"
@@ -265,7 +265,7 @@ window.SHEET = {
   },
   {
    "q": "Did talk of <b>independence</b> pick up in the 1940s compared with 1928 to 1931?",
-   "a": "Not in the issues we hold. Words for independence or freedom (آزادي, independence, freedom) are on 18.6% of pages from 1928 to 1931 (308 of 1,656) and on 19.3% of pages from the 1940s (472 of 2,449). The highest year is 1931, at 30%.",
+   "a": "Not in the issues we hold. Words for independence or freedom (آزادي, independence, freedom) are on 18.6% of pages with text from 1928 to 1931 (308 of 1,656) and on 19.3% of pages from the 1940s (472 of 2,449). The highest year is 1931, at 30%.",
    "explore": {
     "href": "https://pakhtoon.semicolon.pk/?q=independence&scope=pages",
     "label": "Explore more in the archive"
@@ -273,7 +273,7 @@ window.SHEET = {
   },
   {
    "q": "When and how did the magazine write about <b>Pashtun women</b>?",
-   "a": "Women (ښځه, زنانه, woman, women) are mentioned on 242 pages in 82 issues: on 6% of pages from 1928 to 1931 (102 of 1,656) and 3% from 1945 to 1947 (46 of 1,343). A count says when, not how; reading the pieces is the next step.",
+   "a": "Women (ښځه, زنانه, woman, women) are mentioned on 242 pages in 82 issues. That is 6% of pages with text from 1928 to 1931 (102 of 1,656) and 3% from 1945 to 1947 (46 of 1,343). These counts show when women were written about. To see how, you have to read the pieces.",
    "explore": {
     "href": "https://pakhtoon.semicolon.pk/?q=women&scope=pages",
     "label": "Explore more in the archive"
@@ -281,7 +281,7 @@ window.SHEET = {
   },
   {
    "q": "Where and how often does the magazine report on <b>jirgas</b> and public meetings?",
-   "a": "Jirgas come up on 289 pages in 75 issues. They are densest in 1930 (16% of pages) and 1939 (12%), against 2% to 5% in most other years.",
+   "a": "Jirgas come up on 289 pages in 75 issues. They are most frequent in 1930 (16% of pages) and 1939 (12%). In most other years they are on 2% to 5% of pages.",
    "explore": {
     "href": "https://pakhtoon.semicolon.pk/?q=jirga&scope=pages",
     "label": "Explore more in the archive"
@@ -291,12 +291,11 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "We haven't checked the text of any page against the printed page",
-   "<b>Missing years</b>: we hold issues from only 14 of the 33 years, with <span data-tip=\"No issue from 1932 to 1933, 1935 to 1937, 1941 to 1944, 1948 to 1955, or 1958 to 1959. Dawn dates a ban to 1948, which may explain the longest gap. For the others we do not know which are bans and which are copies nobody could find.\" tabindex=\"0\">nothing from 1948 to 1955</span>",
-   "<b>Missing page images</b>: <span data-tip=\"All of 1945, most of 1940, and part of 1938. The text of these pages is here, but the picture of the page is not.\" tabindex=\"0\">1,824 pages have text but no scan</span> to check it against",
-   "<b>Worn copies</b>: faded, stained, or torn pages are read badly by machine, and <span data-tip=\"Blank leaves and failed readings cannot be told apart. The losses are heaviest in 1940 and 1946.\" tabindex=\"0\">1,257 pages came out with no text at all</span>",
-   "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is a machine translation, so <span data-tip=\"A check of the translations flagged 858 spreads and never looked at the 1940s. Printed years are often misread: a 1940 masthead reads as 1920. Use the issue date, not a year inside the text.\" tabindex=\"0\">both carry errors</span>; use the English to find a topic, not to quote",
-   "<b>Article boundaries</b>: articles were cut out of the pages by a language model, so <span data-tip=\"484 of the 3,263 articles are marked as joined to a neighbour or split in two, and 618 pages are shared by more than one article.\" tabindex=\"0\">some run into their neighbours</span>"
+   "<b>Missing years</b>: we hold issues from only 14 of the 33 years from 1928 to 1960, and <span data-tip=\"No issue from 1932 to 1933, 1935 to 1937, 1941 to 1944, 1948 to 1955, or 1958 to 1959. Dawn dates a ban to 1948, which may explain the longest gap. For the other gaps we do not know whether the magazine was banned or the copies could not be found.\" tabindex=\"0\">nothing from 1948 to 1955</span>",
+   "<b>Page images still to add</b>: <span data-tip=\"One issue from 1938, sixteen from 1940, and twelve from 1945. We hold the photographs of these pages, but they are not in the archive yet.\" tabindex=\"0\">1,824 pages show their text without the picture of the page</span>",
+   "<b>Worn copies</b>: faded, stained, or torn pages are hard for software to read, and <span data-tip=\"We cannot tell a blank page from one the software failed to read. Such pages are most common in 1940 and 1946.\" tabindex=\"0\">1,257 pages came out with no text at all</span>",
+   "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is a machine translation, so <span data-tip=\"A check of the translations flagged 858 two-page spreads. It did not cover the 1940s. Years printed on the page are often misread: a 1940 masthead reads as 1920. Go by the issue date, not by a year inside the text.\" tabindex=\"0\">both contain errors</span>",
+   "<b>Article boundaries</b>: the pages were divided into articles with <a href=\"https://deepmind.google/technologies/gemini/\" target=\"_blank\" rel=\"noopener\">Gemini</a>, a language model from Google. 484 of the 3,263 articles are marked as joined to a neighbouring piece or split in two, and 618 pages are shared by more than one article"
   ]
  },
  "qa": [
@@ -306,15 +305,15 @@ window.SHEET = {
   },
   {
    "q": "What is a page, and what is an article?",
-   "a": "The magazines were photographed as open spreads, two pages at a time. Each side of a spread is one page here, 7,344 in all. An article is one piece of writing (an essay, a poem, an editorial, a news item, a letter) that we cut out of those pages afterwards. It can start on one page and end on another. We found 3,263."
+   "a": "The magazines were photographed as open spreads, two pages at a time. Each side of a spread counts as one page here, which gives 7,344 pages. An article is one piece of writing (an essay, a poem, an editorial, a news item, a letter) that we separated out of those pages afterwards. It can start on one page and end on another. There are 3,263 articles."
   },
   {
    "q": "Which issues are missing?",
-   "a": "Most of them. We hold 111 issues: 27 from 1928 to 1931, one from 1934, 34 from 1938 to 1940, 45 from 1945 to 1947, and four from 1956 to 1960. Every other year is empty, and the magazine went on after 1960, so this is a part of its run and not the whole."
+   "a": "We hold 111 issues: 27 from 1928 to 1931, one from 1934, 34 from 1938 to 1940, 45 from 1945 to 1947, and four from 1956, 1957 and 1960. We have no issue from the other 19 years between 1928 and 1960, and none from after 1960, though the magazine continued."
   },
   {
    "q": "Can I see the original pages?",
-   "a": "Yes, for 5,520 of the 7,344 pages. The archive shows the photograph of the page beside its text. The other 1,824 pages have text only."
+   "a": "Yes. For 5,520 of the 7,344 pages, the archive shows the photograph of the page beside its text. The photographs of the other 1,824 pages, from 29 issues of 1938, 1940, and 1945, are still to be added."
   },
   {
    "q": "Can I read it without knowing Pashto?",
@@ -322,7 +321,7 @@ window.SHEET = {
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
@@ -330,7 +329,7 @@ window.SHEET = {
   "columns": [
    {
     "name": "issue",
-    "tip": "Issue label from the source archive",
+    "tip": "Date label of the issue",
     "width": "11%"
    },
    {
@@ -345,12 +344,12 @@ window.SHEET = {
    },
    {
     "name": "english",
-    "tip": "Machine English translation (truncated here)",
+    "tip": "English machine translation (cut short here)",
     "width": "29%"
    },
    {
     "name": "scan",
-    "tip": "Whether we have the picture of the page",
+    "tip": "Whether the picture of the page is in the archive",
     "width": "7%"
    },
    {
@@ -360,7 +359,7 @@ window.SHEET = {
    },
    {
     "name": "articles",
-    "tip": "Number of indexed articles overlapping this side",
+    "tip": "How many articles are on this page",
     "width": "8%"
    }
   ],
@@ -423,30 +422,30 @@ window.SHEET = {
   "notes": [
    {
     "column": "issue",
-    "note": "Source issue label: 101 exact dates, 8 month-only ('1946-01'), and 2 year-plus-letter ('1957a', '1957b'). A separate date column pairs with a precision flag."
+    "note": "The issue's label: 101 are exact dates, 8 give only the month ('1946-01'), and 2 give a year and a letter ('1957a', '1957b'). A separate column gives the date and says how exact it is."
    },
    {
     "column": "pashto",
-    "note": "Pashto text as read off the page by machine, unchecked. Blank on 1,257 pages; printed years are often misread."
+    "note": "Pashto text as read off the page by software, not checked. Blank on 1,257 pages. Years printed on the page are often misread."
    },
    {
     "column": "english",
-    "note": "Machine translation of the Pashto text (blank on 1,077 pages). Good for finding a topic, not for quoting."
+    "note": "Machine translation of the Pashto text (blank on 1,077 pages)."
    },
    {
     "column": "scan",
-    "note": "Whether we have the picture of the page. No on 1,824 pages, mostly from 1938 to 1945."
+    "note": "Whether the picture of the page is in the archive yet. No on 1,824 pages from 1938, 1940, and 1945."
    },
    {
     "column": "audit",
-    "note": "'mismatch' where a check flagged the translation (1,716 pages). Blank means not flagged or not checked; the 1940s were never checked."
+    "note": "'mismatch' where a check flagged the translation (1,716 pages). Blank means not flagged or not checked. Pages from the 1940s were not checked."
    },
    {
     "column": "articles",
-    "note": "How many articles touch this page. 1,060 pages belong to no article; 618 belong to two or more."
+    "note": "How many articles are on this page. 1,060 pages belong to no article and 618 belong to two or more."
    }
   ],
-  "fine": "The other 15 columns hold dates, page ids, picture paths, and machine-made keywords and topics that nobody has checked."
+  "fine": "The other 15 columns hold dates, page ids, the locations of the page pictures, and keywords and topics assigned by software, which nobody has checked."
  },
  "lead": "<b>7,344 scanned pages</b>"
 };

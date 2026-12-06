@@ -56,7 +56,7 @@ window.SHEET = {
    "q": "Do the <b>last digits</b> of the vote counts look natural?",
    "a": "Almost everywhere, yes. In an honest count each last digit, from 0 to 9, turns up about one time in ten. For the two leading candidates in each seat, the typical share of polling-station counts that end in 0 is 10% (1,638 candidates with at least 40 polling stations). One seat stands far apart. In PK-79 in Peshawar, 28 of the 67 counts recorded for the runner-up end in 0, which is 42% and the highest share for any leading candidate in the country. Our essay Auditing PK-79 works through that seat form by form.",
    "explore": {
-    "href": "essays/auditing-pk-79/",
+    "href": "experimental/auditing-pk-79/",
     "label": "Read the essay"
    }
   },

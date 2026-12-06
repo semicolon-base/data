@@ -461,7 +461,6 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "We haven't measured Urdu transcription accuracy against the original audio",
    "<b>24 News HD</b>: <span data-tip=\"14,951 of 34,846 transcribed videos (1.09M segments) uploaded from July 2024 to May 2025 were decoded with Whisper set to Hindi, outputting Urdu speech in Devanagari. 54 BOL News videos share this bug.\" tabindex=\"0\">43% of transcribed videos</span> came out in Hindi script instead of Urdu",
    "<b>Catalogued videos</b>: 1.85M of 2.38M listed uploads have no transcript and no upload date, since they were never downloaded",
    "<b>Post-February 2026</b>: nine channels stop by February 2026; only PTV News continues to May, and June to September 2026 has zero videos",

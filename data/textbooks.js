@@ -1171,7 +1171,6 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "We haven't tested OCR accuracy against the original page scans",
    "<b>1958 to 1972</b>: almost empty; the entire 1960s has just 703 pages across three books",
    "<b>Outside Punjab</b>: <span data-tip=\"Comparison files add 396 Indian NCERT chapters (from 39 archive items, not full books) and 15 Bangladeshi NCTB books, none with publication years; 369 comparison files have no page breaks and sit as single-file rows.\" tabindex=\"0\">Sindh has 34 books and KP just 4 files</span> (92% of pages are Punjab)",
    "<b>Duplicate re-OCR</b>: <span data-tip=\"An internal check flagged 102 books for poor OCR and re-read them with a Gemini vision model. Both versions remain in the table under separate source names; 1,058 re-OCR pages failed and are empty.\" tabindex=\"0\">102 books appear twice</span> (once per OCR engine)",

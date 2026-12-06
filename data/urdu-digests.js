@@ -7,7 +7,7 @@ window.SHEET = {
  "title": "Urdu digests, Pakistan's monthly story magazines",
  "lead": "<b>2,139 issues</b>",
  "facts": [
-  "<b>Digests</b> are Pakistan's monthly Urdu story magazines: thick, cheap paperbacks of <span data-tip=\"A typical issue among those we hold runs to about 200 pages. Long novels are printed a chapter a month, often for years.\" tabindex=\"0\">serialised novels, short stories, and readers' letters</span>",
+  "<b>Digests</b> are Pakistan's monthly Urdu story magazines",
   "We have <b>2,139 issues</b> of <b>36 titles</b>, led by <span data-tip=\"Khawateen 330 issues, Shuaa 317, Kiran 230, Pakeeza 196, Hina 134, Suspense 121, Jasoosi 112, Aanchal 95, Sarguzasht 82, Rida 73, Naye Ufaq 60, Sachi Kahaniyan 55, and 24 smaller titles.\" tabindex=\"0\">Khawateen, Shuaa, Kiran, and Pakeeza</span>",
   "Two in three issues are from <span data-tip=\"Khawateen, Shuaa, Kiran, Pakeeza, Hina, Aanchal, Rida, Dosheeza, and Hijab: 1,450 issues. Suspense, Jasoosi, Naye Ufaq, Sarguzasht, and the horror titles add 433. We chose these groupings ourselves.\" tabindex=\"0\"><b>women's digests</b></span>. The rest are suspense, crime, and general titles such as Urdu Digest",
   "Written in <b>Urdu</b>, in the nastaliq script",
@@ -711,7 +711,11 @@ window.SHEET = {
  "qa": [
   {
    "q": "What is a digest?",
-   "a": "A monthly magazine of fiction, sold at newsstands across Pakistan since the 1960s. Most of an issue is stories: novels printed a chapter at a time, short stories, true-life accounts, and pages of letters from readers. Women's digests such as Khawateen and Shuaa are the best known."
+   "a": "A monthly magazine of fiction, sold at newsstands across Pakistan since the 1960s. Most of an issue is stories: novels printed a chapter at a time, short stories, true-life accounts, and pages of letters from readers. A typical issue we hold runs to about 200 pages. We hold 36 titles, among them Khawateen, Shuaa, Kiran, Pakeeza, Hina, Suspense, Jasoosi, and Aanchal."
+  },
+  {
+   "q": "How do the digests differ from one another?",
+   "a": "By the kind of story they print. Women's digests, such as Khawateen, Shuaa, Kiran, Pakeeza, Hina, and Aanchal, print romances and family stories. Suspense and Jasoosi print crime, detective, and adventure stories. Sarguzasht and Sachi Kahaniyan print life stories and stories told as true. Darr and Khaufnaak print horror. Urdu Digest is a general magazine of articles and features. These groupings are ours."
   },
   {
    "q": "Where do these copies come from?",

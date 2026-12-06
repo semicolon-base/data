@@ -702,8 +702,8 @@ window.SHEET = {
    "<b>Reported cases only</b>: a journal prints the judgments its editors select. Judgments that no journal reported are not here, and neither are the district courts",
    "<b>Missing years</b>: Pakistan Tax Decisions has no cases for 1961, 1962 and 1975 to 1979, and almost none for 1967, 1970 and 1974. Pakistan Labour Cases has almost none for 1975 and 1980",
    "<b>Missing text</b>: 552 cases have no judgment text, 3,598 have no headnote and <span data-tip=\"A decision date is printed for about 133,300 cases (96%). The rest can be placed only by the year of the volume.\" tabindex=\"0\">about 5,700 print no decision date</span>",
-   "<b>Citations and misprints</b>: <span data-tip=\"685 of them are placed in the chart by the year of the decision. 183 cases have no usable year at all and are not plotted. Some citations use compressed codes that are only partly tidied.\" tabindex=\"0\">868 citations have a damaged or missing year</span>. Printing errors in names, dates and numbers are copied as they are, so <span data-tip=\"78 decision dates read earlier than 1947 or later than 2026. Nearly all are misprints, such as 1917 for 1977.\" tabindex=\"0\">a few dates are impossible</span>",
-   "<b>Repeats</b>: the same judgment reported in two journals is counted twice. <span data-tip=\"These are judgments whose text matches exactly in two journals, so the true number is higher. 181 are tax rulings of the Supreme Court printed in both PTD and SCMR.\" tabindex=\"0\">A first check found at least 312</span>"
+   "<b>Citations and misprints</b>: <span data-tip=\"685 of them are placed in the chart by the year of the decision. 183 cases have no usable year at all and are not plotted. Some citations use compressed codes.\" tabindex=\"0\">868 citations have a damaged or missing year</span>. Printing errors in names, dates and numbers are copied as they are, so <span data-tip=\"78 decision dates read earlier than 1947 or later than 2026. Nearly all are misprints, such as 1917 for 1977.\" tabindex=\"0\">a few dates are impossible</span>",
+   "<b>Repeats</b>: the same judgment reported in two journals is counted twice. <span data-tip=\"These are judgments whose text matches exactly in two journals, so the true number is higher. 181 are tax rulings of the Supreme Court printed in both PTD and SCMR.\" tabindex=\"0\">There are at least 312 of these</span>"
   ]
  },
  "qa": [
@@ -850,7 +850,7 @@ window.SHEET = {
    },
    {
     "column": "court",
-    "note": "Shown here for six cases we checked by reading the judgment. Across the whole collection the court names are not yet in a consistent form."
+    "note": "Shown here for six cases we checked by reading the judgment. Across the whole collection the court names are not in a consistent form."
    },
    {
     "column": "decided",

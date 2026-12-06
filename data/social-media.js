@@ -209,7 +209,7 @@ window.SHEET = {
    "<b>A broad pool</b>: many accounts are ordinary, apolitical, or not Pakistani at all. Being in the collection does not make an account a political one",
    "<b>Country</b>: not recorded for any of the 1.58 million X and YouTube accounts. About 4.2 million of the 26.2 million TikTok videos are tagged with a country other than Pakistan, 2.4 million of them the United States",
    "<b>X profiles</b>: the date an account was opened, its bio, and its post count are known for <span data-tip=\"224,822 accounts. For the other 812,976 we have only the handle, name, location, and follower count.\" tabindex=\"0\">225K of the 1.04 million X accounts</span> only",
-   "<b>X following lists</b>: <span data-tip=\"1,031 of the 1,899 lists reach 400 or more. 2,061 links appear twice.\" tabindex=\"0\">cut off at about 400 accounts each</span>, and they do not say when a follow began. We have lists for 1,899 of the 5,683 accounts we set out to cover",
+   "<b>X following lists</b>: <span data-tip=\"1,031 of the 1,899 lists reach 400 or more. 2,061 links appear twice.\" tabindex=\"0\">cut off at about 400 accounts each</span>, and they do not say when a follow began. We have lists for 1,899 accounts only",
    "<b>TikTok captions and language</b>: 25.0 million videos (95%) have no caption or engagement figures. 16.7 million have no known language, and <span data-tip=\"The language tag is TikTok's own. The author's handle is known for 184,372 videos.\" tabindex=\"0\">Roman Urdu is sometimes marked as Hindi</span>",
    "<b>Topic labels</b>: the labels for politics, religion, and format were made by software and <span data-tip=\"Pakistani politics is marked on 8.8% of videos and politics in general on 6%, which cannot both be right. On YouTube the religion label is set off by the word Islamabad. The labels cover 16,797 YouTube channels and the 1.24 million most-viewed TikTok videos. X accounts have none.\" tabindex=\"0\">have known faults</span>"
   ]
@@ -225,7 +225,7 @@ window.SHEET = {
   },
   {
    "q": "How do I know an account is Pakistani?",
-   "a": "Often you cannot. No country is recorded for X or YouTube accounts. On X, 773,760 accounts carry a flag that marks them as core Pakistani accounts, and 21% name Pakistan in their profile location."
+   "a": "Often you cannot. No country is recorded for X or YouTube accounts. On X, 773,760 accounts carry a flag that marks them as core Pakistani accounts, and 21% name Pakistan in their profile location. We do not have the rule by which the flag was set."
   },
   {
    "q": "What do we know about each account and video?",
@@ -250,37 +250,27 @@ window.SHEET = {
    {
     "name": "platform",
     "tip": "X, YouTube, or TikTok",
-    "width": "11%"
+    "width": "14%"
    },
    {
     "name": "handle",
     "tip": "Public handle. Private individuals are masked on this sheet",
-    "width": "19%"
+    "width": "24%"
    },
    {
     "name": "followers",
     "tip": "Followers or subscribers",
-    "width": "11%"
+    "width": "14%"
    },
    {
     "name": "posts",
     "tip": "Number of posts or videos (counted differently on each platform)",
-    "width": "9%"
-   },
-   {
-    "name": "created",
-    "tip": "Date the account was opened (some X accounts only)",
     "width": "12%"
    },
    {
     "name": "location",
     "tip": "Location as written on the X profile, or the declared country on TikTok",
-    "width": "18%"
-   },
-   {
-    "name": "found by",
-    "tip": "How the account came into the collection",
-    "width": "20%"
+    "width": "36%"
    }
   ],
   "rows": [
@@ -288,79 +278,59 @@ window.SHEET = {
     "X",
     "(private account)",
     4,
-    "null",
-    "null",
-    "Mother Russia",
-    "stream registry"
+    "unknown",
+    "Mother Russia"
    ],
    [
     "X",
     "(private account)",
     0,
-    "null",
-    "null",
-    "Dammam, Kingdom of Saudi Arabi",
-    "stream registry"
+    "unknown",
+    "Dammam, Kingdom of Saudi Arabi"
    ],
    [
     "YouTube",
     "(private account)",
     1020,
     2,
-    "null",
-    "null",
-    "shortlists, rounds 0 and 1"
+    "unknown"
    ],
    [
     "YouTube",
     "(private account)",
     255,
     2,
-    "null",
-    "null",
-    "shortlists, rounds 0 and 1"
+    "unknown"
    ],
    [
     "TikTok",
     "(private account)",
     3441,
     149,
-    "null",
-    "null",
-    "author lookup, political lane"
+    "unknown"
    ],
    [
     "TikTok",
     "(private account)",
     1496,
     795,
-    "null",
-    "US",
-    "author lookup, general lane"
+    "US"
    ]
   ],
   "notes": [
    {
     "column": "handle",
-    "note": "The real public handle is in the underlying table. Private individuals are masked in this preview. Only 1,256 YouTube channels have a handle."
+    "note": "Private individuals are masked in this preview. Only 1,256 YouTube channels have a handle."
    },
    {
     "column": "posts",
     "note": "As reported for the account. Its meaning varies by platform, and on YouTube it may count only some of a channel's videos."
    },
    {
-    "column": "created",
-    "note": "The date the account was opened, for 224,822 X accounts only. Empty everywhere else."
-   },
-   {
-    "column": "country",
-    "note": "Not recorded for X and YouTube accounts. On TikTok it is the country the profile declares, where it declares one."
-   },
-   {
-    "column": "Pakistan flag",
-    "note": "Marks 773,760 X accounts as core Pakistani accounts. We do not have the rule by which it was set."
+    "column": "location",
+    "note": "Free text from the X profile, or the country a TikTok profile declares, where it declares one. No country is recorded for X and YouTube accounts."
    }
   ],
-  "fine": "One row per account. Following links, TikTok videos, and topic labels are kept in separate tables."
+  "fine": "One row per account. Following links, TikTok videos, and topic labels are kept separately."
  }
 };

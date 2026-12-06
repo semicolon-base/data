@@ -293,9 +293,9 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "<b>Missing years</b>: we hold issues from only 14 of the 33 years from 1928 to 1960, and <span data-href=\"https://www.dawn.com/news/446029/milestones-in-pushto-literature\" data-tip=\"No issue from 1932 to 1933, 1935 to 1937, 1941 to 1944, 1948 to 1955, or 1958 to 1959. Dawn dates a ban to 1948, which may explain the longest gap (click to open the Dawn article). For the other gaps we do not know whether the magazine was banned or the copies could not be found.\" tabindex=\"0\">nothing from 1948 to 1955</span>",
+   "<b>Missing years</b>: we hold issues from only 14 of the 33 years from 1928 to 1960, and <span data-href=\"https://www.dawn.com/news/446029/milestones-in-pushto-literature\" data-tip=\"No issue from 1932 to 1933, 1935 to 1937, 1941 to 1944, 1948 to 1955, or 1958 to 1959. Dawn dates a ban to 1948, which may explain the longest gap. For the other gaps we do not know whether the magazine was banned or the copies could not be found. Click to open the Dawn article.\" tabindex=\"0\">nothing from 1948 to 1955</span>",
    "<b>Worn copies</b>: faded, stained, or torn pages are hard for software to read, and <span data-tip=\"We cannot tell a blank page from one the software failed to read. Such pages are most common in 1940 and 1946.\" tabindex=\"0\">1,257 pages came out with no text at all</span>",
-   "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is a machine translation, so <span data-tip=\"A check of the translations flagged 858 two-page spreads. It did not cover the 1940s. Years printed on the page are often misread: a 1940 masthead reads as 1920. Go by the issue date, not by a year inside the text.\" tabindex=\"0\">both contain errors</span>",
+   "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is a machine translation, so <span data-tip=\"A check of the translations for the years outside the 1940s flagged 858 two-page spreads. Years printed on the page are often misread: a 1940 masthead reads as 1920. The issue date is the safer guide.\" tabindex=\"0\">both contain errors</span>",
    "<b>Article boundaries</b>: the pages were divided into articles with the <a href=\"https://ai.google.dev/gemini-api/docs\" target=\"_blank\" rel=\"noopener\">Gemini API</a>, Google's language model. 484 of the 3,263 articles are marked as joined to a neighbouring piece or split in two, and 618 pages are shared by more than one article"
   ]
  },
@@ -318,7 +318,7 @@ window.SHEET = {
   },
   {
    "q": "Can I read it without knowing Pashto?",
-   "a": "Yes. Every page with text has an English translation (machine translated), and the archive can be searched in either language. The translation is good enough to follow a piece and find a topic."
+   "a": "Yes. Every page with text has an English translation (machine translated). The translation is good enough to follow a piece and find a topic."
   },
   {
    "q": "Can I get access to this data for research purposes?",
@@ -405,7 +405,7 @@ window.SHEET = {
    },
    {
     "column": "pashto",
-    "note": "Pashto text as read off the page by software, not checked. Blank on 1,257 pages. Years printed on the page are often misread."
+    "note": "Pashto text as read off the page by software. Blank on 1,257 pages. Years printed on the page are often misread."
    },
    {
     "column": "english",
@@ -416,7 +416,7 @@ window.SHEET = {
     "note": "How many articles are on this page. 1,060 pages belong to no article and 618 belong to two or more."
    }
   ],
-  "fine": "The other columns hold dates, page ids, the location of each page picture, and keywords and topics assigned by software, which nobody has checked."
+  "fine": "The other columns hold dates, page ids, the location of each page picture, and keywords and topics assigned by software."
  },
  "lead": "<b>7,344 scanned pages</b>"
 };

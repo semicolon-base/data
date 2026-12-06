@@ -228,14 +228,6 @@ window.SHEET = {
     "source": "WELT",
     "title": "KRIEG GEGEN IRAN: Donnerschlag! Countdown läuft! Israel erwartet Entscheidung der USA",
     "note": "20 Jun 2025 · German · 11-hour stream"
-   },
-   {
-    "picture": "img/tv-intl/aajtak.jpg",
-    "focus": "50% 50%",
-    "excerpt": "Navi Mumbai Police needed local police help to catch Sharpshooter Sukha. In such a situation, Mumbai Police with the help of officials takes the help of Panipat Police.",
-    "source": "Aaj Tak",
-    "title": "Salman Khan Vs Lawrence Bishnoi News LIVE Updates: Mumbai Police का 'ऑपरेशन शार्प शूटर'",
-    "note": "19 Oct 2024 · written out in English · one of 294 videos in the wrong language"
    }
   ],
   "aspect": "16/9"
@@ -325,24 +317,6 @@ window.SHEET = {
   ],
   "rows": [
    [
-    "Jovem Pan News",
-    "Brazil",
-    "2025-06-23",
-    "6:11:10",
-    "null",
-    "pt",
-    "Isso, exatamente. A Força de Defesa Israelense mantém um canal no Twitter em persa"
-   ],
-   [
-    "WELT",
-    "Germany",
-    "2025-11-30",
-    "11:01:50",
-    "null",
-    "de",
-    "Er hat die militärischen Probleme. Er hat die Probleme mit den Amerikanern, die Druck auf ihn ausüben,"
-   ],
-   [
     "ABC News",
     "United States",
     "2025-11-25",
@@ -356,7 +330,7 @@ window.SHEET = {
     "Germany",
     "2024-10-17",
     "7:55:19",
-    "null",
+    "none",
     "de",
     "Die Lösung zur Beendigung des Krieges könne nicht in einem Handel mit ukrainischem Territorium oder gar seiner Souveränität bestehen, so Zelensky."
    ],
@@ -390,7 +364,7 @@ window.SHEET = {
    },
    {
     "column": "speaker",
-    "note": "A label such as SPEAKER_00 that restarts in every video. 19.3% of lines have none, shown as null."
+    "note": "A label such as SPEAKER_00 that restarts in every video. 19.3% of lines have none."
    },
    {
     "column": "written in",

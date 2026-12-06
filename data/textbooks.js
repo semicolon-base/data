@@ -7,10 +7,10 @@ window.SHEET = {
  "title": "Pakistani school textbooks",
  "lead": "<b>3,428 textbooks</b>",
  "facts": [
-  "The <b>textbooks</b> of Pakistan's schools, for <span data-tip=\"With a few books for the years before grade 1. Grade 9 alone is about a third of the pages.\" tabindex=\"0\">every grade from 1 to 12</span>, in subjects such as mathematics, science, social studies, civics, history, and Urdu literature",
+  "The <b>textbooks</b> of Pakistan's schools, for <span data-tip=\"With a few books for the years before grade 1.\" tabindex=\"0\">every grade from 1 to 12</span>, in subjects such as mathematics, science, social studies, civics, history, and Urdu literature",
   "Most were published by the <b>Punjab Textbook Board</b>. <span data-tip=\"Punjab Textbook Board, since renamed the Punjab Curriculum and Textbook Board: 3,258 books, 1965 to 2025.&#10;Sindh Textbook Board: 34 books.&#10;Khyber Pakhtunkhwa: 4.&#10;Another 130 books, among them nearly all those from before 1965, are catalogued under a private library and not under a board.\" tabindex=\"0\">3,258 of the 3,428 books (95%) are from Punjab</span>",
-  "Written in <b>Urdu</b> (more than half the pages) and <b>English</b> (more than a third), with <span data-tip=\"Arabic, Punjabi, Persian, and Sindhi. The language is the one the catalogue gives for the book.\" tabindex=\"0\">some books in four other languages</span>",
-  "Spans <b>1836 to 2025</b>, with 94% of dated pages falling between <b>1974 and 2020</b>",
+  "Written in <b>Urdu</b> and <b>English</b>, with <span data-tip=\"Arabic, Punjabi, Persian, and Sindhi. The language is the one the catalogue gives for the book.\" tabindex=\"0\">some books in four other languages</span>",
+  "Spans <b>1836 to 2025</b>, leaning heavily on editions from <b>1974 to 2019</b>",
   "We have archived <b>545K pages</b> from 3,428 school textbooks"
  ],
  "actions": [],
@@ -930,7 +930,7 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "<b>Thin outside Punjab</b>: Sindh has 34 books and Khyber Pakhtunkhwa only 4. Grade 9 alone is about a third of the pages",
+   "<b>Thin outside Punjab</b>: Sindh has 34 books and Khyber Pakhtunkhwa only 4",
    "<b>1958 to 1972</b>: almost empty. The whole of the 1960s has 703 pages from three books",
    "<b>Years, grades, and subjects</b> come from catalogue entries, not from the books' title pages. <span data-tip=\"Those 578 books have 26,718 pages. The two dates before 1900 are doubtful. Subject names include misspellings such as Islamyait and Chemisrty.\" tabindex=\"0\">578 books have no year</span>, and subjects are spelt 164 different ways",
    "<b>Machine-read text</b>: the text was read off the scanned pages by software. <span data-tip=\"A page that was scanned in mirror image comes out as nonsense, for example.\" tabindex=\"0\">Older Urdu editions, mathematics, and tables come out roughest</span>, and running headers and page numbers stay in the text",
@@ -1018,7 +1018,7 @@ window.SHEET = {
     1993,
     "5",
     "Social Study",
-    "ur",
+    "Urdu",
     7,
     "بسمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ محل وقوع دُنیا میں سات بڑے بڑے خشکی کے قطعے ہیں ۔ ان قطعوں کو \" بر اعظم \" کہتے ہیں۔ ان کے نام ایشیا ، یورپ ، شمالی امریکہ ، جن"
    ],
@@ -1027,16 +1027,16 @@ window.SHEET = {
     1974,
     "3",
     "Health & Education",
-    "ur",
+    "Urdu",
     141,
     "درجه - سوم بچوں کی عمر، تام سال بچوں کی تعداد - ۳۰ تا ۳۵ نمبر شمار عنوان وقت سرگرمیاں شخصی حفظان صحت ہے ناخن وبالوں کی صفائی صحت و تعلیم جسمانی تاریخ ۵ مقاصد ۴۰"
    ],
    [
     "a private library collection",
     1911,
-    "null",
+    "unknown",
     "Urdu",
-    "ur",
+    "Urdu",
     264,
     "فرق ہے کہ اگلے زمانے میں تعلیم کا سامان ایسا موجود اور کیا تھا کہ ہر شخص جو علم کی کسی شاخ میں یا شاخوں میں اس زمانے کے موافق اعلیٰ درجے کی تعلیم پانا اور اس فو"
    ],
@@ -1045,7 +1045,7 @@ window.SHEET = {
     2018,
     "3",
     "General knowledge",
-    "ur",
+    "Urdu",
     32,
     "دلچسپ معلومات ہمہ خور اور گوشت خور جانوروں کے دانت مختلف ہوتے ہیں ۔ گوشت خور جانوروں کے دانت بڑے اور نو کیلے ہوتے ہیں۔ « سبزی خور جانوروں کے دانت چھوٹے اور چیٹے"
    ],
@@ -1054,7 +1054,7 @@ window.SHEET = {
     2020,
     "7",
     "Arabic",
-    "ar",
+    "Arabic",
     83,
     "التَّدْرِيْبَاتُ التَّدْرِيبُ الْأَوَّلُ أَجِبْ أَجِيْنِي عَنِ الْأَسْلَةِ الثَّالِيَةِ: (1) مَاهِيَ حُقُوقُ الْمُعَاقِيْنَ؟ (٢) مَنِ الَّذِي أَمَرَ إِحْصَاءَ ع"
    ]
@@ -1089,6 +1089,6 @@ window.SHEET = {
     "note": "Read off the page by software and not cleaned."
    }
   ],
-  "fine": "One row per page. Other columns hold the book's title, publisher, and country."
+  "fine": "One row per page. Other columns hold the book's title and publisher."
  }
 };

@@ -7,11 +7,11 @@ window.SHEET = {
  "title": "National Assembly debates",
  "lead": "<b>4,848 sittings</b>",
  "facts": [
-  "The official record of debates in Pakistan's <b>National Assembly</b>: what was said on the floor of the house, <span data-tip=\"A sitting is one meeting of the house on a given date. The Assembly publishes one report for each sitting.\" tabindex=\"0\">sitting by sitting</span>",
-  "Published by the Assembly on <span data-tip=\"na.gov.pk. The reports cover the National Assembly, the Constituent Assembly, the constitution-making sittings of the 1970s, and joint sittings of both houses. The Senate and the provincial assemblies are not included.\" tabindex=\"0\">its own website</span>, na.gov.pk",
+  "The official record of debates in Pakistan's <b>National Assembly</b>: what was said on the floor of the house, <span data-tip=\"One meeting of the house on a given date.\" tabindex=\"0\">sitting by sitting</span>",
+  "Published by the Assembly on <span data-href=\"https://na.gov.pk/en/debates.php\" data-tip=\"The Senate's own debates and the provincial assemblies are not included. Click to open the Assembly's debates page.\" tabindex=\"0\">its own website</span>, na.gov.pk",
   "The speech is in <b>English</b> and <b>Urdu</b>: <span data-tip=\"Of the 1.25 million speech turns, 699K are in English, 427K are in Urdu, and 118K switch between the two.\" tabindex=\"0\">almost all English before the 1970s, with Urdu widespread after that</span>",
   "Spans <b>1947 to 2026</b>, with <span data-tip=\"No sittings in 1959 to 1961, 1970 to 1971, 1978 to 1984, and 2000 to 2001. There are only four in 2002.\" tabindex=\"0\">no sittings in 14 of those years</span>",
-  "We have <span data-tip=\"The chart shows 4,836. The other 12 are second copies of a sitting already counted.\" tabindex=\"0\"><b>4,848 sittings</b></span> on 416,431 pages, divided into <span data-tip=\"A speech turn is one stretch of speech by one person. It runs from the point where the record prints a speaker's name to the point where it prints the next one.\" tabindex=\"0\"><b>1.25 million speech turns</b></span>"
+  "We have <span data-tip=\"The chart shows 4,836. The other 12 are second copies of a sitting already counted.\" tabindex=\"0\"><b>4,848 sittings</b></span> on 416,431 pages, divided into <span data-tip=\"One stretch of speech by one person.\" tabindex=\"0\"><b>1.25 million speech turns</b></span>"
  ],
  "actions": [],
  "coverage": {
@@ -20,7 +20,7 @@ window.SHEET = {
   "unit": "sittings",
   "series": [
    {
-    "name": "Nat. Assembly",
+    "name": "National Assembly",
     "tip": "Regular sittings of the National Assembly, 1956 to 2026.",
     "total": 3970,
     "span": "1956 to 2026",
@@ -108,7 +108,7 @@ window.SHEET = {
     ]
    },
    {
-    "name": "CA legislature",
+    "name": "Constituent Assembly (Legislature)",
     "tip": "The Constituent Assembly sitting as the federal legislature, 1948 to 1957.",
     "total": 252,
     "span": "1948 to 1957",
@@ -196,7 +196,7 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Constituent",
+    "name": "Constituent Assembly",
     "tip": "The Constituent Assembly, 1947 to 1956. Also 20 sittings after 1957 whose first page carries this name, many of them dated 10 to 14 August.",
     "total": 217,
     "span": "1947 to 2025",
@@ -284,7 +284,7 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Joint sitting",
+    "name": "Joint sittings",
     "tip": "Joint sittings of the National Assembly and the Senate.",
     "total": 201,
     "span": "1954 to 2026",
@@ -372,7 +372,7 @@ window.SHEET = {
     ]
    },
    {
-    "name": "NA legislature",
+    "name": "National Assembly (Legislature)",
     "tip": "The National Assembly sitting as a legislature, 1972 to 1975.",
     "total": 157,
     "span": "1972 to 1975",
@@ -460,7 +460,7 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Constitution",
+    "name": "Constitution-making sittings",
     "tip": "Constitution-making sittings of the National Assembly, 1972 to 1976.",
     "total": 33,
     "span": "1972 to 1976",
@@ -548,7 +548,7 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Unreadable",
+    "name": "Body not known",
     "tip": "6 sittings whose first page could not be read, so the body is not known. 12 second copies of a sitting are left out of the chart.",
     "total": 6,
     "span": "1962 to 2014",
@@ -768,55 +768,55 @@ window.SHEET = {
   "rows": [
    [
     "1973-12-06",
-    "national-assembly",
+    "National Assembly",
     "Madam Deputy Speaker",
     "chair",
-    "en",
+    "English",
     "printed",
     "Next question, Ch. Mohammad Iqbal."
    ],
    [
     "1973-03-15",
-    "national-assembly-constitution-making",
+    "National Assembly (constitution-making)",
     "مولانا شاہ احمد نورانی صدیقی",
     "member",
-    "ur",
+    "Urdu",
     "recovered",
     "میں یہ عرض کر رها تها که اگر وه به فرما رهے هیں کہ ایسا ھو جائے گا ۔ اور ان کے وعدے کو میرے خیال میں آپ خود ھی غور فرما لیں کہ کہاں تک ان کے وعدے قابل اعتبار می"
    ],
    [
     "1996-10-16",
-    "national-assembly",
+    "National Assembly",
     "جناب احسن اقبال",
     "member",
-    "ur",
+    "Urdu",
     "contested",
     "جناب پیکر میں آپ کی وساطت سے یہ پوچھنا چاہوں گا کہ جو شکلیات یہاں پہ عوام کو ہیں ان کا جائزہ لینے کے لئے کیا وزیر صاحب اس بات پر آمادہ ہیں کہ وہ ایک انکوائری کم"
    ],
    [
     "1990-06-20",
-    "national-assembly",
+    "National Assembly",
     "Mr. Ihsan-ul-Haque Piracha",
     "member",
-    "en",
+    "English",
     "printed",
     "Sir, I beg to move: \"That a sum not exceeding Rs. 191,232,000 be granted to the Federal Government to meet expenditure during the year ending 30th June, 1991 in"
    ],
    [
     "1948-12-29",
-    "constituent-assembly-legislature",
+    "Constituent Assembly (Legislature)",
     "The Honourable Sardar Abdur Rab Khan Nishtar",
     "member",
-    "en",
+    "English",
     "printed",
     "(a) All the Air Services operating in Pakistan are being utilised for the despatch of air mails wherever they are more advantageous than the surface route. (b)"
    ],
    [
     "1988-03-17",
-    "national-assembly",
+    "National Assembly",
     "مولانا معین الدین لکھوی",
     "member",
-    "ur",
+    "Urdu",
     "printed",
     "پوائنٹ آف آرڈر۔"
    ]

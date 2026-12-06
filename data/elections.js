@@ -7,9 +7,9 @@ window.SHEET = {
  "title": "2024 election results",
  "lead": "<b>4.19 million vote counts</b>",
  "facts": [
-  "<b>Form 48</b> is the official result sheet for one seat, drawn up by its returning officer. It gives <span data-tip=\"One row for each polling station and one column for each candidate, plus the station's valid, invalid, and total votes. It is not the handwritten Form 45 from a single polling station, and it is not the Form 47 summary.\" tabindex=\"0\">each candidate's votes at every polling station</span>",
+  "<b>Form 48</b> is the official result sheet for one seat, drawn up by its returning officer. It gives <span data-tip=\"One row for each polling station and one column for each candidate, plus the station's valid, invalid, and total votes.\" tabindex=\"0\">each candidate's votes at every polling station</span>",
   "Covers <b>853 of 859 seats</b> contested in the general election of <b>8 February 2024</b>. <span data-tip=\"NA-8, PP-178, PP-266, PK-22, PK-91, and PB-21. They match the six seats listed as polled after 8 February.\" tabindex=\"0\">Six seats have no form here</span>",
-  "We have <b>9,099 scanned Form 48 pages</b>, holding <span data-tip=\"A vote cell is one box on the form: the votes of one candidate at one polling station, or that station's valid, invalid, or total votes.\" tabindex=\"0\"><b>4.19 million vote cells</b></span>",
+  "We have <b>9,099 scanned Form 48 pages</b>, holding <span data-tip=\"One box on the form, such as the votes of one candidate at one polling station.\" tabindex=\"0\"><b>4.19 million vote cells</b></span>",
   "Split between the <b>National Assembly</b> (2.01M cells) and <span data-tip=\"Punjab 1.29 million cells (31%), Sindh 456,000 (11%), Khyber Pakhtunkhwa 292,000 (7%), Balochistan 138,000 (3%).\" tabindex=\"0\"><b>four provincial assemblies</b></span> (2.18M)",
   "The numbers were read off the scanned forms by software and checked against <span data-tip=\"At each polling station the candidates' votes should add up to the valid votes, and each candidate's column should add up to the printed total. 96.6% of polling-station rows add up.\" tabindex=\"0\">the form's own arithmetic</span>"
  ],
@@ -23,7 +23,7 @@ window.SHEET = {
     "popout": "img/elections/pp-253_p005-pop.jpg",
     "source": "PP-253 · Punjab",
     "title": "Govt SE College Bahawalpur (Male)-I",
-    "note": "page 5 · votes match the form, station number off by one"
+    "note": "page 5"
    },
    {
     "picture": "img/elections/na-16_p009.jpg",
@@ -31,7 +31,7 @@ window.SHEET = {
     "popout": "img/elections/na-16_p009-pop.jpg",
     "source": "NA-16 · National Assembly",
     "title": "Government Higher Secondary School Dalola (Female)-I",
-    "note": "page 9 · matches the form"
+    "note": "page 9"
    },
    {
     "picture": "img/elections/pp-101_p016.jpg",
@@ -39,7 +39,7 @@ window.SHEET = {
     "popout": "img/elections/pp-101_p016-pop.jpg",
     "source": "PP-101 · Punjab",
     "title": "Government Girls High School, Chak No.240/GB. (Female)-II",
-    "note": "page 16 · matches the form"
+    "note": "page 16"
    },
    {
     "picture": "img/elections/pp-143_p019.jpg",
@@ -47,7 +47,7 @@ window.SHEET = {
     "popout": "img/elections/pp-143_p019-pop.jpg",
     "source": "PP-143 · Punjab",
     "title": "Government Boys High School Mirza Virkan (Combined)-II",
-    "note": "page 19 · a 2 read as 0, where a column shifted"
+    "note": "page 19"
    }
   ]
  },
@@ -91,7 +91,7 @@ window.SHEET = {
   },
   {
    "q": "How accurate are the numbers?",
-   "a": "On a test of 35 pages, 98.8% of cells agreed (15,677 of 15,860). That test was itself made by software, with each page read twice by a separate program, and it has no pages from the Punjab Assembly, which is 31% of all cells."
+   "a": "On a test of 35 pages, 98.8% of cells agreed with a second reading by software (15,677 of 15,860). The test has no pages from the Punjab Assembly, which is 31% of all cells."
   },
   {
    "q": "What does the arithmetic check show?",
@@ -118,22 +118,17 @@ window.SHEET = {
    {
     "name": "polling station",
     "tip": "Polling-station name as read off the form, not corrected",
-    "width": "29%"
+    "width": "36%"
    },
    {
     "name": "form column",
     "tip": "Candidate's name, or Valid, Invalid, Total",
-    "width": "21%"
+    "width": "28%"
    },
    {
     "name": "votes",
     "tip": "The number in this box",
     "width": "8%"
-   },
-   {
-    "name": "readings agree",
-    "tip": "How many readings of the page agreed on this row",
-    "width": "14%"
    },
    {
     "name": "sums add up",
@@ -148,7 +143,6 @@ window.SHEET = {
     "Government Girls Primary School Khewa Bajwa . (Combined)-I",
     "Muhamamd Asif Bajwa",
     1,
-    "null",
     "yes"
    ],
    [
@@ -157,7 +151,6 @@ window.SHEET = {
     "BOYS HIGHER SECONDARY SCHOOL KHUNDA (Male)-II",
     "Malik Muhammad Asim Raza (RTD)",
     1,
-    "consensus3",
     "yes"
    ],
    [
@@ -166,7 +159,6 @@ window.SHEET = {
     "Government Primary School Sultan Khel Combined-II",
     "Total",
     550,
-    "consensus2",
     "yes"
    ],
    [
@@ -175,7 +167,6 @@ window.SHEET = {
     "Government Girls High School Sahowala (Male)-I",
     "Qamar Zaman Cheema",
     27,
-    "REVIEW_ambiguous",
     "yes"
    ],
    [
@@ -184,7 +175,6 @@ window.SHEET = {
     "Grand Total:-",
     "Asfand Yar Jamali",
     132,
-    "base",
     "yes"
    ],
    [
@@ -193,7 +183,6 @@ window.SHEET = {
     "Govt Primary School Nali Batezai (Female)-I",
     "Fazl Ur Rahman",
     111,
-    "single",
     "yes"
    ]
   ],
@@ -209,10 +198,6 @@ window.SHEET = {
    {
     "column": "votes",
     "note": "Blank boxes are stored as 0. 6,544 cells are empty and 4 are negative."
-   },
-   {
-    "column": "readings agree",
-    "note": "Each page was read three times. consensus3: all three readings agree. consensus2: two agree. single: one. 16.8% of rows have no label."
    },
    {
     "column": "sums add up",

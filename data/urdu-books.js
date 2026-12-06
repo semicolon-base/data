@@ -9,9 +9,9 @@ window.SHEET = {
  "facts": [
   "<b>Urdu literary books</b> from <span data-href=\"https://archive.org/details/ibteda\" data-tip=\"The Ibteda Digitization Project shared these books on the Internet Archive. Click to open the collection there.\" tabindex=\"0\">the Ibteda digital library</span>: essays and criticism, fiction, poetry, history, dictionaries, and <span data-tip=\"Essays and criticism 274 books, Ghalib studies 201, fiction and drama 169, history and politics 143, literary magazines 138, dictionaries and reference 120, poetry 115, religion and philosophy 114, Iqbal studies 73, and 8 others.\" tabindex=\"0\">books on Ghalib and Iqbal</span>",
   "Authors include <b>Saadat Hasan Manto</b>, <b>Ismat Chughtai</b>, and Amrita Pritam, with Urdu translations of Hemingway, Turgenev, and Shakespeare",
-  "It also holds <b>138 volumes of literary magazines</b>, led by <span data-tip=\"Nuqoosh 42 volumes and special numbers, Nigar 23, Funoon 14, Afkar 12, Quomi Zuban 12, Auraq 7, and six more titles. They are dated from 1946 to 2005.\" tabindex=\"0\">Nuqoosh, Nigar, and Funoon</span>",
+  "It also holds <b>138 volumes of literary magazines</b>, led by <span data-tip=\"Twelve titles, dated from 1946 to 2005.\" tabindex=\"0\">Nuqoosh, Nigar, and Funoon</span>",
   "We have <b>1,356 Urdu books</b> and magazine volumes in all, <span data-tip=\"The median book has 271 pages.\" tabindex=\"0\">more than 450,000 pages</span>",
-  "Most are in <b>Urdu</b>. <span data-tip=\"The library's records mark 53 as Persian and 28 as English, including Persian classics like the Divan-e-Hafiz. We have not checked the language of each book ourselves.\" tabindex=\"0\">A small number are in Persian or English</span>",
+  "Written predominantly in <b>Urdu</b>. <span data-tip=\"The library's records mark 53 as Persian and 28 as English.\" tabindex=\"0\">A small number are in Persian or English</span>",
   "Spans <b>1821 to 2019</b>, with <span data-tip=\"Of the 868 books with a recorded year, 746 (86%) were published from 1940 to 1999, and 242 of those in the 1960s. 109 were published before 1947.&#10;&#10;Another 487 books have no recorded year.\" tabindex=\"0\">most dated books from the <b>1940s to the 1990s</b></span>"
  ],
  "actions": [],
@@ -22,7 +22,7 @@ window.SHEET = {
   "series": [
    {
     "name": "Essays and criticism",
-    "tip": "Essays, criticism, tazkira (biographical anthologies of poets), prose, letters, sketches, and monographs.&#10;&#10;193 of 274 can be searched as text. 110 have no recorded year and are left out of the line.",
+    "tip": "Essays, criticism, tazkira (biographical anthologies of poets), prose, letters, sketches, and monographs.&#10;&#10;110 have no recorded year and are left out of the line.",
     "total": 274,
     "span": "1874 to 2007",
     "counts": [
@@ -229,7 +229,7 @@ window.SHEET = {
    },
    {
     "name": "Ghalib studies",
-    "tip": "Books filed under Ghalibiyat: Ghalib's letters and poetry, and writing about him. The largest single topic.&#10;&#10;119 of 201 can be searched as text. 90 have no recorded year and are left out of the line.",
+    "tip": "Books filed under Ghalibiyat: Ghalib's letters and poetry, and writing about him. The largest single topic.&#10;&#10;90 have no recorded year and are left out of the line.",
     "total": 201,
     "span": "1821 to 2015",
     "counts": [
@@ -436,7 +436,7 @@ window.SHEET = {
    },
    {
     "name": "Fiction and drama",
-    "tip": "Short stories, novels, drama, dastan, legends, and folklore, including Urdu translations such as Turgenev and Shakespeare.&#10;&#10;147 of 169 can be searched as text. 78 have no recorded year and are left out of the line.",
+    "tip": "Short stories, novels, drama, dastan, legends, and folklore, including Urdu translations such as Turgenev and Shakespeare.&#10;&#10;78 have no recorded year and are left out of the line.",
     "total": 169,
     "span": "1874 to 2000",
     "counts": [
@@ -643,7 +643,7 @@ window.SHEET = {
    },
    {
     "name": "History and politics",
-    "tip": "History, Pakistan, Jinnah, Marxism and Leninism, biography, autobiography, and travel writing.&#10;&#10;135 of 143 can be searched as text. 48 have no recorded year and are left out of the line.",
+    "tip": "History, Pakistan, Jinnah, Marxism and Leninism, biography, autobiography, and travel writing.&#10;&#10;48 have no recorded year and are left out of the line.",
     "total": 143,
     "span": "1872 to 2004",
     "counts": [
@@ -850,7 +850,7 @@ window.SHEET = {
    },
    {
     "name": "Literary magazines",
-    "tip": "Volumes and special numbers of Nuqoosh (42), Nigar (23), Funoon (14), Afkar (12), Quomi Zuban (12), Auraq (7), and six more titles.&#10;&#10;78 of 138 can be searched as text. 11 have no recorded year and are left out of the line.",
+    "tip": "Volumes and special numbers of Nuqoosh (42), Nigar (23), Funoon (14), Afkar (12), Quomi Zuban (12), Auraq (7), and six more titles.&#10;&#10;11 have no recorded year and are left out of the line.",
     "total": 138,
     "span": "1946 to 2005",
     "counts": [
@@ -1057,7 +1057,7 @@ window.SHEET = {
    },
    {
     "name": "Dictionaries and reference",
-    "tip": "Dictionaries, glossaries, catalogues, indexes, and linguistics.&#10;&#10;115 of 120 can be searched as text. 33 have no recorded year and are left out of the line.",
+    "tip": "Dictionaries, glossaries, catalogues, indexes, and linguistics.&#10;&#10;33 have no recorded year and are left out of the line.",
     "total": 120,
     "span": "1828 to 2019",
     "counts": [
@@ -1264,7 +1264,7 @@ window.SHEET = {
    },
    {
     "name": "Poetry",
-    "tip": "Collections of poetry, epics, and prosody.&#10;&#10;89 of 115 can be searched as text. 31 have no recorded year and are left out of the line.",
+    "tip": "Collections of poetry, epics, and prosody.&#10;&#10;31 have no recorded year and are left out of the line.",
     "total": 115,
     "span": "1863 to 1999",
     "counts": [
@@ -1471,7 +1471,7 @@ window.SHEET = {
    },
    {
     "name": "Religion and philosophy",
-    "tip": "Islam, Sufism, philosophy, psychology, and mythology.&#10;&#10;102 of 114 can be searched as text. 50 have no recorded year and are left out of the line.",
+    "tip": "Islam, Sufism, philosophy, psychology, and mythology.&#10;&#10;50 have no recorded year and are left out of the line.",
     "total": 114,
     "span": "1888 to 2000",
     "counts": [
@@ -1678,7 +1678,7 @@ window.SHEET = {
    },
    {
     "name": "Iqbal studies",
-    "tip": "Books filed under Iqbaliyat: Iqbal's work and writing about him.&#10;&#10;66 of 73 can be searched as text. 34 have no recorded year and are left out of the line.",
+    "tip": "Books filed under Iqbaliyat: Iqbal's work and writing about him.&#10;&#10;34 have no recorded year and are left out of the line.",
     "total": 73,
     "span": "1870 to 1994",
     "counts": [
@@ -1885,7 +1885,7 @@ window.SHEET = {
    },
    {
     "name": "Other",
-    "tip": "Facsimiles, a manuscript, music, medicine, and one book with no topic.&#10;&#10;7 of 8 can be searched as text. 2 have no recorded year and are left out of the line.",
+    "tip": "Facsimiles, a manuscript, music, medicine, and one book with no topic.&#10;&#10;2 have no recorded year and are left out of the line.",
     "total": 8,
     "span": "1909 to 1989",
     "counts": [
@@ -2203,9 +2203,10 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "<b>Search misses words</b>: in the books that can be searched, <span data-tip=\"We compared five pages with their text, and most words were misread or joined together. We have not measured this across the collection.\" tabindex=\"0\">many words in older Urdu printing are misread or run together</span>. A search will find fewer uses of a word than there are",
+   "<b>Misread words</b>: <span data-tip=\"On five pages that we compared with their text, most words were misread or joined together.\" tabindex=\"0\">many words in older Urdu printing are misread or run together</span>, so a count of a word comes out lower than the true figure",
+   "<b>Pictures only</b>: about 300 of the 1,356 books are held as pictures of their pages, with no text",
    "<b>Missing years</b>: 487 books, more than a third, have no recorded year and are left out of the chart",
-   "<b>Years as recorded</b>: we take each year from the library's record and have not checked it against the book. Some are the year of a reprint",
+   "<b>Years as recorded</b>: each year is taken from the library's record. Some are the year of a reprint",
    "<b>Few early and recent books</b>: of the books with a year, 91 are from before 1940 and 31 are from 2000 onwards",
    "<b>Rough topics</b>: the library files the books under 68 labels that mix subjects (Poetry, History) with magazine names (Nuqoosh, Nigar). We grouped them into the ten lines of the chart"
   ]
@@ -2225,7 +2226,7 @@ window.SHEET = {
   },
   {
    "q": "Is everything in Urdu?",
-   "a": "Mostly. The library's records mark 53 as Persian and 28 as English, including Persian classics like the Divan-e-Hafiz. We have not checked the language of each book ourselves."
+   "a": "Mostly. The library's records mark 53 as Persian and 28 as English, including Persian classics like the Divan-e-Hafiz."
   },
   {
    "q": "Does this cover all of our Urdu books?",
@@ -2266,7 +2267,7 @@ window.SHEET = {
    },
    {
     "name": "text pages",
-    "tip": "Pages with at least 50 characters of searchable text",
+    "tip": "Pages that have text",
     "width": "11%"
    }
   ],
@@ -2282,7 +2283,7 @@ window.SHEET = {
    [
     "Urdu Nasr Ki Dastaan - 05",
     "A. Hameed",
-    "null",
+    "unknown",
     "Prose",
     37,
     37
@@ -2314,7 +2315,7 @@ window.SHEET = {
    [
     "Farhang-e-Amsaal",
     "Masood Hasan Rizvi Adeeb",
-    "null",
+    "unknown",
     "Glossary",
     215,
     213
@@ -2327,7 +2328,7 @@ window.SHEET = {
    },
    {
     "column": "year",
-    "note": "'null' on the 487 books with no recorded year. Some years are the year of a reprint."
+    "note": "Unknown for the 487 books with no recorded year. Some years are the year of a reprint."
    },
    {
     "column": "topic",
@@ -2338,7 +2339,7 @@ window.SHEET = {
     "note": "0 means the book can be read as page images only."
    }
   ],
-  "fine": "These rows were made for this sheet. Each book's record also holds a description and its Internet Archive identifier."
+  "fine": "Each book's record also holds a description and its Internet Archive identifier."
  },
  "lead": "<b>1,356 books</b>"
 };

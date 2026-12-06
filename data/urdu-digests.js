@@ -4,7 +4,7 @@ window.SHEET = {
  "id": "urdu-digests",
  "kind": "Archive",
  "family": "Magazines and archives",
- "title": "Urdu digests, Pakistan's monthly story magazines",
+ "title": "Urdu digests",
  "lead": "<b>2,139 issues</b>",
  "facts": [
   "<b>Digests</b> are Pakistan's monthly Urdu story magazines",
@@ -727,7 +727,7 @@ window.SHEET = {
   },
   {
    "q": "What is a page here?",
-   "a": "One page of the scanned magazine. An issue is usually 150 to 300 pages. The issues are not divided into stories, so a search returns pages rather than whole stories."
+   "a": "One page of the scanned magazine. An issue is usually 150 to 300 pages. The issues are not divided into stories."
   },
   {
    "q": "Can I read the original pages?",
@@ -783,13 +783,6 @@ window.SHEET = {
     "ڈالا تھا۔ چہرے پر عجیب سی سنجید کی تھی۔ ا مانگ رہا تھا جیسے وہ کسی بہت ہی گہری سوچ میں گم ہوں میرا دل بھی تیزی سے دھڑک رہا تھا۔ نہ اگر پا پانے انکار ک"
    ],
    [
-    "Suspense",
-    "1999-03",
-    156,
-    53,
-    "________________ شیڈو ہر قسم کے ہوں کی کارکردگی کو سمجھتا تھا۔ باروری سر مموں کے اعمال جانا تھا کہ یہ پھٹ پڑنے کے بعد اپنے اطراف صرف مینا کارفٹ تک باہ"
-   ],
-   [
     "Shuaa",
     "2007-01",
     159,
@@ -802,13 +795,6 @@ window.SHEET = {
     273,
     92,
     "اسماقادری ہمارے سماج میں قانون کتابوں میں لكھا ہوا ہے جب اس کی باگ دور با اثر سماج کے روایتی نظام تک پہنچتی ہے تو اس کے معنی ہی بدل کے رہ جاتے ہیں مخت"
-   ],
-   [
-    "Urdu Digest",
-    "2018-01",
-    116,
-    39,
-    "________________ گئی ہوئی تھیں لہذا گھر کے کچھ نہ کچھ کام مجھے کرنے پڑر ہے تھے ۔ صبح ناشتا کیا ، کچھ ضروری کام نبٹائے اور خالہ شباست کی طرف چل پڑا۔ در"
    ]
   ],
   "notes": [
@@ -817,6 +803,6 @@ window.SHEET = {
     "note": "Read off the scanned page by machine and not corrected. Rows of underscores mark a line the software could not read."
    }
   ],
-  "fine": "One row per page. Stories, adverts, and letters are not yet labelled separately."
+  "fine": "One row per page. Stories, adverts, and letters are not labelled separately."
  }
 };

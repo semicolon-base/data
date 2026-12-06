@@ -314,7 +314,7 @@ window.SHEET = {
     ]
    },
    {
-    "name": "Tribune",
+    "name": "Express Tribune",
     "icon": "img/newspaper-articles/ico-tribune.png",
     "total": 494,
     "span": "2010 to 2011",
@@ -394,22 +394,12 @@ window.SHEET = {
     "icon": "img/newspaper-articles/ico-nawaiwaqt.png",
     "source": "Nawa-i-Waqt",
     "title": "ایران دشمن کے سامنے نہیں جھکےگا، ہرگز پیچھے نہیں ہٹیں گے: ایرانی سپریم لیڈر",
-    "note": "3 Jan 2026 · shown without the site's styling"
-   },
-   {
-    "picture": "img/newspaper-articles/express404.jpg",
-    "focus": "50% 48%",
-    "popout": "img/newspaper-articles/express404.jpg",
-    "icon": "img/newspaper-articles/ico-express.png",
-    "source": "Express",
-    "title": "Page not found",
-    "note": "no article at this address · 2.28 million such addresses are left out of the count"
+    "note": "3 Jan 2026"
    }
   ]
  },
  "questions": [
   "Do the <b>Urdu and English</b> websites cover different stories on the same day?",
-  "Which stories ran on <b>every website</b>, and which appeared on only one?",
   "How much of the news carries a <b>reporter's name</b>, and how much is credited to a news desk?",
   "Which <b>cities and provinces</b> does the news come from, and which are rarely heard from?",
   "Which <b>minorities</b> get covered, and has that changed over the years?"
@@ -422,7 +412,7 @@ window.SHEET = {
    "<b>Express Tribune</b>: only 494 articles, all from 2010 and 2011",
    "<b>Jang</b>: few articles before 2016, and its text sometimes carries stray bits of the web page around the story",
    "<b>BBC Urdu</b>: roughly 40,000 of its entries are topic pages and live blogs rather than single articles",
-   "<b>Leftovers in the text</b>: share prompts, embedded captions and footer lines such as \"Published in Dawn\" are still in the article text",
+   "<b>Leftovers in the text</b>: share prompts, embedded captions and footer lines such as \"Published in Dawn\" remain in the article text",
    "<b>No sections</b>: nothing marks an article as politics, sport or opinion"
   ]
  },

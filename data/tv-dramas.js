@@ -7,9 +7,9 @@ window.SHEET = {
  "title": "Pakistani TV dramas",
  "lead": "<b>24,942 episodes</b>",
  "facts": [
-  "<b>Dramas</b> are Pakistan's television serials: stories told over <span data-tip=\"Half of the dramas here have 27 episodes or fewer. The longest, Dil-e-Barbad, has 263.\" tabindex=\"0\">a few dozen episodes</span> of about 37 minutes each",
-  "Most are stories of marriage and family: <span data-tip=\"We have not sorted the dramas into genres yet. A first labelling of every five-minute scene found a quarrel between husband and wife in 31% of 186,440 scenes, family honour in 18%, and deceit or scheming in 16%. A comic tone is in 4%.\" tabindex=\"0\">a quarrel between husband and wife is in three of every ten scenes</span>",
-  "The dialogue is in <b>Urdu</b>, with <span data-tip=\"The word &quot;please&quot; is said in 78% of episodes and &quot;sorry&quot; in 51%. English words are written in Urdu script, like the rest of the dialogue.\" tabindex=\"0\">English words mixed in</span>",
+  "<b>Dramas</b> are Pakistan's television serials: stories told over <span data-tip=\"The longest drama here, Dil-e-Barbad, has 263 episodes.\" tabindex=\"0\">a few dozen episodes</span> of about 37 minutes each",
+  "Most are stories of marriage and family: <span data-tip=\"A labelling of every five-minute scene found a quarrel between husband and wife in 31% of 186,440 scenes, family honour in 18%, and deceit or scheming in 16%. A comic tone is in 4%.\" tabindex=\"0\">a quarrel between husband and wife is in three of every ten scenes</span>",
+  "The speech is predominantly in <b>Urdu</b>, with <span data-tip=\"The word &quot;please&quot; is said in 78% of episodes and &quot;sorry&quot; in 51%.\" tabindex=\"0\">English words mixed in</span>",
   "Spans <b>1965 to 2026</b> by year of broadcast, with <span data-tip=\"The earliest drama is Alif Noon, first shown on PTV in 1965. The latest episode is dated 5 October 2026. 21,685 of the 24,942 episodes are from 2015 or later, and 1,821 are from before 2010.\" tabindex=\"0\">most episodes from 2015 onward</span>",
   "We have <b>24,942 drama episodes</b> (14,100 hours) from 715 dramas, shown on <span data-tip=\"HUM TV: 9,603 episodes of 253 dramas.&#10;ARY Digital: 9,329 episodes of 208 dramas.&#10;PTV: 3,608 episodes of 201 dramas.&#10;Green Entertainment: 1,234 episodes of 25 dramas.&#10;Har Pal Geo: 1,143 episodes of 27 dramas.&#10;ISPR: 25 episodes of one drama, Ehd-e-Wafa.\" tabindex=\"0\"><b>six channels</b></span>"
  ],
@@ -504,7 +504,7 @@ window.SHEET = {
   },
   {
    "q": "Which <b>tropes</b> come up most often?",
-   "a": "We do not have a finished list of tropes. We have a first labelling of the themes and plot events in every five-minute scene, 186,440 scenes in all. A quarrel between husband and wife is in 31% of scenes, family honour in 18%, deceit or scheming in 16%, romance in 9%, and class or wealth in 8%. Someone threatens divorce in 474 of the 715 dramas, and a divorce is pronounced in 303. A marriage proposal comes in 662 dramas, a hospital scene in 667, and a kidnapping in 232. The labels were made by software and nobody has checked them by hand.",
+   "a": "Our data labels the themes and plot events in every five-minute scene, 186,440 scenes in all. A quarrel between husband and wife is in 31% of scenes, family honour in 18%, deceit or scheming in 16%, romance in 9%, and class or wealth in 8%. Someone threatens divorce in 474 of the 715 dramas, and a divorce is pronounced in 303. A marriage proposal comes in 662 dramas, a hospital scene in 667, and a kidnapping in 232. The labels were made by software, so the counts are rough.",
    "explore": {
     "href": "explore-dramas.html",
     "label": "Explore more"
@@ -517,14 +517,6 @@ window.SHEET = {
     "href": "explore-dramas.html?q=%D8%B3%D9%88%D8%B1%DB%8C%D8%8C%20%D9%B9%DB%8C%D9%86%D8%B4%D9%86",
     "label": "Explore more"
    }
-  },
-  {
-   "q": "When does the <b>letter</b> (خط) give way to the <b>mobile phone</b> (موبائل)?",
-   "a": "In episodes first shown before 2000, a letter is mentioned in 20% (264 of 1,291) and a telephone (ٹیلی فون) in 30% (391). In episodes from 2020 to 2026, the letter is down to 3% (348 of 13,849) and the word telephone to 1% (150). The mobile is mentioned in 13% of episodes, both from 2010 to 2019 (1,163 of 8,888) and from 2020 to 2026 (1,809 of 13,849).",
-   "explore": {
-    "href": "explore-dramas.html?q=%D8%AE%D8%B7%D8%8C%20%D9%85%D9%88%D8%A8%D8%A7%D8%A6%D9%84",
-    "label": "Explore more"
-   }
   }
  ],
  "gaps": {
@@ -533,7 +525,7 @@ window.SHEET = {
    "<b>Text made by software</b>: the dialogue was written down from the sound by software. <span data-tip=\"For example, &quot;coaching classes&quot; comes out as کوچن کلاسز. A word that is spelt wrongly is missed by a search, so the real count of a word may be higher than the one we give.\" tabindex=\"0\">Names and English words are often misspelt</span>",
    "<b>No speakers</b>: a line of dialogue does not say which character is speaking",
    "<b>No genres</b>: the dramas are not sorted into genres such as comedy, romance, or thriller",
-   "<b>Themes are a first pass</b>: the themes and plot events of each scene were labelled by <span data-tip=\"Two language models each read every five-minute scene. On most labels they agree only moderately, so the counts are rough.\" tabindex=\"0\">two language models</span>, and we count a label only where both agree. Nobody has checked the labels by hand",
+   "<b>Themes are rough</b>: the themes and plot events of each scene were labelled by <span data-tip=\"Two language models each read every five-minute scene. On most labels they agree only moderately, so the counts are rough.\" tabindex=\"0\">two language models</span>, and we count a label only where both agree",
    "<b>Few old dramas</b>: 1,821 episodes are from before 2010, and 1,770 of them are PTV. A change over time can therefore be a difference between PTV and the private channels",
    "<b>PTV copies and dates</b>: <span data-tip=\"These are old PTV dramas that other accounts posted, 87 dramas in all. The largest group, 163 episodes, is from an account called Sadaf Digital.\" tabindex=\"0\">1,228 of the 3,608 PTV episodes</span> come from YouTube accounts other than PTV's own. 384 PTV episodes have no known broadcast year, and for <span data-tip=\"29 PTV dramas, all dated 2021 or later.\" tabindex=\"0\">another 1,023</span> we use the year they reached YouTube",
    "<b>Missing episodes</b>: 209 episodes on our list have no text, 112 of them PTV, and 3 more came out empty"
@@ -562,7 +554,7 @@ window.SHEET = {
   },
   {
    "q": "What is a trope?",
-   "a": "A story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. We have not built a list of tropes yet. As a first step, every five-minute scene has been labelled with themes (46 of them, such as family honour or revenge) and plot events (32 of them, such as a proposal, a death, or an arrest)."
+   "a": "A story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. In our data every five-minute scene is labelled with themes (46 of them, such as family honour or revenge) and plot events (32 of them, such as a proposal, a death, or an arrest)."
   },
   {
    "q": "How is an episode dated?",

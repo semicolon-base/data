@@ -341,7 +341,7 @@ async function reader(id){
  if(p.error){$('#page').innerHTML='<p class="msg">Couldn\'t load this page.</p>';return}
  RD=p;$('#rd-t').textContent=p.name;$('#rd-s').textContent=`${MON[p.month-1]} ${p.year}`;
  $('#scan').classList.remove('z');$('#scan').innerHTML=`<img src="${API}scan?id=${p.id}" alt="Scanned page of ${esc(p.name)}, ${MON[p.month-1]} ${p.year}">`;
- const im=$('#scan img');im.onclick=()=>$('#scan').classList.toggle('z');im.onerror=()=>{$('#scan').innerHTML='<div class="none">The scan of this page could not be loaded.</div>'};
+ const im=$('#scan img');im.onclick=()=>$('#scan').classList.toggle('z');im.onerror=()=>{$('#scan').innerHTML='<div class="none">No scan is shown for this page.</div>'};
  $('#rd-f').textContent=`Scan page ${p.page} of ${N(p.of)}. Page numbers count the pages of the scan and can differ from the printed number.`;
  const ps=S.T&&S.T.q?S.T.q:[];let n=0;
  const mark=l=>{let h=esc(l);ps.forEach(q=>{const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(e)h=h.replace(new RegExp(e,'gi'),m=>{n++;return '<mark>'+m+'</mark>'})});return h};

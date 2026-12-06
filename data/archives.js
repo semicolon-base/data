@@ -302,7 +302,7 @@ window.SHEET = {
  "qa": [
   {
    "q": "Where do these copies come from?",
-   "a": "From printed issues gathered door to door from people who had kept them, and from the Bacha Khan Markaz in Peshawar. A collaborator photographed every page. We know of no library that holds a full run."
+   "a": "From printed issues gathered door to door, and from the <a href=\"https://www.anp.org.pk/contact\" target=\"_blank\" rel=\"noopener\">Bacha Khan Markaz</a>, the Awami National Party's office in Peshawar. A collaborator photographed every page."
   },
   {
    "q": "What is a page, and what is an article?",

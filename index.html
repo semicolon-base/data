@@ -218,7 +218,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lal);outline-offset
  .cols,.rec{grid-template-columns:minmax(0,1fr);gap:0}
  .cols>.blk+.blk,.rec>.blk+.blk,.rec>.blk:nth-child(2){border-left:0;padding-left:0;margin-left:0;border-top:1px solid var(--hair);padding-top:20px;margin-top:24px}
  .house{grid-template-columns:minmax(0,1fr);gap:18px}
- .floor{max-width:220px}
+ .floor{max-width:220px;margin-left:auto;margin-right:auto}
  .shelf{grid-template-columns:minmax(0,1fr)}
  .books{padding:0;justify-content:center}
  .shelf .leaf{display:none}
@@ -414,7 +414,7 @@ window.__questions=(()=>{
   const pages=[...pics('textbooks'),...pics('textbooks','previous')].filter(x=>!/\/covers\//.test(x.picture));
   const pg=pick(pages,x=>/wood/.test(x.picture));
   const leaf=pg?`<a class="leaf" href="${link('textbooks')}"><span class="pg"><img src="../${esc(pg.picture)}" style="object-position:${esc(pg.focus||'50% 20%')}" alt=""></span><span class="lb"><b dir="auto">${esc(pg.title)}</b><br>${esc(String(pg.note||'').split(' · ').slice(0,2).join(', '))}</span></a>`:'';
-  return `<div class="blk">${head('textbooks',g1('textbooks',/from ([\d,]+ school textbooks)/))}<div class="shelf"${leaf?'':' style="grid-template-columns:1fr"'}><div class="books">${books}</div>${leaf}</div></div>`}):'';
+  return `<div class="blk">${head('textbooks',g1('textbooks',/Spans (\d{4} to \d{4})/))}<div class="shelf"${leaf?'':' style="grid-template-columns:1fr"'}><div class="books">${books}</div>${leaf}</div></div>`}):'';
 
  /* DRAMA: one still episode with its own transcribed line on it ------------- */
  const drama=has('tv-dramas')?safe('drama',()=>{

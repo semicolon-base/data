@@ -257,8 +257,11 @@ function render(S){
  const C=S.coverage||{series:[],label:''};C.series=C.series||[];const MO=!!C.firstMonth,N=C.series.length?C.series[0].counts.length:1;$('#cov-l').textContent=C.label;
  const Y0=MO?+C.firstMonth.slice(0,4):C.firstYear,M0=MO?+C.firstMonth.slice(5,7)-1:0,MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const binName=i=>MO?MN[(M0+i)%12]+' '+(Y0+Math.floor((M0+i)/12)):String(Y0+i);
- let h='';C.series.forEach((s,k)=>{const m=Math.max(...s.counts)||1;let d='';s.counts.forEach((n,i)=>{d+=(i?'L':'M')+(100*(i+.5)/N).toFixed(2)+' '+(24-22*n/m).toFixed(2)});
-  h+=`<span>${s.icon?`<img src="${s.icon}" alt="">`:''}</span><span class="nm"${s.tip?` data-tip="${s.tip}" tabindex="0"`:''}>${s.name}</span><span class="n">${s.total.toLocaleString()}</span><span class="ys">${s.span}</span><div class="trk" data-k="${k}"><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path class="a" d="${d}L${(100*(N-.5)/N).toFixed(2)} 25L${(100*.5/N).toFixed(2)} 25Z"/><path class="l" d="${d}"/></svg><i class="cur"></i><i class="dot"></i></div>`});
+ let h='';C.series.forEach((s,k)=>{const m=Math.max(...s.counts)||1;let d='';
+  // coverage.trim: draw each line only over the years that series covers, not along the floor before it starts or after it ends
+  let i0=0,i1=N-1;if(C.trim){const nz=s.counts.map((n,i)=>n?i:-1).filter(i=>i>=0);if(nz.length){i0=nz[0];i1=nz[nz.length-1]}}
+  s.counts.forEach((n,i)=>{if(i<i0||i>i1)return;d+=(i>i0?'L':'M')+(100*(i+.5)/N).toFixed(2)+' '+(24-22*n/m).toFixed(2)});
+  h+=`<span>${s.icon?`<img src="${s.icon}" alt="">`:''}</span><span class="nm"${s.tip?` data-tip="${s.tip}" tabindex="0"`:''}>${s.name}</span><span class="n">${s.total.toLocaleString()}</span><span class="ys">${s.span}</span><div class="trk" data-k="${k}"><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path class="a" d="${d}L${(100*(i1+.5)/N).toFixed(2)} 25L${(100*(i0+.5)/N).toFixed(2)} 25Z"/><path class="l" d="${d}"/></svg><i class="cur"></i><i class="dot"></i></div>`});
  const ticks=[];if(MO){for(let i=0;i<N;i++)if((M0+i)%12===0||(N<=14&&(M0+i)%3===0)||(N>14&&N<=40&&(M0+i)%12===6))ticks.push([i,(M0+i)%12===0?String(Y0+Math.floor((M0+i)/12)):MN[(M0+i)%12]])}
  else{const st=[1,2,5,10,20,25,50].find(x=>N/x<=9)||100;for(let y=Math.ceil(Y0/st)*st;y<Y0+N;y+=st)ticks.push([y-Y0,String(y)])}
  h+='<span class="e"></span><span class="e"></span><span class="e"></span><span class="e"></span><div class="ax">'+ticks.map(t=>`<span style="left:${(100*(t[0]+.5)/N).toFixed(2)}%">${t[1]}</span>`).join('')+'</div>';$('#yr').innerHTML=h;

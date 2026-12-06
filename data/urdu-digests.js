@@ -615,7 +615,8 @@ window.SHEET = {
      0
     ]
    }
-  ]
+  ],
+  "trim": true
  },
  "samples": {
   "label": "Nine covers, 1973 to 2010",
@@ -719,7 +720,7 @@ window.SHEET = {
   },
   {
    "q": "Where do these copies come from?",
-   "a": "They are scans that readers made and shared online. We gathered what we could find and sorted it by title and month."
+   "a": "They are scans that readers made and shared online. We gathered what we could find."
   },
   {
    "q": "Is every issue of each digest here?",

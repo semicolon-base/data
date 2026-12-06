@@ -358,6 +358,7 @@ const note=(x,i)=>String((x&&x.note)||'').split(' · ')[i||0]||'';
 const yearOf=s=>(String(s||'').match(/\d{4}/)||[''])[0];
 const span=id=>g1(id,/Spans (\d{4} to \d{4}|[A-Z][a-z]+ \d{4} to [A-Z][a-z]+ \d{4}|\d+ [A-Z][a-z]+ to \d+ [A-Z][a-z]+ \d{4})/);
 function nameHTML(id){const w=String(by[id].short).split(' ');const last=w.pop();return `${esc(w.join(' '))} <span style="white-space:nowrap">${esc(last)}${ARROW}</span>`}
+const headOf=(id,n,u,extra)=>`<a class="hd" href="${link(id)}"><span class="nm">${nameHTML(id)}</span><span class="ct"><b>${esc(n)}</b> ${esc(u)}${extra?', '+esc(extra):''}</span></a>`;
 function head(id,extra){const l=lead(id);return `<a class="hd" href="${link(id)}"><span class="nm">${nameHTML(id)}</span>${l.n?`<span class="ct"><b>${esc(l.n)}</b> ${esc(l.u)}${extra?', '+esc(extra):''}</span>`:''}</a>`}
 const series=id=>{const c=S_(id)&&S_(id).coverage;return c&&Array.isArray(c.series)?c.series.filter(s=>s&&Array.isArray(s.counts)).map(s=>({name:s.name,icon:s.icon,total:s.counts.reduce((a,b)=>a+(b||0),0)})):[]};
 const rows=id=>{const t=S_(id)&&S_(id).table;return t&&Array.isArray(t.rows)?t.rows.filter(Array.isArray):[]};
@@ -489,13 +490,13 @@ window.__questions=(()=>{
   let ar=want.map(k=>all.find(x=>x.picture.includes('/show/'+k))).filter(Boolean);
   if(ar.length<4)ar=[...ar,...all.filter(x=>!ar.includes(x))].slice(0,4);if(!ar.length)return '';
   const lab=x=>(x.title&&/\d{4}/.test(x.title)?x.title:note(x))||yearOf(x.picture);
-  return `<div class="blk">${head('archives',g1('archives',/across ([\d,]+ issues)/))}${row4('mags',ar,x=>`<a class="it mag" href="${link('archives')}" title="Pakhtoon, ${esc(lab(x))}"><span class="pg"><img src="../${esc(x.picture)}" alt="Pakhtoon, ${esc(lab(x))}"></span><span class="lb"><b>${esc(yearOf(lab(x)))}</b><br>${esc(String(lab(x)).replace(/\s*\d{4}$/,''))}</span></a>`)}</div>`}):'';
+  return `<div class="blk">${headOf('archives',g1('archives',/across ([\d,]+) issues/),'issues',g1('archives',/Spans (\d{4} to \d{4})/))}${row4('mags',ar,x=>`<a class="it mag" href="${link('archives')}" title="Pakhtoon, ${esc(lab(x))}"><span class="pg"><img src="../${esc(x.picture)}" alt="Pakhtoon, ${esc(lab(x))}"></span><span class="lb"><b>Pakhtoon</b><br>${esc(lab(x))}</span></a>`)}</div>`}):'';
  const urdu=has('urdu-books')?safe('urdu books',()=>{
-  const ub=pics('urdu-books').slice(0,4);if(!ub.length)return '';
-  return `<div class="blk">${head('urdu-books',g1('urdu-books',/spanning (\d{4} to \d{4})/))}${row4('opened',ub,x=>`<a class="it ob" href="${link('urdu-books')}" title="${esc(x.title)}"><span class="pg"><img src="../${esc(x.picture)}" style="object-position:${esc(x.focus||'50% 10%')}" alt="${esc(x.title)}"></span><span class="lb"><b>${esc(yearOf(x.note))}</b><br>${esc(String(x.note||'').split(' · ')[1]||'')}</span></a>`)}</div>`}):'';
+  const ub=pics('urdu-books').filter(x=>/\d{4}/.test(x.note||'')).slice(0,4);if(!ub.length)return '';
+  return `<div class="blk">${head('urdu-books',g1('urdu-books',/Spans (\d{4} to \d{4})/))}${row4('opened',ub,x=>`<a class="it ob" href="${link('urdu-books')}" title="${esc(x.title)}"><span class="pg"><img src="../${esc(x.picture)}" style="object-position:${esc(x.focus||'50% 10%')}" alt="${esc(x.title)}"></span><span class="lb"><b>${esc(x.title)}</b><br>${esc(yearOf(x.note))}</span></a>`)}</div>`}):'';
  const chug=has('urdu-digests')?safe('digests',()=>{
   const cv=pics('urdu-digests').filter(x=>/\/covers\//.test(x.picture));const use=(cv.length?cv:pics('urdu-digests')).slice(0,4);if(!use.length)return '';
-  return `<div class="blk">${head('urdu-digests',g1('urdu-digests',/Spans (\d{4} to \d{4})/))}${row4('stand',use,x=>`<a class="it book" href="${link('urdu-digests')}" title="${esc(x.note||x.title)}"><span class="cv"><img src="../${esc(x.picture)}" alt="${esc(x.title)}"></span><span class="lb">${esc(String(x.note||'').split(' · ')[0].replace(/^item .*/,''))}</span></a>`)}</div>`}):'';
+  return `<div class="blk">${head('urdu-digests',g1('urdu-digests',/Spans (\d{4} to \d{4})/))}${row4('stand',use,x=>`<a class="it book" href="${link('urdu-digests')}" title="${esc(x.note||x.title)}"><span class="cv"><img src="../${esc(x.picture)}" alt="${esc(x.title)}"></span><span class="lb"><b>${esc(x.title)}</b><br>${esc(String(x.note||'').split(' · ')[0].replace(/^item .*/,''))}</span></a>`)}</div>`}):'';
  const libParts=[pakh,urdu,chug].filter(Boolean);
  const library=libParts.length?`<div class="cols" style="--n:${libParts.length}">${libParts.join('')}</div>`:'';
 

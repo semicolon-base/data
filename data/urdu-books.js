@@ -2203,7 +2203,6 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "<b>Page images only</b>: <span data-tip=\"By topic: Ghalib studies 82 of 201, essays and criticism 81 of 274, literary magazines 60 of 138, poetry 26 of 115, fiction and drama 22 of 169, religion and philosophy 12 of 114, history and politics 8 of 143, Iqbal studies 7 of 73, dictionaries and reference 5 of 120.\" tabindex=\"0\">304 books cannot be searched by word</span>, among them 82 of the 201 Ghalib studies and 60 of the 138 magazine volumes",
    "<b>Search misses words</b>: in the books that can be searched, <span data-tip=\"We compared five pages with their text, and most words were misread or joined together. We have not measured this across the collection.\" tabindex=\"0\">many words in older Urdu printing are misread or run together</span>. A search will find fewer uses of a word than there are",
    "<b>Missing years</b>: 487 books, more than a third, have no recorded year and are left out of the chart",
    "<b>Years as recorded</b>: we take each year from the library's record and have not checked it against the book. Some are the year of a reprint",
@@ -2224,10 +2223,6 @@ window.SHEET = {
   {
    "q": "Which literary magazines are here?",
    "a": "138 volumes and special numbers, dated from 1946 to 2005: Nuqoosh (42), Nigar (23), Funoon (14), Afkar (12), Quomi Zuban (12), Auraq (7), and six more titles."
-  },
-  {
-   "q": "Can I search inside the books?",
-   "a": "In about three in four of them. 1,051 books can be searched by word, and the other 304 can be read as page images only. Nearly all the dictionaries (115 of 120) and history books (135 of 143) can be searched. Ghalib studies (119 of 201) and literary magazines (78 of 138) are the least covered."
   },
   {
    "q": "Is everything in Urdu?",

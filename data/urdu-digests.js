@@ -689,10 +689,6 @@ window.SHEET = {
    "a": "It is rare before 1996, when one issue in ten uses the word. From 2002 on, every issue we hold does, and by the 2020s it appears about once every six pages."
   },
   {
-   "q": "Do suspense digests and women's digests talk about the <b>police</b> (پولیس) differently?",
-   "a": "The clearest difference is how often they mention them. Suspense and crime digests use the word about 495 times per 1,000 pages. Women's digests use it about 48 times per 1,000 pages, a tenth as often."
-  },
-  {
    "q": "How often does <b>dowry</b> (جہیز) come up?",
    "a": "In four issues out of five (1,716 of 2,139), and more in women's digests (86% of issues) than in suspense digests (66%). It is used half as often per page as it was before 1996."
   }

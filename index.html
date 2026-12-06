@@ -474,11 +474,11 @@ window.__questions=(()=>{
   if(!py.length){const c=S_('law').coverage;if(c&&c.firstYear)py=[0,1,2,3,4,5,6].map(i=>String(c.firstYear+i*12))}
   while(py.length<7)py.push('');while(sy.length<2)sy.push('');
   const vol=(ser,y,i)=>`<span class="vol" style="--h:${[132,132,130,132,131,132,130][i%7]}px" title="${ser}${y?' '+y:''}"><span class="lab">${ser}</span>${y?`<span class="vy">${y}</span>`:''}</span>`;
-  // four reported cases from four of the journals, overlaid like the front pages
-  const reps=[['img/law/2008-scmr-1538.jpg','2008 SCMR 1538'],['img/law/pld-1965-sc-505.jpg','PLD 1965 Supreme Court 505'],['img/law/2013-ptd-1548.jpg','2013 PTD 1548'],['img/law/2010-plc-31.jpg','2010 PLC 31']];
-  return `<div class="blk">${head('law',span('law'))}${fanOf(reps,link('law'))}
-   <a class="fcap lb" href="${link('law')}"><b>Reported cases</b> from four of the seven law journals</a>
-   <div class="split"><span class="lb"><b>PLD</b> ${esc(pld)} cases</span><span class="lb"><b>SCMR</b> ${esc(scmr)} cases</span></div></div>`}):'';
+  // one reported case, set as the journals print it: the same kind of picture as the debates page beside it
+  return `<div class="blk">${head('law',span('law'))}<div class="house">
+   <div><a class="floor" href="${link('law')}" aria-label="Open the law reports"><img class="on" src="../img/law/pld-1965-sc-505.jpg" style="object-position:50% 0" alt="A reported case as printed"></a>
+   <a class="ptitle lb" href="${link('law')}"><b>PLD 1965 Supreme Court 505</b>, an appeal over an arbitration award</a></div>
+   <div class="aside"><span class="lb" style="display:block;margin-bottom:8px"><b>Seven law journals</b></span><span class="lb" style="display:block"><b>PLD</b> ${esc(pld)} cases</span><span class="lb" style="display:block"><b>SCMR</b> ${esc(scmr)} cases</span></div></div></div>`}):'';
  const recParts=[parl,elec,law].filter(Boolean);
  const record=recParts.length?`<div class="rec">${recParts.join('')}</div>`:'';
 

@@ -110,7 +110,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lal);outline-offset
 .ep{display:block;text-decoration:none}
 .ep .scr{display:block;border-radius:8px;overflow:hidden;background:#141412}
 .ep .pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
-.ep .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.34)}
+.ep .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ep .sub{display:block;padding:8px 12px 10px;text-align:center;font:500 15px/1.6 var(--tt);color:#fff}
 .ep:hover .scr{box-shadow:0 8px 20px rgba(43,42,39,.18)}
 .drow .lb{display:block}
@@ -418,7 +418,8 @@ window.__questions=(()=>{
 
  /* DRAMA: one still episode with its own transcribed line on it ------------- */
  const drama=has('tv-dramas')?safe('drama',()=>{
-  const e=pick(pics('tv-dramas'),x=>x.excerpt);
+  // the home picture is chosen by hand: Kabhi Main Kabhi Tum, ARY Digital, episode 1
+  const e={picture:'img/tv-dramas/kabhi-main-kabhi-tum.jpg',title:'Kabhi Main Kabhi Tum, episode 1',source:'ARY Digital',note:'2 Jul 2024'};
   const line=e&&e.excerpt?String(e.excerpt).split(' / ')[0]:'';
   const chs=series('tv-dramas').map(s=>s.name);
   const ep=e?`<a class="ep" href="${link('tv-dramas')}"><span class="scr"><span class="pic"><img src="../${esc(e.picture)}" alt="${esc(e.title)}"></span></span></a>`:'';

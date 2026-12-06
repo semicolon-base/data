@@ -1134,7 +1134,7 @@ window.SHEET = {
    "<b>Years, grades, and subjects</b> come from catalogue entries, not from the books' title pages. <span data-tip=\"Those 578 books have 26,718 pages. The two dates before 1900 are doubtful. Subject names include misspellings such as Islamyait and Chemisrty.\" tabindex=\"0\">578 books have no year</span>, and subjects are spelt 164 different ways",
    "<b>Machine-read text</b>: the text was read off the scanned pages by software. <span data-tip=\"A page that was scanned in mirror image comes out as nonsense, for example.\" tabindex=\"0\">Older Urdu editions, mathematics, and tables come out roughest</span>, and running headers and page numbers stay in the text",
    "<b>Empty pages</b>: 1,204 pages have no text and 9,521 have fewer than 50 characters. Some are blank leaves or pictures, and some are pages the software could not read. Eight books could not be read at all",
-   "<b>Repeated books</b>: <span data-tip=\"The second reading adds 16,935 pages, and 1,058 of them are empty.\" tabindex=\"0\">102 books are in the table twice</span>, read by two different programs. The page count on this sheet uses each book once",
+   "<b>Repeated books</b>: <span data-tip=\"The second reading adds 16,935 pages, and 1,058 of them are empty.\" tabindex=\"0\">102 books are in our data twice</span>, read by two different programs. The page count on this sheet uses each book once",
    "<b>Indian and Bangladeshi books</b>: <span data-tip=\"The Indian chapters are parts of books, and each chapter is counted as one textbook here. For 369 of these files the text is kept as one piece, not page by page.\" tabindex=\"0\">396 chapters and 15 books</span> are held for comparison. None has a year"
   ]
  },

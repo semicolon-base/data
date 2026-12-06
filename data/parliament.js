@@ -677,7 +677,7 @@ window.SHEET = {
  "questions": [
   {
    "q": "Does the <b>Speaker</b> do more of the talking now than in the 1940s?",
-   "a": "Our table says so, but at least part of the rise is an error. The Chair has 23% of speech turns in the 1940s and 62% in the 2020s. Where a printed name is missed, the words are added to the turn before, and that turn is most often the Speaker's."
+   "a": "Our data shows so, but at least part of the rise is an error. The Chair has 23% of speech turns in the 1940s and 62% in the 2020s. Where a printed name is missed, the words are added to the turn before, and that turn is most often the Speaker's."
   },
   "When did members move from <b>English</b> to <b>Urdu</b>, and did ministers move later than other members?",
   "What do <b>joint sittings</b> of the two houses debate that ordinary sittings do not?",
@@ -711,7 +711,7 @@ window.SHEET = {
   },
   {
    "q": "Does this cover every sitting since 1947?",
-   "a": "We cannot be sure. The website listed 4,859 reports and we hold 4,848 of them. 166 pages from 4 sittings, including part of the 1998 debate on the Fifteenth Amendment, are not in the table."
+   "a": "We cannot be sure. The website listed 4,859 reports and we hold 4,848 of them. 166 pages from 4 sittings, including part of the 1998 debate on the Fifteenth Amendment, are not in our data."
   },
   {
    "q": "What else is in the record besides speeches?",

@@ -79,7 +79,7 @@ window.SHEET = {
  "qa": [
   {
    "q": "What is Form 48?",
-   "a": "The consolidated tally of the count for one constituency, issued by its returning officer. Every polling station in the seat is a row and every candidate is a column, with the valid, invalid, and total votes for each station. Form 45 is the handwritten slip from a single polling station, and Form 47 is a summary. Neither is here."
+   "a": "The consolidated tally of the count for one constituency, issued by its returning officer. Every polling station in the seat is a row and every candidate is a column, with the valid, invalid, and total votes for each station. Form 45 is the handwritten count from a single polling station, and Form 47 is a summary. The vote counts here are read from Form 48."
   },
   {
    "q": "Where do the forms come from?",

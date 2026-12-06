@@ -421,7 +421,7 @@ window.__questions=(()=>{
   const e=pick(pics('tv-dramas'),x=>x.excerpt);
   const line=e&&e.excerpt?String(e.excerpt).split(' / ')[0]:'';
   const chs=series('tv-dramas').map(s=>s.name);
-  const ep=e?`<a class="ep" href="${link('tv-dramas')}"><span class="scr"><span class="pic"><img src="../${esc(e.picture)}" alt="${esc(e.title)}"></span>${line?`<span class="sub" dir="rtl">${esc(line)}</span>`:''}</span></a>`:'';
+  const ep=e?`<a class="ep" href="${link('tv-dramas')}"><span class="scr"><span class="pic"><img src="../${esc(e.picture)}" alt="${esc(e.title)}"></span></span></a>`:'';
   const cap=e?`<span class="lb"><b>${esc(e.source)}</b>, ${esc(note(e))}</span>`:'';
   const row=chs.length?`<span class="lb"><b>${chs.length}</b> YouTube channels:<br>${esc(chs.join(', '))}</span>`:'';
   return `<div class="blk">${head('tv-dramas',g1('tv-dramas',/from (\d+ dramas)/))}<div class="drow">${ep}<div>${cap}${row}</div></div></div>`}):'';

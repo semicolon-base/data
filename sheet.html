@@ -73,12 +73,12 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .todo li:before{content:counter(i);position:absolute;left:0;top:7px;width:17px;height:17px;border-radius:2px;background:#7E211C;color:#FDF8EF;font:700 11px/17px var(--lbl);text-align:center}
 
 .yr{display:grid;grid-template-columns:20px fit-content(190px) auto auto 1fr;column-gap:8px;align-items:center;font-size:12.5px}
-.yr>*{height:28px;display:flex;align-items:center;border-top:1px solid var(--hair)}
+.yr>*{height:var(--rh,28px);display:flex;align-items:center;border-top:1px solid var(--hair)}
 .yr img{width:16px;height:16px;border-radius:2px}
 .yr .nm{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yr .n{justify-content:flex-end;font:700 13.5px var(--lbl);font-variant-numeric:tabular-nums}
 .yr .ys{color:var(--faint);font:400 12px var(--lbl);white-space:nowrap}
-.yr .trk{position:relative;width:100%;cursor:crosshair}.yr svg{width:100%;height:26px;display:block;overflow:visible}
+.yr .trk{position:relative;width:100%;cursor:crosshair}.yr svg{width:100%;height:calc(var(--rh,28px) - 2px);display:block;overflow:visible}
 .yr path.l{fill:none;stroke:var(--line,var(--lal));stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}.yr path.a{fill:var(--line,var(--lal));opacity:.12;stroke:none}
 .yr .cur{position:absolute;top:1px;bottom:1px;width:1px;background:var(--ink);opacity:.35;display:none;pointer-events:none}
 .yr .dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--line,var(--lal));border:1.5px solid var(--card);display:none;pointer-events:none}
@@ -282,6 +282,12 @@ function render(S){
   cols.addEventListener('mouseleave',()=>{off();tt.style.display='none'});
    // coverage.barHref, with {year} in it, makes each bar that holds something a link (the archive's issues of that year)
    if(C.barHref&&!MO){cs.forEach((c,i)=>{if(a[i])c.style.cursor='pointer'});cols.addEventListener('click',e=>{const r=cols.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));if(a[i])window.open(C.barHref.replace('{year}',Y0+i),'_blank','noopener')})}}
+  // A chart of several lines beside a taller facts box: grow the rows so the lines fill the box instead of leaving it half empty.
+  if(!SOLO&&!ST.length&&C.series.length>1){const yr=$('#yr'),cov=$('.cov'),n=C.series.length;
+   const fitRows=()=>{yr.style.setProperty('--rh','28px');if(innerWidth<=900)return;
+    const free=cov.clientHeight-(yr.offsetTop+yr.offsetHeight)-parseFloat(getComputedStyle(cov).paddingBottom);
+    if(free>n*2)yr.style.setProperty('--rh',Math.min(84,Math.floor(28+free/n))+'px')};
+   requestAnimationFrame(fitRows);addEventListener('load',fitRows);addEventListener('resize',fitRows);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRows)}
  const PL={YouTube:'<svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4.5" fill="#f00"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>',X:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M6.5 6h3l8 12h-3zM17.3 6l-4.4 5M11 13.2 6.7 18" stroke="#fff" stroke-width="1.5" fill="none"/></svg>',TikTok:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M13.2 5.5v8.8a2.6 2.6 0 1 1-2.6-2.6M13.2 5.5c.3 2 1.700 3.300 3.800 3.500" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
  if(!S.samples)S.samples={label:'',items:[]};$('#ex-l').textContent=S.samples.label;
  $('#exs').style.setProperty('--n',Math.max(4,S.samples.items.length));$('#exs').innerHTML=S.samples.items.map((e,i)=>`<div class="r" tabindex="0" data-i="${i}"><div class="im"${S.samples.aspect?` style="aspect-ratio:${S.samples.aspect};height:auto"`:''}>${e.picture?`<img src="${e.picture}" style="object-position:${e.focus||'50% 30%'}" alt="">`:e.excerpt?`<span class="xc${AR.test(e.excerpt)?' u':''}">${e.excerpt}</span>`:`<span class="ph">picture</span>`}</div><div class="src">${e.icon?`<img src="${e.icon}" alt="">`:PL[e.source]||''}<b>${e.source}</b></div><div class="hd${AR.test(e.title)?' u':''}">${e.title}</div>${e.picture&&e.excerpt?`<div class="xs${AR.test(e.excerpt)?' u':''}">${e.excerpt}</div>`:''}<div class="tag">${e.note}</div></div>`).join('');

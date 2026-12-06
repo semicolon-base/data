@@ -250,34 +250,42 @@ window.SHEET = {
  },
  "questions": [
   {
-   "q": "How often does Pakhtoon mention <b>Kabul</b> or <b>Amanullah Khan</b> across issues?",
-   "a": "Kabul appears on 299 of the 6,087 pages that have text, in 90 of the 111 issues. Amanullah Khan is named on 156 pages, 132 of them from 1928 to 1931. He is on 8% of pages in those years and under 1% afterwards.",
+   "q": "Did the magazine look more toward <b>Kabul</b> or toward <b>Congress</b> and Delhi?",
+   "a": "Toward Kabul in its first years, and toward Congress later. From 1928 to 1931, Afghanistan, Kabul or King Amanullah Khan come up on 18% of pages with text (298 of 1,656) and Congress, Gandhi, Nehru or Delhi on 4% (69), with Afghanistan ahead in 24 of the 27 issues. From 1938 to 1940 the order is reversed: Congress and its leaders are on 10% of pages (253 of 2,662) and Afghanistan on 5% (130), with Congress ahead in 22 of the 34 issues. The four issues of 1931 are the first where Congress leads, by 32 pages to 18.",
    "explore": {
-    "href": "https://pakhtoon.semicolon.pk/?q=Kabul&scope=pages",
+    "href": "https://pakhtoon.semicolon.pk/?q=Amanullah&scope=pages",
     "label": "Explore more in the archive"
    }
   },
   {
-   "q": "Did talk of <b>independence</b> pick up in the 1940s compared with 1928 to 1931?",
-   "a": "Not in the issues we hold. Words for independence or freedom (آزادي, independence, freedom) are on 18.6% of pages with text from 1928 to 1931 (308 of 1,656) and on 19.3% of pages from the 1940s (472 of 2,449). The highest year is 1931, at 30%.",
+   "q": "When does <b>Pakistan</b> first appear in the magazine, and how is it received?",
+   "a": "The earliest pieces about it are in the issues of May and June 1940. The 1 May issue prints a poem titled Pakistan and reports a conference in Delhi that opposed the Muslim League's Pakistan proposal, and the 1 June issue carries an article headed Pakistan that argues against the League. From 1945 to 1947 the word is on 5% of pages with text (70 of 1,343), most densely from October 1946 to August 1947 (44 of 378), under titles such as \"Question: What is Pakistan?\" on 9 December 1946. A handful of earlier matches, back to 1928, are words the software misread.",
    "explore": {
-    "href": "https://pakhtoon.semicolon.pk/?q=independence&scope=pages",
+    "href": "https://pakhtoon.semicolon.pk/?q=Pakistan&scope=pages",
     "label": "Explore more in the archive"
    }
   },
   {
-   "q": "When and how did the magazine write about <b>Pashtun women</b>?",
-   "a": "Women (ښځه, زنانه, woman, women) are mentioned on 242 pages in 82 issues. That is 6% of pages with text from 1928 to 1931 (102 of 1,656) and 3% from 1945 to 1947 (46 of 1,343). These counts show when women were written about. To see how, you have to read the pieces.",
+   "q": "When Pakhtoon wrote about <b>women</b>, what was it asking for?",
+   "a": "Mostly schooling, and mostly in its first years. Women or girls are mentioned on 8% of pages with text from 1928 to 1931 (135 of 1,656), and on 3% to 4% from 1938 to 1940 and from 1945 to 1947. In those first years nearly half of these pages (64 of 135) also speak of education or schools, twice the rate for all pages of the period (24%), and a piece of July 1929 asks for girls' schools in the villages. The August 1931 issue reports a women's meeting addressed by Abdul Ghaffar Khan and prints a piece titled \"The Voice of the Pashtun Woman\".",
    "explore": {
-    "href": "https://pakhtoon.semicolon.pk/?q=women&scope=pages",
+    "href": "https://pakhtoon.semicolon.pk/?q=girls&scope=pages",
     "label": "Explore more in the archive"
    }
   },
   {
-   "q": "Where and how often does the magazine report on <b>jirgas</b> and public meetings?",
-   "a": "Jirgas come up on 289 pages in 75 issues. They are most frequent in 1930 (16% of pages) and 1939 (12%). In most other years they are on 2% to 5% of pages.",
+   "q": "<b>Who wrote</b> Pakhtoon, and how much of it is signed?",
+   "a": "Most of it carries no name. About a quarter of the 3,263 pieces are signed (829, leaving out 68 where the page heading was taken for a name). Poems are the exception: 58% are signed (272 of 471), against 24% of articles and 11% of editorials. The founder's name is the most frequent by far, on 79 pieces in 54 of the 111 issues, and poems signed Ghani appear in 13 issues from 1938 to 1940. Software did the sorting into signed and unsigned.",
    "explore": {
-    "href": "https://pakhtoon.semicolon.pk/?q=jirga&scope=pages",
+    "href": "https://pakhtoon.semicolon.pk/?q=Ghani&scope=pages",
+    "label": "Explore more in the archive"
+   }
+  },
+  {
+   "q": "Did the magazine follow <b>Hitler</b> and the war in Europe?",
+   "a": "Yes, and from before the war began. On 19 May 1938 a world news column described the Rome meeting of Hitler and Mussolini as the meeting of \"the Genghis Khan and Hulagu Khan of the world\". Germany, Italy, Japan or their leaders are named on 6% of pages with text from April 1938 to August 1939 (73 of 1,135) and on 8% from September 1939 to September 1940 (129 of 1,527), in 18 of those 20 issues. An editorial of September 1939 is headed \"The war has finally started\".",
+   "explore": {
+    "href": "https://pakhtoon.semicolon.pk/?q=Hitler&scope=pages",
     "label": "Explore more in the archive"
    }
   }
@@ -348,45 +356,45 @@ window.SHEET = {
   ],
   "rows": [
    [
-    "1928-10-01",
-    "left",
-    "اخبرنامه قرآن د ارادې سرچینه د قرآن په برکت سره چې د خدای تعالی په لور یو عظیم کتاب دی، هر انسان ته د ژوند د پاره د رښتینې لارې د موندلو په لار کې تر ټولو لوی م",
-    "Newsletter The Quran is the source of will With the blessing of the Quran, which is a magnificent book from God Almighty, it is the greatest helper for every hu",
+    "1928-06-06",
+    "right",
+    "په سود سودا اخستو کښی دوه خبرے یاد لری یوه دا چه دکاندار د مسلمان وی بله دا چه سودا ارزانه ورکوی د دغو دواړو خوبونو د پاره د قصه خوانے بازار کښی بشیر سټور نو د ",
+    "In buying and selling, keep two things in mind One is this that the shopkeeper should be a Muslim The other is this that he sells goods cheaply For both of thes",
     1
    ],
    [
     "1931-05-01",
-    "right",
-    "پښتون - اتلانو نن څه کول پکار دي؟ په موجوده وخت کښې صلح شوې ده، هر قسم سول ناخوالي ملتوي ده، نو مونږ ته احترام په لحاظ هیچ قسم سول ناخوالي نه ده پکار. في الحال ",
-    "Pashtun - Heroes What needs to be done today? In the present time, peace has been established, and all kinds of civil unrest are postponed, so we do not need an",
-    1
-   ],
-   [
-    "1938-06-21",
-    "right",
-    "په تمام سرحد کښې صرف یو نوي اخبار دی چې د اردو ژبې پښتون د قومیت سره لاره لری. په ملک کښې بیلارې دولت پراهو سیاسي مسئولیت لری او د سره د دنیا د ناخوالو خبرونه ن",
-    "In the entire province, there is only one new newspaper that of the Urdu language has a connection with the Pashtun nationality. In the country, the misguided g",
-    1
-   ],
-   [
-    "1940-09-01",
-    "right",
-    "پښتون اګاهي نوی انګلیسی تازه فیصله (اداره) څنګه اعلان شوی وو، د انګریز حکومت د هند د آزادی په اړه د هند د خلکو د غوښتنو په وړاندې یو نوی فیصله اعلان کړې، دا فیص",
-    "Pashtun Awareness New English Fresh Decision (Editorial) As announced, the British government has declared a new decision regarding the demands of the people of",
-    1
-   ],
-   [
-    "1946-03-01",
     "left",
-    "د تعلیم د دغه کار د پاره زموږ هیله دا ده چې دغه نوی کهول د داسې تعلیم په حاصلولو کې خپل عمر تیر کړي چې د هغه په نتیجه کې د مسلمانانو په ژوند کې یو نوی روح پیدا ",
-    "Our hope for this educational endeavor is that this new generation spends its life acquiring an education that results in a new spirit being born within the liv",
+    "د په پوښتنه د حکومت شی او موجود د خر چد نو کوم چه سو د حیرانیدو د باب د نه شو نو وجو لکه چه د ایمان اوسی او که نو زیات فایده خو خو شتا سو خامت خبرو چه پوه وه نه",
+    "The question of the government and the existence of What is there to be surprised about, if it is not a matter of faith, or if there is no greater benefit, then",
+    2
+   ],
+   [
+    "1938-05-01",
+    "right",
+    "لومړۍ برخه د عرس د پاش کښې له وره ته د خفګان په حالت خالې غازي هم په فوج کښې کښېنۍ په دې چې په وخت دې په دې جنگ کښې ځای نه وي. (۴) د سلیمان د نمبر د پولیسو ځای ",
+    "Part one In a state of sadness at the door of the Urs's spread Khali Ghazi also sits in the army because There is no place for him in this war at this time. (4)",
     1
    ],
    [
-    "1957a",
+    "1940-05-01",
     "right",
-    "ولس... او اولسي ژغونه بنا د هرمز ابن هرمز مُا له پير وخت انونس راتی چه زه د ولس په حقه هغه څه ولیکم چه حتما قلم دکل نه غواړي، بلکه چه ما خو دا کلکه اراده کړې ده",
-    "The nation... and national salvation Bana son of Hormuz son of Hormuz From the past, it has been coming to me that I should write about the truth of the nation,",
+    "پهنتون اتمانزي زړه دا مخلصانه آواز خوک اوري نه - او که اوري نو څه عمل پر کوي نه. آخر د دغه زروملکرونه مایوس شي - او نو و ملکرو په تلاش اوځي - ولے چه دغه خواصلى ",
+    "University of Utmanzai Who hears this sincere voice of the heart - and if they hear it, they do not act upon it. Finally, these thousand companions become disap",
+    1
+   ],
+   [
+    "1946-12-01",
+    "left",
+    "د امتحان ! قانون د پاک الله نیکه قرآن خون ده د پېغمه راضاه فخر لفتان خون نه ده خون ده لقب د دین د برکتانه هند ستا د دین خدت کاران یو قول چا خون ده د تام ډیر وطن",
+    "The test! The law is the pure God's, the Quran is the blood, it is not the pride of the Prophet's pleasure. Blood is the title of the religion's blessings, Indi",
+    1
+   ],
+   [
+    "1957b",
+    "left",
+    "بل د بنتا کړه دروغ خېجل درویم کره دشتبا دروغ منلی دنیا درویم منلی دنیا خپله چیلکی د مدام کنه شهباز یاره ده نپوس چه درشی بلا س خذتندے لے بازیو کلید پرته شید ر دا",
+    "Another lie of Banta, the third shame of the night The world has accepted lies, the world has accepted it Your own trickery is always there, oh Shahbaz friend D",
     1
    ]
   ],

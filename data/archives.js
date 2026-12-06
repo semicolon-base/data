@@ -4,11 +4,11 @@ window.SHEET = {
  "id": "archives",
  "kind": "Archive",
  "family": "Magazines and archives",
- "title": "Pakhtoon, a Pashto magazine from Peshawar",
+ "title": "Pakhtoon",
  "facts": [
   "<b>Pakhtoon</b> (پښتون) is a Pashto-language magazine, <span data-tip=\"Abdul Ghaffar Khan founded the monthly on his return from the Hajj in May 1928 (Wikipedia, &quot;Abdul Ghaffar Khan&quot;). One account in Dawn dates the launch to 1927 (&quot;Milestones in Pushto literature&quot;). The earliest issue we hold is dated 1 May 1928.\" tabindex=\"0\">first published in <b>May 1928</b></span> by Khan Abdul Ghaffar Khan (Bacha Khan)",
-  "It became the main publication of the nonviolent <b>Khudai Khidmatgar</b> movement, and published Pashtun political and literary writing",
-  "Written in <b>Pashto</b> and published in Peshawar, it carries <span data-tip=\"Of the 3,263 pieces of writing in the issues we hold, a first automatic sorting gives 1,749 articles, 471 poems, 345 editorials, 234 news items, 72 readers' letters, and 392 other pieces.\" tabindex=\"0\">essays, poems, editorials, news, and readers' letters</span> on politics, history, and literature",
+  "It became a central publication of the nonviolent <b>Khudai Khidmatgar</b> movement, and published Pashtun political and literary writing",
+  "Written in <b>Pashto</b> and <span data-tip=\"The magazine's own pages give its office as Utmanzai, in Charsadda, in 1931 and from 1938 to 1940, and as Peshawar in 1946. Early issues were printed at presses in Rawalpindi, Amritsar, and Peshawar. This is read from the machine translation of those lines.\" tabindex=\"0\">published from Utmanzai, in Charsadda, and later from Peshawar</span>, it carries <span data-tip=\"Of the 3,263 pieces of writing in the issues we hold, a first automatic sorting gives 1,749 articles, 471 poems, 345 editorials, 234 news items, 72 readers' letters, and 392 other pieces.\" tabindex=\"0\">essays, poems, editorials, news, and readers' letters</span> on politics, history, and literature",
   "It was <span data-tip=\"Dawn records that it was closed in 1930, when Bacha Khan was arrested, and started again in 1931. After several closures and re-launches it was banned in 1948 (&quot;Milestones in Pushto literature&quot;, 22 Feb 2009). A cover from 2021 shows the magazine in print again.\" tabindex=\"0\">closed and banned more than once</span>, before and after 1947, and was in print again by 2021",
   "Spans <b>1928 to 1960</b> in the issues we hold, which come from <span data-tip=\"1928, 1929, 1930, 1931, 1934, 1938, 1939, 1940, 1945, 1946, 1947, 1956, 1957, and 1960.\" tabindex=\"0\">14 of those 33 years</span>",
   "We have archived 7,344 scanned pages across <b>111 issues</b>, with Pashto text and an English translation for 6,087 of them"
@@ -295,7 +295,7 @@ window.SHEET = {
    "<b>Page images still to add</b>: <span data-tip=\"One issue from 1938, sixteen from 1940, and twelve from 1945. We hold the photographs of these pages, but they are not in the archive yet.\" tabindex=\"0\">1,824 pages show their text without the picture of the page</span>",
    "<b>Worn copies</b>: faded, stained, or torn pages are hard for software to read, and <span data-tip=\"We cannot tell a blank page from one the software failed to read. Such pages are most common in 1940 and 1946.\" tabindex=\"0\">1,257 pages came out with no text at all</span>",
    "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is a machine translation, so <span data-tip=\"A check of the translations flagged 858 two-page spreads. It did not cover the 1940s. Years printed on the page are often misread: a 1940 masthead reads as 1920. Go by the issue date, not by a year inside the text.\" tabindex=\"0\">both contain errors</span>",
-   "<b>Article boundaries</b>: the pages were divided into articles with <a href=\"https://deepmind.google/technologies/gemini/\" target=\"_blank\" rel=\"noopener\">Gemini</a>, a language model from Google. 484 of the 3,263 articles are marked as joined to a neighbouring piece or split in two, and 618 pages are shared by more than one article"
+   "<b>Article boundaries</b>: the pages were divided into articles with the <a href=\"https://ai.google.dev/gemini-api/docs\" target=\"_blank\" rel=\"noopener\">Gemini API</a>, Google's language model. 484 of the 3,263 articles are marked as joined to a neighbouring piece or split in two, and 618 pages are shared by more than one article"
   ]
  },
  "qa": [

@@ -138,7 +138,7 @@ window.SHEET = {
   },
   {
    "q": "Is there an official Election Commission table to compare against?",
-   "a": "Not yet; the Election Commission website returned server errors when queried in August 2026. A reference table has 4,486 candidate totals scraped from 760 Wikipedia constituency pages, though it only covers 19 Khyber Pakhtunkhwa provincial seats."
+   "a": "Not yet; the Election Commission website returned server errors when queried in August 2026. A reference table has 4,486 candidate totals taken from 760 Wikipedia constituency pages, though it only covers 19 Khyber Pakhtunkhwa provincial seats."
   },
   {
    "q": "Can I get access to this data for research purposes?",

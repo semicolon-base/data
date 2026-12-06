@@ -330,7 +330,7 @@ svg.g{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
    piece, never the page. */
 (function(){const i=SHEETS.findIndex(r=>r.id=='tv-intl');if(i>=0)SHEETS.splice(i,1)})();
 [['akhbar-front-pages','Daily newspaper front pages','news'],['tv-dramas','Pakistani TV dramas','drama'],
- ['urdu-books','Urdu books','library'],['chughtai-library','Chughtai Public Library','library']]
+ ['urdu-books','Urdu books','library'],['urdu-digests','Urdu digests','library']]
  .forEach(([id,short,q])=>{if(!SHEETS.some(r=>r.id==id))SHEETS.push({id,short,q})});
 // Placeholder questions: only the news and school lines are the founder's.
 const QQ={news:'News',school:'Education',drama:'Entertainment',
@@ -346,7 +346,7 @@ const rawFacts=id=>{const S=S_(id);return S&&Array.isArray(S.facts)?S.facts.filt
 const facts=id=>rawFacts(id).map(strip);
 function find(id,re){for(const f of facts(id)){const m=f.match(re);if(m&&m[1]!=null)return m}return null}
 const g1=(id,re)=>{const m=find(id,re);return m?m[1]:''};
-function lead(id){const f=rawFacts(id)[0]||'';const m=(f.match(/<b>(.*?)<\/b>/)||[])[1]||'';const p=strip(m).match(/^([\d.,]+(?:K| million)?)\s+(.*)$/);return p?{n:p[1],u:p[2]}:{n:strip(m),u:''}}
+function lead(id){const f=(S_(id)&&S_(id).lead)||rawFacts(id)[0]||'';const m=(f.match(/<b>(.*?)<\/b>/)||[])[1]||'';const p=strip(m).match(/^([\d.,]+(?:K| million)?)\s+(.*)$/);return p?{n:p[1],u:p[2]}:{n:strip(m),u:''}}
 function list(id,key){const S=S_(id);const s=S&&S.samples;if(!s)return [];const a=key?s[key]:(Array.isArray(s)?s:s.items);return Array.isArray(a)?a.filter(x=>x&&typeof x=='object'):[]}
 const items=id=>list(id);
 const pics=(id,key)=>list(id,key).filter(x=>typeof x.picture=='string'&&x.picture);
@@ -483,9 +483,9 @@ window.__questions=(()=>{
  const urdu=has('urdu-books')?safe('urdu books',()=>{
   const ub=pics('urdu-books').slice(0,4);if(!ub.length)return '';
   return `<div class="blk">${head('urdu-books',g1('urdu-books',/spanning (\d{4} to \d{4})/))}${row4('opened',ub,x=>`<a class="it ob" href="${link('urdu-books')}" title="${esc(x.title)}"><span class="pg"><img src="../${esc(x.picture)}" style="object-position:${esc(x.focus||'50% 10%')}" alt="${esc(x.title)}"></span><span class="lb"><b>${esc(yearOf(x.note))}</b><br>${esc(String(x.note||'').split(' · ')[1]||'')}</span></a>`)}</div>`}):'';
- const chug=has('chughtai-library')?safe('chughtai',()=>{
-  const cv=pics('chughtai-library').filter(x=>/\/covers\//.test(x.picture));const use=(cv.length?cv:pics('chughtai-library')).slice(0,4);if(!use.length)return '';
-  return `<div class="blk">${head('chughtai-library')}${row4('stand',use,x=>`<a class="it book" href="${link('chughtai-library')}" title="${esc(x.note||x.title)}"><span class="cv"><img src="../${esc(x.picture)}" alt="${esc(x.title)}"></span><span class="lb">${esc(String(x.note||'').split(' · ')[0].replace(/^item .*/,''))}</span></a>`)}</div>`}):'';
+ const chug=has('urdu-digests')?safe('digests',()=>{
+  const cv=pics('urdu-digests').filter(x=>/\/covers\//.test(x.picture));const use=(cv.length?cv:pics('urdu-digests')).slice(0,4);if(!use.length)return '';
+  return `<div class="blk">${head('urdu-digests',g1('urdu-digests',/Spans (\d{4} to \d{4})/))}${row4('stand',use,x=>`<a class="it book" href="${link('urdu-digests')}" title="${esc(x.note||x.title)}"><span class="cv"><img src="../${esc(x.picture)}" alt="${esc(x.title)}"></span><span class="lb">${esc(String(x.note||'').split(' · ')[0].replace(/^item .*/,''))}</span></a>`)}</div>`}):'';
  const libParts=[pakh,urdu,chug].filter(Boolean);
  const library=libParts.length?`<div class="cols" style="--n:${libParts.length}">${libParts.join('')}</div>`:'';
 
@@ -512,8 +512,8 @@ window.__questions=(()=>{
 
 // The timeline's own short names; the Chughtai library has no dates, so it is not drawn.
 const TSHORT={'akhbar-front-pages':'Daily front pages','tv-dramas':'TV dramas'};
-const COL={'textbooks':'#E0A93C','archives':'#5E7A4E','parliament':'#2B2A27','law':'#8A5A3C','newspaper-articles':'#9E2B25','social-media':'#3F6C8C','elections':'#3E8A82','tv-pk':'#D2693C','akhbar-front-pages':'#A0729A','tv-dramas':'#C9577C','urdu-books':'#5A5FA8'};
-const UNIT={'textbooks':'pages','archives':'page sides','parliament':'sittings','law':'cases','newspaper-articles':'articles','social-media':'records','elections':'form pages','tv-pk':'videos','akhbar-front-pages':'front pages','tv-dramas':'episodes','urdu-books':'books'};
+const COL={'textbooks':'#E0A93C','archives':'#5E7A4E','parliament':'#2B2A27','law':'#8A5A3C','newspaper-articles':'#9E2B25','social-media':'#3F6C8C','elections':'#3E8A82','tv-pk':'#D2693C','akhbar-front-pages':'#A0729A','tv-dramas':'#C9577C','urdu-books':'#5A5FA8','urdu-digests':'#B4532A'};
+const UNIT={'textbooks':'pages','archives':'pages','parliament':'sittings','law':'cases','newspaper-articles':'articles','social-media':'records','elections':'form pages','tv-pk':'videos','akhbar-front-pages':'front pages','tv-dramas':'episodes','urdu-books':'books','urdu-digests':'issues'};
 // One real picture per collection. Court cases have no picture, so they get the citation.
 const PIC={'textbooks':'../img/textbooks/lib.jpg','archives':'../img/archives/1938-05-19.jpg','parliament':'../img/parliament/1948-03-04.jpg',
  'law':null,'newspaper-articles':'../img/newspaper-articles/jang.jpg','social-media':'../img/social-media/pakistan-experience.jpg',
@@ -546,7 +546,7 @@ const fmt=n=>Math.round(n).toLocaleString('en');
 function periods(r){ // [[start in years, width in years, count]]
  if(r.id==='elections')return [[2024+37/365,1/12,9099]];
  if(r.id==='akhbar-front-pages')return [[FP0,FP1-FP0,FPN]];
- const c=r.S.coverage,out=[];let ss=c.series;if(r.id==='archives')ss=ss.filter(s=>s.name==='Page sides');
+ const c=r.S.coverage,out=[];let ss=c.series;if(r.id==='archives')ss=ss.filter(s=>s.name==='Scanned pages');
  const n=Math.max(...ss.map(s=>s.counts.length));
  for(let i=0;i<n;i++){let t,w;if(c.firstYear){t=c.firstYear+i;w=1}else{const [a,b]=c.firstMonth.split('-').map(Number);t=a+(b-1+i)/12;w=1/12}
   if(t>=T0)out.push([t,w,ss.reduce((a,s)=>a+(s.counts[i]||0),0)])}return out}
@@ -560,7 +560,7 @@ function firstLast(r){const nz=r.per.filter(p=>p[2]>0);return [nz[0][0],nz[nz.le
 function span(r){if(r.id==='elections')return 'February 2024';if(r.id==='akhbar-front-pages')return '20 Aug to 30 Nov 2026, still growing';
  const c=r.S.coverage,[a,b]=firstLast(r);
  if(c.firstYear)return Math.floor(a)+' to '+Math.floor(b-1e-6);const m=t=>MON[Math.round((t%1)*12)%12]+' '+Math.floor(t+1e-6);return m(a)+' to '+m(b-1/12)}
-const headline=r=>(r.S.facts[0].match(/<b>(.*?)<\/b>/)||[,''])[1];
+const headline=r=>((r.S.lead||r.S.facts[0]).match(/<b>(.*?)<\/b>/)||[,''])[1];
 const picHTML=(r,cls)=>PIC[r.id]?`<img class="${cls}" src="${PIC[r.id]}" alt="">`:`<span class="${cls} cite">PLD<br>1974<br>SC 319</span>`;
 const dark=id=>COL[id]==='#E0A93C'?'#B07F1C':COL[id];
 // smoothing in time, not in pixels: about a year and a half before 2020, a month or so after
@@ -598,7 +598,7 @@ const tl=document.getElementById('tl'),tip=document.getElementById('tip');let ro
 // text width, measured in a hidden svg so the real font and stretch are used
 const tw=(s,f)=>{let m=document.getElementById('meas');if(!m){document.body.insertAdjacentHTML('beforeend','<svg id="meas" style="position:absolute;visibility:hidden;left:0;top:0"><text></text></svg>');m=document.getElementById('meas')}
  const t=m.firstChild,[w,z,...fam]=f.split(' ');t.setAttribute('font-weight',w);t.setAttribute('font-size',parseFloat(z));t.setAttribute('font-family',fam.join(' '));t.textContent=s;return t.getComputedTextLength()};
-window.__timeline=()=>{const mine=SHEETS.filter(r=>r.S&&r.id in COL&&r.id!=='chughtai-library').map(r=>({...r,short:TSHORT[r.id]||r.short}));
+window.__timeline=()=>{const mine=SHEETS.filter(r=>r.S&&r.id in COL).map(r=>({...r,short:TSHORT[r.id]||r.short}));
  mine.forEach(r=>{if(!(r.id in PIC)){try{const it=(r.S.samples.items||[]).find(x=>x.picture);PIC[r.id]=it?'../'+it.picture:null}catch(e){PIC[r.id]=null}}});
  rows=order(mine).filter(Boolean);document.fonts.ready.then(draw);addEventListener('resize',()=>{clearTimeout(window._t);window._t=setTimeout(draw,120)})};
 
@@ -610,7 +610,7 @@ const nameW=(r,fs)=>Math.round(fs*1.2)+6+tw(r.short,`650 ${fs}px Archivo`);
 
 function draw(){
  const W=tl.clientWidth,mob=W<640,L=4,R=W-4;
- // two speeds: 1925 to 2020, then 2020 to 2027 drawn wider
+ // two speeds: 1925 to 2020 compressed by decade, then 2020 to 2027 drawn wider
  const K=[[T0,0],[2020,mob?.46:.45],[T1,1]];
  const x=t=>{t=Math.min(Math.max(t,T0),T1);for(let i=1;i<K.length;i++)if(t<=K[i][0]){const f=K[i-1][1]+(t-K[i-1][0])/(K[i][0]-K[i-1][0])*(K[i][1]-K[i-1][1]);return L+f*(R-L)}};
  const inv=px=>{const f=(px-L)/(R-L);for(let i=1;i<K.length;i++)if(f<=K[i][1])return K[i-1][0]+(f-K[i-1][1])/(K[i][1]-K[i-1][1])*(K[i][0]-K[i-1][0]);return T1};
@@ -621,7 +621,7 @@ function draw(){
  const mUp=Math.max(...xs.map((_,i)=>core[i]/2+sTop[i])),mDn=Math.max(...xs.map((_,i)=>core[i]/2+sBot[i]));
  const U=Math.min(mob?34:100,(mob?230:470)/(mUp+mDn));
  // ---- the event rail: every event on it, in two rows so leaders stay short; labels never collide ----
- const evs=EV.map((e,i)=>({t:e[0],s:e[2],n:i+1,yr:Math.floor(e[0]),X:x(e[0])}));
+ const evs=EV.map((e,i)=>({t:e[0],s:e[2],full:e[1],n:i+1,yr:Math.floor(e[0]),X:x(e[0])}));
  let RY,ev='';
  if(mob){RY=34;evs.forEach(e=>{e.c=e.X;e.w=19});place(evs,L,W-4);
   evs.forEach(e=>{ev+=`<g class="ev" data-y="${e.yr}"><path d="M${e.x} 20V24L${e.X} ${RY-4}V${RY}" fill="none" stroke="rgba(43,42,39,.4)"/><circle class="d" cx="${e.X}" cy="${RY}" r="2.6" fill="#9E2B25"/><circle cx="${e.x}" cy="11" r="8.5" fill="#9E2B25"/><text x="${e.x}" y="14.6" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">${e.n}</text></g>`})}
@@ -641,15 +641,25 @@ function draw(){
    const d=str?`M${e.X} ${yb}V${RY}`:e.row?`M${e.x} ${yb}L${e.X} ${RY-50}V${RY}`:`M${e.x} ${yb}V${bend-6}L${e.X} ${bend}V${RY}`;
    ev+=`<g class="ev" data-y="${e.yr}"><path d="${d}" fill="none" stroke="rgba(43,42,39,.35)"/><circle class="d" cx="${e.X}" cy="${RY}" r="3" fill="#9E2B25"/>
    <text class="yt" x="${e.x}" y="${y0-15}" font-size="12.5" font-weight="600" fill="#2B2A27" text-anchor="middle">${e.yr}</text><text class="nt" x="${e.x}" y="${y0}" font-size="12" fill="rgba(43,42,39,.62)" text-anchor="middle">${e.s}</text></g>`})}
- const cy=RY+(mob?30:44)+mUp*U,bot=cy+mDn*U,H=bot+(mob?40:60);
+ const cy=RY+(mob?32:46)+mUp*U,bot=cy+mDn*U,H=bot+(mob?40:60);
  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
- const zx=x(2020);s+=`<rect x="${zx}" y="${RY+10}" width="${R-zx}" height="${H-RY-10}" rx="10" fill="rgba(224,169,60,.13)"/>`;
- s+=`<text x="${(zx+R)/2}" y="${RY+27}" font-size="${mob?10.5:12}" fill="rgba(43,42,39,.55)" text-anchor="middle">${mob?'From 2020, drawn '+ratio+' times wider':'From 2020, each year is drawn '+ratio+' times wider'}</text>`;
- // axis: decades before 2020, then each year labelled in its middle
+ // prominent expanded 2020-2026 zone with vertical scale-break lines and note
+ const zx=x(2020),noteTxt=mob?'From 2020, drawn '+ratio+'x wider':'From 2020, each year is drawn '+ratio+' times wider';
+ const nw=tw(noteTxt,`${mob?600:600} ${mob?10.5:12}px Inter`)+18;
+ s+=`<rect x="${zx}" y="${RY+10}" width="${R-zx}" height="${H-RY-10}" rx="3" fill="rgba(227,172,59,.16)"/>`;
+ // vertical decade lines (compressed side) vs vertical year lines (expanded side)
  const dec=mob?[1950,1975,2000]:[1930,1940,1950,1960,1970,1980,1990,2000,2010],yrs=mob?[2020,2022,2024,2026]:[2020,2021,2022,2023,2024,2025,2026];
- dec.forEach(y=>{const X=x(y);s+=`<line x1="${X}" x2="${X}" y1="${RY+10}" y2="${H-22}" stroke="rgba(43,42,39,.06)"/><text x="${X}" y="${H-6}" font-size="${mob?10.5:12}" fill="rgba(43,42,39,.5)" text-anchor="middle">${y}</text>`});
- [2021,2022,2023,2024,2025,2026].forEach(y=>{const X=x(y);s+=`<line x1="${X}" x2="${X}" y1="${RY+34}" y2="${H-22}" stroke="rgba(43,42,39,.06)"/>`});
- yrs.forEach(y=>{s+=`<text x="${x(y+.5)}" y="${H-6}" font-size="${mob?10.5:12}" fill="rgba(43,42,39,.5)" text-anchor="middle">${y}</text>`});
+ dec.forEach(y=>{const X=x(y);s+=`<line x1="${X}" x2="${X}" y1="${RY+10}" y2="${H-22}" stroke="rgba(34,33,30,.09)" stroke-width="1"/><text x="${X}" y="${H-6}" font-size="${mob?10.5:12}" fill="rgba(34,33,30,.54)" text-anchor="middle">${y}</text>`});
+ [2021,2022,2023,2024,2025,2026].forEach(y=>{const X=x(y);s+=`<line x1="${X}" x2="${X}" y1="${RY+38}" y2="${H-22}" stroke="rgba(34,33,30,.15)" stroke-width="1"/>`});
+ // prominent vertical double-line scale break at 2020
+ s+=`<line x1="${zx-2}" x2="${zx-2}" y1="${RY+10}" y2="${H-22}" stroke="rgba(158,43,37,.42)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+ s+=`<line x1="${zx+2}" x2="${zx+2}" y1="${RY+10}" y2="${H-22}" stroke="#9E2B25" stroke-width="1.5"/>`;
+ s+=`<path d="M${zx-4} ${H-18}l3-8M${zx+1} ${H-18}l3-8" stroke="#9E2B25" stroke-width="1.4" fill="none"/>`;
+ // scale labels on both sides of the 2020 break
+ if(!mob)s+=`<text x="${(L+zx)/2}" y="${RY+28}" font-size="11.5" font-weight="500" fill="rgba(34,33,30,.48)" text-anchor="middle">1925 to 2019 · compressed by decade</text>`;
+ s+=`<rect class="tl-note-bg" x="${((zx+R)/2-nw/2).toFixed(1)}" y="${RY+15}" width="${nw.toFixed(1)}" height="${mob?18:20}" rx="2" fill="#F3DAA1"/>`;
+ s+=`<text x="${(zx+R)/2}" y="${RY+(mob?27.5:29)}" font-size="${mob?10.5:12}" font-weight="600" fill="#22211E" text-anchor="middle">${noteTxt}</text>`;
+ yrs.forEach(y=>{s+=`<text x="${x(y+.5)}" y="${H-6}" font-size="${mob?10.5:12}" font-weight="600" fill="rgba(34,33,30,.72)" text-anchor="middle">${y}</text>`});
  // event hairlines from the rail down to the ribbon, under the layers
  s+=`<line x1="${L}" x2="${W-4}" y1="${RY}" y2="${RY}" stroke="rgba(43,42,39,.22)"/>`;
  evs.forEach(e=>{s+=`<line x1="${e.X}" x2="${e.X}" y1="${RY}" y2="${bot}" stroke="rgba(158,43,37,.22)" stroke-dasharray="2 3"/>`});
@@ -688,7 +698,7 @@ function draw(){
  s+=labs+ev+`<line id="cur" y1="${RY+10}" y2="${H-22}" stroke="#2B2A27" stroke-width="1" visibility="hidden" pointer-events="none"/></svg>`;
  tl.querySelectorAll(':scope > svg').forEach(e=>e.remove());tl.insertAdjacentHTML('beforeend',s);
  document.getElementById('leg').innerHTML=[...rows].sort((p,q)=>p.a-q.a).map(r=>`<li><i style="background:${COL[r.id]}">${gly(r.id,lum(COL[r.id])>.55?'#2B2A27':'#fff')}</i><a href="../sheet.html?d=${r.id}">${r.short}</a></li>`).join('');
- document.getElementById('evl').innerHTML=evs.map(e=>`<li><i>${e.n}</i><span><b>${e.yr}</b>${EV[e.n-1][1]}</span></li>`).join('');
+ document.getElementById('evl').innerHTML=evs.map(e=>`<li><i>${e.n}</i><span><b>${e.yr}</b>${e.full}</span></li>`).join('');
  hover(tl.querySelector(':scope > svg'),inv,L,R,W,H);
 }
 // hover and tap. Mouse: hover shows the year, a click on a layer opens its sheet.

@@ -5,9 +5,9 @@ window.SHEET = {
  "family": "Newspapers",
  "title": "Online news articles",
  "facts": [
-  "We have <b>4.83 million articles</b> scraped from <span data-tip=\"Dawn, Jang, Nawa-i-Waqt, BBC Urdu, Express, Geo, The News, and Express Tribune.\" tabindex=\"0\">eight Pakistani news websites</span>",
-  "We collected these with <span data-tip=\"Our custom crawler fetched each article URL and stored the full raw HTML alongside parsed fields. On Express and Jang, the URL patterns suggest the crawler stepped through story IDs in order, though we didn't log how the crawl was run.\" tabindex=\"0\"><b>a crawler</b></span> that saved the raw HTML alongside text",
-  "Each row includes the <b>headline, date, byline</b>, and <span data-tip=\"Full article body, uncleaned.&#10;&#10;The Jang crawl saved only the HTML page, so its 1.25M article texts were extracted afterward.\" tabindex=\"0\"><b>full body text</b></span>",
+  "We have <b>4.83 million articles</b> collected from <span data-tip=\"Dawn, Jang, Nawa-i-Waqt, BBC Urdu, Express, Geo, The News, and Express Tribune.\" tabindex=\"0\">eight Pakistani news websites</span>",
+  "We kept <span data-tip=\"We saved each full web page alongside its parsed fields. On Express and Jang, the URL patterns suggest the collection stepped through story IDs in order, though we didn't log how it was run.\" tabindex=\"0\"><b>the full web page</b></span> alongside each article's text",
+  "Each row includes the <b>headline, date, byline</b>, and <span data-tip=\"Full article body, uncleaned.&#10;&#10;The Jang collection saved only the HTML page, so its 1.25M article texts were extracted afterward.\" tabindex=\"0\"><b>full body text</b></span>",
   "The dataset is split between <b>Urdu</b> (2.77M) and <b>English</b> (2.04M)",
   "Spans <b>1993 to 2026</b>, though active years vary sharply by outlet",
   "Five of the eight are the <span data-tip=\"Estimated monthly visits from Pakistan, October 2026 (Semrush): dawn.com 3.97M, tribune.com.pk 1.82M, jang.com.pk 1.37M, express.pk 1.31M, geo.tv 757K.&#10;&#10;These are modelled estimates of visits, not readers. No source measures what share of online news reading these eight sites account for, and BBC Urdu is not measured on its own.\" tabindex=\"0\"><b>five most visited</b> Pakistani news websites</span>"
@@ -382,7 +382,7 @@ window.SHEET = {
   {
    "label": "Collected",
    "value": "Not recorded",
-   "tip": "We scraped these pages across two runs in 2026 (the second later from another server), but we didn't log exact start or end dates for either run."
+   "tip": "We collected these pages in two runs in 2026 (the second later from another server), but we didn't log exact start or end dates for either run."
   },
   {
    "label": "Audited against live sites",
@@ -471,21 +471,21 @@ window.SHEET = {
    "<b>Geo</b>: stops after 2022, and <span data-tip=\"1.1 million Geo records stored only a URL with no page or text. They are excluded from the 4.83M total.\" tabindex=\"0\">1.1M entries had URLs only</span>",
    "<b>Jang</b>: sparse before 2016; HTML extraction left occasional page clutter in the body",
    "<b>BBC Urdu</b>: roughly 40,000 topic hubs and live-blog pages remain mixed in",
-   "<b>Express</b>: <span data-tip=\"The crawler requested nonexistent story IDs and saved the site's 'Page not found' responses. All 2.28M were dropped before building this table.\" tabindex=\"0\">2.28M crawled pages returned \"Page not found\"</span> (excluded from counts)"
+   "<b>Express</b>: <span data-tip=\"Story IDs that did not exist returned 'Page not found' responses. All 2.28M were dropped before building this table.\" tabindex=\"0\">2.28M Express URLs returned \"Page not found\"</span> (excluded from counts)"
   ]
  },
  "qa": [
   {
    "q": "Does this cover everything these outlets published?",
-   "a": "We don't know yet. We only have the URLs our crawler reached and haven't audited them against the live sites. Dawn has a gap from 2019 to 2024, Geo stops after 2022, and Express Tribune is just a 494-article fragment."
+   "a": "We don't know yet. We only have the URLs we reached and haven't audited them against the live sites. Dawn has a gap from 2019 to 2024, Geo stops after 2022, and Express Tribune is just a 494-article fragment."
   },
   {
    "q": "Why are Express and Geo smaller than Dawn or Jang?",
-   "a": "Most of the Express URLs we crawled (2.28M of 2.71M) returned \"Page not found\" pages and were dropped. On Geo, another 1.1M entries recorded only a bare URL with no text. We plan to re-crawl both to fill in the gaps."
+   "a": "Most of the Express URLs we requested (2.28M of 2.71M) returned \"Page not found\" pages and were dropped. On Geo, another 1.1M entries recorded only a bare URL with no text. We plan to collect both again to fill in the gaps."
   },
   {
    "q": "Why was Jang handled differently?",
-   "a": "The Jang crawl saved each full web page but left the body field blank. We extracted the text from the saved HTML afterward, recovering 1.25M stories and dropping around 327,000 empty pages and repeated sidebar snippets."
+   "a": "The Jang collection saved each full web page but left the body field blank. We extracted the text from the saved HTML afterward, recovering 1.25M stories and dropping around 327,000 empty pages and repeated sidebar snippets."
   },
   {
    "q": "How clean is the text, and are topics tagged?",
@@ -618,7 +618,7 @@ window.SHEET = {
    },
    {
     "column": "text source",
-    "note": "Flags whether the text came straight from the crawler or was extracted later from the saved HTML (all of Jang and 634 Dawn rows)."
+    "note": "Flags whether the text came straight from collection or was extracted later from the saved HTML (all of Jang and 634 Dawn rows)."
    },
    {
     "column": "word count",

@@ -6,8 +6,8 @@ window.SHEET = {
  "title": "Pakistani school textbooks",
  "facts": [
   "<b>563K pages</b> from <span data-tip=\"3,200 books from an online library's textbook archive, 221 current Punjab curriculum PDFs, and 418 comparison files (396 Indian NCERT chapters, 15 Bangladeshi NCTB books, and 7 provincial files).&#10;&#10;102 books were OCR'd a second time, so 16,935 rows are duplicate re-OCR pages.\" tabindex=\"0\">3,839 school textbooks</span>, 92% of them from <b>Punjab</b>",
-  "Downloaded as PDFs and <span data-tip=\"Pages were rendered at 200 DPI and sent through Google Drive OCR between 28 Aug and 9 Sep 2026 (3,421 files).&#10;&#10;Most Indian and Bangladeshi comparison files (414 files) used the embedded PDF text layer instead.\" tabindex=\"0\"><b>OCR'd page by page</b></span> via Google Drive",
-  "Each row has one page's <b>raw OCR text</b> alongside <b>board, grade, subject</b>, and year",
+  "Full text is <span data-tip=\"3,421 scanned PDFs were converted to searchable text page by page; 414 Indian and Bangladeshi comparison files already carried native PDF text.\" tabindex=\"0\"><b>searchable page by page</b></span> across all 3,839 books",
+  "Each row holds one page's <b>extracted text</b> alongside <b>board, grade, subject</b>, and year",
   "Split between <b>Urdu</b> (307K pages) and <b>English</b> (211K), plus <span data-tip=\"Arabic 10,275, Punjabi 10,079, Persian 7,052, Sindhi 2,658, Bengali 142, and 14,900 unknown.&#10;&#10;Language comes from the library catalogue, not script detection.\" tabindex=\"0\">five other languages</span>",
   "Spans <b>1836 to 2025</b>, with 94% of dated pages falling between <b>1974 and 2020</b>"
  ],
@@ -1327,11 +1327,11 @@ window.SHEET = {
    },
    {
     "column": "text",
-    "note": "Raw OCR output. Google Drive pages begin with a byte-order mark and a line of underscores (stripped in this preview)."
+    "note": "Raw extracted page text, uncleaned (formatting artifacts stripped in this preview)."
    },
    {
     "column": "ocr engine",
-    "note": "Google Drive OCR (3,421 files), Gemini vision re-OCR (106 files), or embedded PDF text layer (414 comparison files)."
+    "note": "Text extraction method: main batch OCR (3,421 files), vision-model re-read for dense or tricky pages (106 files), or native PDF text (414 comparison files)."
    },
    {
     "column": "unit",

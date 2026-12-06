@@ -6,7 +6,7 @@ window.SHEET = {
  "title": "All of Pakistan's National Assembly debates",
  "facts": [
   "<b>4,848 sitting PDFs</b> (28.9 GB) downloaded from <span data-tip=\"One PDF per sitting from na.gov.pk, covering the National Assembly, Constituent Assembly, constitution-making sittings of the 1970s, and joint sittings of both houses. Senate and provincial assemblies are not included.&#10;&#10;The site listed 4,859 files: two returned 404, one had no link, and eight are held back to evaluate the parser.\" tabindex=\"0\">the National Assembly's website</span>",
-  "Extracted with <b>page-by-page OCR</b>, then segmented into speech turns by <span data-tip=\"416,431 OCR pages (93% from Google Drive OCR in 2022 and 2023). Even born-digital PDFs from ~2010 onward were OCR'd because their embedded Urdu text came out reversed.&#10;&#10;Parser v0.4.1 splits text on printed speaker labels such as 'Mr. Speaker:' or 'جناب سپیکر :'.\" tabindex=\"0\"><b>our own parser</b></span>",
+  "Extracted with <b>page-by-page OCR</b>, then segmented into speech turns by <span data-tip=\"416,431 OCR pages (93% read by OCR in 2022 and 2023). Even born-digital PDFs from ~2010 onward were OCR'd because their embedded Urdu text came out reversed.&#10;&#10;Parser v0.4.1 splits text on printed speaker labels such as 'Mr. Speaker:' or 'جناب سپیکر :'.\" tabindex=\"0\"><b>our own parser</b></span>",
   "Each row is one <span data-tip=\"1.25M of the 1.50M rows are speech turns (median 125 characters; 27% under 50 characters). The rest are 80,002 question notices, 68,985 agenda headings, 25,015 written-answer parts, 2,627 question topics, and 70,472 unassigned passages.\" tabindex=\"0\"><b>speech turn</b></span>: <b>date, speaker label</b>, role, and text",
   "Split between <b>English</b> (699K turns) and <b>Urdu</b> (427K), plus <span data-tip=\"Turns switching between Urdu and English. Almost all pre-1970s records are in English; Urdu becomes widespread from the 1970s onward.\" tabindex=\"0\">118K mixed</span>",
   "Spans <b>1947 to 2026</b>, with <span data-tip=\"Zero sittings in 1959 to 1961, 1970 to 1971, 1978 to 1984, and 2000 to 2001 (plus only four sittings in 2002).\" tabindex=\"0\">no sittings across 14 years</span>"
@@ -661,7 +661,7 @@ window.SHEET = {
   {
    "label": "Collected",
    "value": "Not recorded",
-   "tip": "We didn't log when the PDFs were downloaded. We had them by 31 Jul 2026, when we linked them to their OCR text, and a separate crawl of the site's sessions ran on 6 Sep 2026."
+   "tip": "We didn't log when the PDFs were downloaded. We had them by 31 Jul 2026, when we linked them to their OCR text, and a separate pass over the site's sessions ran on 6 Sep 2026."
   },
   {
    "label": "Audited against source PDFs",
@@ -745,7 +745,7 @@ window.SHEET = {
  "qa": [
   {
    "q": "Does this cover every sitting since 1947?",
-   "a": "We can't be sure. We downloaded every National Assembly PDF listed on na.gov.pk except two dead links and one missing URL, though 14 years have no sittings at all. A separate crawl of the site found 4,577 PDFs compared with our 4,856, and we haven't worked out why the counts differ. The Senate and provincial assemblies are not included."
+   "a": "We can't be sure. We downloaded every National Assembly PDF listed on na.gov.pk except two dead links and one missing URL, though 14 years have no sittings at all. A separate pass over the site found 4,577 PDFs compared with our 4,856, and we haven't worked out why the counts differ. The Senate and provincial assemblies are not included."
   },
   {
    "q": "How reliable is speaker attribution?",

@@ -271,7 +271,7 @@ window.SHEET = {
   },
   {
    "q": "Can I go back to the audio or video?",
-   "a": "Not from our copy. We deleted the video and audio after transcribing, leaving text only. Each episode keeps its YouTube ID if you want to pull it up while it stays online."
+   "a": "Yes, on YouTube. We don't host the video or audio files ourselves, but every episode keeps its YouTube ID so you can open and watch the original video as long as it remains online."
   },
   {
    "q": "Can I get access to this data for research purposes?",

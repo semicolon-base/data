@@ -159,7 +159,7 @@ a.box.pic:hover,a.box.away:hover,a.box.doc:hover{filter:brightness(.96)}
 // This page shows Pakistani TV only, and adds the daily front pages.
 (function(){const i=SHEETS.findIndex(s=>s.id==='tv-intl');if(i>=0)SHEETS.splice(i,1);
  if(!SHEETS.find(s=>s.id==='akhbar-front-pages'))SHEETS.push({id:'akhbar-front-pages',short:'Daily front pages',q:'news'});
- [['urdu-books','Urdu books'],['tv-dramas','TV dramas'],['chughtai-library','Chughtai Public Library']].forEach(([id,short])=>{if(!SHEETS.find(s=>s.id===id))SHEETS.push({id,short,q:''})})})();
+ [['urdu-books','Urdu books'],['tv-dramas','TV dramas'],['urdu-digests','Urdu digests']].forEach(([id,short])=>{if(!SHEETS.find(s=>s.id===id))SHEETS.push({id,short,q:''})})})();
 
 // ---- which category (sheet) each dataset belongs to ----
 // Only media with more than one category need this. Matched by dataset id where the match is plain.
@@ -176,10 +176,10 @@ const CAT={
 // every television dataset in the store belongs to the TV news sheet
 const catOf=d=>CAT[d.id]||(d.family==='tv'?'tv-pk':undefined);
 // sheets with no dataset in the store list yet: their steps are read from the sheet itself
-const EXTRA={tv:['tv-dramas'],books:['urdu-books','chughtai-library']};
+const EXTRA={tv:['tv-dramas'],books:['urdu-books','urdu-digests']};
 const SO={
  'tv-dramas':{raw:null,away:'Episodes from full-episode playlists on six YouTube channels.',base:['Episode transcripts',/([\d,]+) drama episodes/,'episodes']},
- 'chughtai-library':{raw:['Library files',/We have ([\d,]+) files/,'files'],base:null}};
+ 'urdu-digests':{raw:['Scanned issues',/We have ([\d,]+) issues/,'issues'],base:['Page text',/([\d,]+) pages of text/,'pages']}};
 // ---- data layer: every number below is read from the sheet files or store-data.js ----
 const SVG=(p,s=21)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICON={
@@ -232,14 +232,14 @@ const CSTATS={
  'newspaper-articles':()=>[[F('newspaper-articles',/([\d.]+ million) articles/),'news articles'],[series('newspaper-articles')?word(series('newspaper-articles')):F('newspaper-articles',/from (\w+) Pakistani news websites/),'news websites'],[F('newspaper-articles',/Spans (\d{4} to \d{4})/),'']],
  'akhbar-front-pages':()=>[[F('akhbar-front-pages',/([\d,]+) front pages/),'front pages'],[F('akhbar-front-pages',/front pages from (\d+) Pakistani daily/),'daily newspapers'],[F('akhbar-front-pages',/Spans (\d+ \w+ to \d+ \w+ \d{4})/),'']],
  textbooks:()=>[[F('textbooks',/([\d,]+) school textbooks/),'school textbooks'],[(F('textbooks',/([\d,]+K) pages/)||'').replace('K',',000'),'pages'],[F('textbooks',/Spans (\d{4} to \d{4})/),'']],
- archives:()=>[[F('archives',/(\d+) issues/),'magazine issues'],[F('archives',/([\d,]+) page sides/),'pages'],[F('archives',/Spans (\d{4} to \d{4})/),'']],
+ archives:()=>[[F('archives',/(\d+) issues/),'magazine issues'],[F('archives',/([\d,]+) scanned pages/),'pages'],[F('archives',/Spans (\d{4} to \d{4})/),'']],
  law:()=>[[F('law',/([\d,]+) reported cases/),'court cases'],[(F('law',/PLD \(([\d.]+K) cases\)/)||'').replace(/([\d.]+)K/,(m,a)=>(+a*1000).toLocaleString('en')),'from PLD'],[(F('law',/SCMR \(([\d.]+K)\)/)||'').replace(/([\d.]+)K/,(m,a)=>(+a*1000).toLocaleString('en')),'from SCMR']],
  'tv-pk':()=>STATS('tv'),
  'tv-dramas':()=>[[F('tv-dramas',/([\d,]+) drama episodes/),'drama episodes'],[F('tv-dramas',/from (\d+) dramas/),'dramas'],[F('tv-dramas',/\(([\d,]+) hours\)/),'hours']],
- 'chughtai-library':()=>[[F('chughtai-library',/We have ([\d,]+) files/),'files'],[F('chughtai-library',/for ([\d,]+) items/),'items with pages'],[F('chughtai-library',/([\d,]+) exam-paper files/),'exam-paper files']],
+ 'urdu-digests':()=>[[F('urdu-digests',/We have ([\d,]+) issues/),'issues'],[F('urdu-digests',/of (\d+) titles/),'titles'],[F('urdu-digests',/Spans (\d{4} to \d{4})/),'']],
  'urdu-books':()=>[[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books'],[F('urdu-books',/\(([\d,]+) pages\) carry text/),'pages with text'],[F('urdu-books',/spanning (\d{4} to \d{4})/),'']]};
 function catStats(id){try{return CSTATS[id]().filter(x=>x[0])}catch(e){return []}}
-const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','chughtai-library':'Chughtai library','tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily front pages','parliament':'National Assembly debates','elections':'2024 election forms','textbooks':'School textbooks','archives':'Pakhtoon magazine','law':'Court cases','social-media':'Social media accounts'};
+const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','urdu-digests':'Urdu digests','tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily front pages','parliament':'National Assembly debates','elections':'2024 election forms','textbooks':'School textbooks','archives':'Pakhtoon magazine','law':'Court cases','social-media':'Social media accounts'};
 const STEP=[['Raw originals','as collected'],['Clean text','turned into readable text'],['Computed','labels, topics, and counts'],['Finished tables','ready to use']];
 // "away": the store holds no originals; one line on their format and how they were collected, from the sheet facts
 const FAM=[
@@ -248,7 +248,7 @@ const FAM=[
  {k:'parliament',name:'Parliament',obj:null,pages:['../img/parliament/1948-03-04.jpg','../img/parliament/1986-07-01.jpg','../img/parliament/1967-06-08.jpg'],pic:['../img/parliament/1967-06-08.jpg','50% 3%'],sheets:['parliament']},
  {k:'elections',name:'Elections',obj:'obj/ballot.webp',pic:['../img/elections/na-16_p009.jpg','30% 30%'],sheets:['elections'],away:'Scanned pages of Form 48 from the 2024 general election.'},
  {k:'books',name:'Books and archives',obj:'obj/bookpile.webp',pic:['../img/textbooks/pb.jpg','50% 20%'],sheets:['textbooks','archives','law']},
- {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/pakistan-experience.jpg','50% 50%'],sheets:['social-media'],away:'Account pages and videos from our X crawl and partner-lab tables.'}];
+ {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/pakistan-experience.jpg','50% 50%'],sheets:['social-media'],away:'Account pages and videos from our X collection and partner-lab tables.'}];
 // three stats in units a person knows; a stat is dropped if its source no longer says it
 function STATS(k){const s={
  tv:()=>[[F('tv-pk',/([\d,]+) videos/),'videos'],[F('tv-pk',/([\d,]+) hours of speech/),'hours of speech'],[word(series('tv-pk')),'Pakistani channels']],

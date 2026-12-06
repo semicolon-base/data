@@ -5,11 +5,10 @@ window.SHEET = {
  "family": "Books",
  "title": "Archive of Urdu books",
  "facts": [
-  "We have <b>1,356 Urdu books</b> and literary magazine volumes from <span data-tip=\"Uploaded to the Internet Archive by the Ibteda Digitization Project, in its ibteda collection.&#10;&#10;1,363 PDFs and one EPUB; eight books come in two PDFs. 463,343 scanned pages in all, median 271 pages a book.\" tabindex=\"0\">Internet Archive's Ibteda collection</span>",
-  "We downloaded the <b>PDFs</b> in Sep 2026, with the <span data-tip=\"The Archive OCRs uploads itself: Tesseract on 1,038 books and ABBYY FineReader on nine. The text sits as a hidden layer in each PDF, and we read it out with pdftotext.&#10;&#10;We have done no OCR of our own on these books.\" tabindex=\"0\"><b>machine OCR</b></span> the Archive had already added",
-  "<b>1,051 books</b> (356,564 pages) carry text; the other <b>304</b> are <span data-tip=\"A page counts as text when it yields 50 or more characters. A text page holds a median of 925 characters; 358M characters in all.&#10;&#10;The 304 scan-only books hold 98,746 pages. The EPUB was not measured.\" tabindex=\"0\"><b>scans only</b></span>",
-  "Mostly <b>Urdu</b>, spanning <b>1821 to 2019</b>, with 86% of dated books from the <span data-tip=\"Years come from the Archive record for 868 books; 487 have none.&#10;&#10;The OCR language was set to Urdu on 956 PDFs, Persian on 53, and English on 28.\" tabindex=\"0\"><b>1940s to 1990s</b></span>",
-  "We also hold <b>2,139 scanned issues</b> of <span data-tip=\"Khawateen (330 issues), Shuaa (317), Kiran (230), Pakeeza (196), Hina (134), Suspense (121), Jasoosi (112), and 29 more titles, 1969 to 2026. 2,303 PDFs, 83.6 GB.&#10;&#10;Of 15 issues drawn at random, none had OCR text; a few carry only a site watermark as text.\" tabindex=\"0\">36 Urdu digest magazines</span>, <b>not yet OCR'd</b>"
+  "We have <b>1,356 Urdu books</b> and literary magazine volumes (essays, poetry, criticism, Ghalib studies, and classics like Nuqoosh) from <span data-tip=\"Uploaded to the Internet Archive by the Ibteda Digitization Project.&#10;&#10;1,363 PDFs and one EPUB; eight books come in two PDFs. 463,343 scanned pages in all, median 271 pages a book.\" tabindex=\"0\">the Ibteda digital library</span>",
+  "Spans <b>1821 to 2019</b>, with 86% of dated books published between the <span data-tip=\"Publication years come from the catalogue record for 868 books; 487 have no recorded year.&#10;&#10;Most books are in Urdu, with 53 in Persian and 28 in English.\" tabindex=\"0\"><b>1940s and 1990s</b></span>",
+  "<b>1,051 books</b> (356,564 pages) are <span data-tip=\"Text comes from the Internet Archive's built-in text layer, which has not yet been re-processed or cleaned.&#10;&#10;The remaining 304 books (98,746 pages) are image scans only, not yet searchable.\" tabindex=\"0\"><b>searchable as text</b></span>; the other <b>304</b> are image scans only",
+  "The <b>2,139 issues of Urdu digests</b> we hold (1969 to 2026) have <a href=\"sheet.html?d=urdu-digests\">their own sheet</a>"
  ],
  "actions": [
   {
@@ -2255,26 +2254,25 @@ window.SHEET = {
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "OCR accuracy has not been measured; on five pages we spot-checked, most words came out misread or joined",
-   "<b>Scans only</b>: <span data-tip=\"The Archive never OCR'd them. Eight books whose record names an OCR engine still gave no text, and five with no engine on record did give text.\" tabindex=\"0\">304 books (98,746 pages)</span> have no text layer",
-   "<b>Urdu digests</b> (1969 to 2026): 2,139 issues of 36 magazines are scans with no text",
-   "<b>Internet Archive books</b>: <span data-tip=\"The wiki records about 100,000 Internet Archive Urdu books on a collaborator's machine, with Surya OCR and a sample file. No copy of the books or the OCR is on our cluster, and we have not counted them.\" tabindex=\"0\">about 100,000 more books</span> OCR'd with Surya are on a collaborator's machine, not with us",
-   "<b>Years</b>: 487 books have none, and the rest were typed by uploaders, not read from title pages",
-   "<b>No table yet</b>: the text sits inside the PDFs and has to be read out before use"
+   "<b>Search accuracy</b>: full-text search on older Urdu scans is unreliable right now; many words come out misread or joined together",
+   "<b>Not yet searchable</b>: <span data-tip=\"304 books (98,746 pages) are image scans only with no searchable text yet.\" tabindex=\"0\">304 books</span> are image scans only",
+   "<b>Missing publication years</b>: 487 books have no recorded year, and existing years come from uploader entries rather than title pages",
+   "<b>Inconsistent subjects</b>: topic labels mix genres (Poetry, History) with magazine titles (Nuqoosh, Nigar)",
+   "<b>Broader collection</b>: <span data-tip=\"2,188 more Urdu books from the Internet Archive, with their text, are held apart and are not yet part of this sheet.\" tabindex=\"0\">2,188 more Urdu books</span> are not yet integrated here"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover all our transcribed Urdu books?",
-   "a": "No. This is one library collection of 1,356 books, and 304 of them have no text. A collaborator's machine holds about 100,000 more Internet Archive books with Surya OCR, and our 2,139 digest issues are scans only; neither has text on our cluster."
+   "q": "Does this cover all of our Urdu books?",
+   "a": "No. This sheet covers one 1,356-book literary collection (of which 1,051 are currently searchable as text). The Urdu digests are on a sheet of their own, and 2,188 more Urdu books from the Internet Archive have not been integrated yet."
   },
   {
-   "q": "How good is the OCR?",
-   "a": "We haven't measured it, and it looks poor on the pages we spot-checked. Most words came out misread or joined together, as the samples show. All of the text is the Archive's own OCR; we haven't re-OCR'd any book."
+   "q": "How reliable is text search?",
+   "a": "Not reliable yet. The searchable text comes straight from automated scans on the Internet Archive, and many Urdu words are misread or joined together. You can read the original PDF pages clearly, but keyword counts will undercount until we re-process the scans."
   },
   {
    "q": "What about the Urdu digests?",
-   "a": "We have the scans, not the text. 2,303 PDFs hold 2,139 issues of 36 magazines from 1969 to 2026, led by Khawateen (330), Shuaa (317), and Kiran (230). A collaborator is OCRing them with Google, and that text has not reached us."
+   "a": "They have their own sheet now: 2,139 issues of 36 titles from 1969 to 2026, led by Khawateen, Shuaa, and Kiran, with the text of every page. See <a href=\"sheet.html?d=urdu-digests\">their own sheet</a>."
   },
   {
    "q": "Can I trust the years and topics?",

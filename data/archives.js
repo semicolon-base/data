@@ -1,86 +1,35 @@
-// One data sheet. Every fact here comes from the dataset cards, their METHODS.md, the build notes, the profile, and queries run on 2026-12-01.
+// One data sheet. Reworked 2026-12-06 from the review comments: what the magazine is comes first, the status box is gone,
+// each example question carries an answer counted on pakhtoon-pages that day, and reliability sits under gaps.
 window.SHEET = {
  "id": "archives",
- "kind": "Raw data",
+ "kind": "Archive",
  "family": "Magazines and archives",
  "title": "Pakhtoon, a Pashto magazine from Peshawar",
  "facts": [
-  "<b>7,344 page sides</b> across <span data-tip=\"Pakhtoon was published in Peshawar by the Khudai Khidmatgar movement (median 52 sides and 24 articles per issue). Each photographed two-page spread becomes two rows, right side first.\" tabindex=\"0\"><b>111 issues</b> of Pakhtoon</span>",
-  "Extracted from <span data-tip=\"A collaborator photographed the physical spreads. An external pipeline ran Gemini vision OCR, English machine translation, article segmentation, and a translation audit (snapshot fetched 27 Aug 2026).\" tabindex=\"0\"><b>photographed spreads</b></span> via Gemini OCR and <b>machine translation</b>",
-  "Each row has one page side's <b>Pashto OCR text</b> and <b>English translation</b>",
-  "Bundled with <span data-tip=\"pakhtoon-articles: 3,263 machine-segmented pieces (1,749 articles, 471 poems, 345 editorials, 234 news, 72 letters) with titles, bylines, and page spans, but no text of their own.&#10;&#10;ghalib-library-catalogue: an unrelated spreadsheet of 1,051 Urdu novels (855) and translations (196) from Lahore's Ghalib Library, received 20 Aug 2026.\" tabindex=\"0\"><b>3,263 indexed articles</b> and a <b>1,051-book library catalogue</b></span>",
-  "Spans <b>1928 to 1960</b>, with surviving issues in only <b>14 of those 33 years</b>"
+  "<b>Pakhtoon</b> (پښتون) is a Pashto-language magazine, <span data-tip=\"Abdul Ghaffar Khan founded the monthly on his return from the Hajj in May 1928 (Wikipedia, &quot;Abdul Ghaffar Khan&quot;). One account in Dawn dates the launch to 1927 (&quot;Milestones in Pushto literature&quot;). The earliest issue we hold is dated 1 May 1928.\" tabindex=\"0\">first published in <b>May 1928</b></span> by Khan Abdul Ghaffar Khan (Bacha Khan)",
+  "It became the main publication of the nonviolent <b>Khudai Khidmatgar</b> movement, and a home for Pashtun political and literary writing",
+  "Written in <b>Pashto</b> and published in Peshawar, it carries <span data-tip=\"Of the 3,263 pieces in our copy, a first sorting by machine gives 1,749 articles, 471 poems, 345 editorials, 234 news items, and 72 readers' letters.\" tabindex=\"0\">essays, poems, editorials, news, and readers' letters</span> on politics, history, and literature",
+  "It was <span data-tip=\"Dawn records that it was closed in 1930, when Bacha Khan was arrested, and started again in 1931; after several closures and re-launches it was banned in 1948 (&quot;Milestones in Pushto literature&quot;, 22 Feb 2009). A cover from 2021 shows the magazine in print again.\" tabindex=\"0\">closed and banned more than once</span>, before and after 1947, and was in print again by 2021",
+  "Spans <b>1928 to 1960</b> in our copy, which holds issues from <span data-tip=\"1928, 1929, 1930, 1931, 1934, 1938, 1939, 1940, 1945, 1946, 1947, 1956, 1957, and 1960.\" tabindex=\"0\">14 of those 33 years</span>",
+  "We have archived 7,344 scanned pages across <b>111 issues</b>, each page with its Pashto text and an English translation"
  ],
  "actions": [
   {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Search and count the magazine pages.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. Collection text stays internal pending consent."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
+   "label": "Open the archive",
+   "href": "https://pakhtoon.semicolon.pk/",
+   "primary": true,
+   "tip": "Read and search every issue, in Pashto and in English."
   }
  ],
  "coverage": {
-  "label": "Pakhtoon holdings by year",
+  "label": "Scanned pages by year",
   "firstYear": 1928,
-  "unit": "items",
+  "unit": "pages",
   "series": [
    {
-    "name": "Issues",
-    "unit": "issues",
-    "tip": "Distinct issues per year (111 total, median 52 page sides per issue).",
-    "total": 111,
-    "span": "1928 to 1960",
-    "counts": [
-     8,
-     12,
-     3,
-     4,
-     0,
-     0,
-     1,
-     0,
-     0,
-     0,
-     11,
-     7,
-     16,
-     0,
-     0,
-     0,
-     0,
-     13,
-     30,
-     2,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     0,
-     0,
-     1
-    ]
-   },
-   {
-    "name": "Page sides",
-    "unit": "page sides",
-    "tip": "Total photographed page sides (2 rows per two-page spread).",
+    "name": "Scanned pages",
+    "unit": "pages",
+    "tip": "Pages we hold for each year. A year with no line has no issue in our copy.",
     "total": 7344,
     "span": "1928 to 1960",
     "counts": [
@@ -118,170 +67,9 @@ window.SHEET = {
      0,
      56
     ]
-   },
-   {
-    "name": "With OCR text",
-    "unit": "sides with OCR",
-    "tip": "Page sides with non-empty Pashto OCR text (83% of all sides; drops to 67% in 1946 and 1947).",
-    "total": 6087,
-    "span": "1928 to 1960",
-    "counts": [
-     443,
-     606,
-     130,
-     477,
-     0,
-     0,
-     117,
-     0,
-     0,
-     0,
-     816,
-     740,
-     1106,
-     0,
-     0,
-     0,
-     0,
-     341,
-     939,
-     63,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     49,
-     205,
-     0,
-     0,
-     55
-    ]
-   },
-   {
-    "name": "With a scan",
-    "unit": "sides with scans",
-    "tip": "Page sides whose photograph exists in the source repo (missing for all of 1945 and 94% of 1940).",
-    "total": 5520,
-    "span": "1928 to 1960",
-    "counts": [
-     462,
-     638,
-     132,
-     548,
-     0,
-     0,
-     122,
-     0,
-     0,
-     0,
-     942,
-     754,
-     84,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1412,
-     94,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     56,
-     220,
-     0,
-     0,
-     56
-    ]
-   },
-   {
-    "name": "Articles",
-    "unit": "articles",
-    "tip": "Machine-segmented pieces in pakhtoon-articles (articles, poems, editorials, news, announcements, letters).",
-    "total": 3263,
-    "span": "1928 to 1960",
-    "counts": [
-     203,
-     287,
-     58,
-     191,
-     0,
-     0,
-     44,
-     0,
-     0,
-     0,
-     439,
-     408,
-     583,
-     0,
-     0,
-     0,
-     0,
-     190,
-     661,
-     43,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     21,
-     107,
-     0,
-     0,
-     28
-    ]
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No",
-   "tip": "Snapshot of the external repository fetched on 27 Aug 2026. The source repository may still change."
-  },
-  {
-   "label": "Collected",
-   "value": "Aug 2026",
-   "tip": "We fetched the OCR and translation files from the external repository on 27 Aug 2026, and received the library catalogue on 20 Aug 2026. We don't know when the collaborator photographed the magazine."
-  },
-  {
-   "label": "Audited against scans",
-   "value": "No"
-  },
-  {
-   "label": "Latest issue",
-   "value": "July 1960",
-   "tip": "Last issue is labeled 1960-07 (month precision only). Earliest is 1 May 1928."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "By machine",
-   "tip": "The external pipeline generated keywords, people, places, and a topic cluster for each side. None have been checked."
-  },
-  {
-   "label": "Table built",
-   "value": "30 Nov 2026"
-  },
-  {
-   "label": "Access",
-   "value": "By email",
-   "tip": "Email hello@semicolon.pk to ask for the data for research."
-  }
- ],
  "samples": {
   "label": "Seven pictures from the magazine, 1928 to 1956",
   "style": "covers",
@@ -467,42 +255,70 @@ window.SHEET = {
   ]
  },
  "questions": [
-  "How often does Pakhtoon mention <b>Kabul</b> or <b>Amanullah Khan</b> across issues?",
-  "Did talk of <b>independence</b> pick up in the 1940s compared with 1928 to 1931?",
-  "When and how did the magazine write about <b>Pashtun women</b>?",
-  "Where and how often does the magazine report on <b>jirgas</b> and public meetings?"
+  {
+   "q": "How often does Pakhtoon mention <b>Kabul</b> or <b>Amanullah Khan</b> across issues?",
+   "a": "Kabul appears on 299 of the 6,087 pages that have text, in 90 of the 111 issues. Amanullah Khan is named on 156 pages, and 132 of them are from 1928 to 1931: he is on 8% of pages in those years and under 1% afterwards.",
+   "explore": {
+    "href": "https://pakhtoon.semicolon.pk/?q=Kabul&scope=pages",
+    "label": "Explore more in the archive"
+   }
+  },
+  {
+   "q": "Did talk of <b>independence</b> pick up in the 1940s compared with 1928 to 1931?",
+   "a": "Not in the issues we hold. Words for independence or freedom (آزادي, independence, freedom) are on 18.6% of pages from 1928 to 1931 (308 of 1,656) and on 19.3% of pages from the 1940s (472 of 2,449). The highest year is 1931, at 30%.",
+   "explore": {
+    "href": "https://pakhtoon.semicolon.pk/?q=independence&scope=pages",
+    "label": "Explore more in the archive"
+   }
+  },
+  {
+   "q": "When and how did the magazine write about <b>Pashtun women</b>?",
+   "a": "Women (ښځه, زنانه, woman, women) are mentioned on 242 pages in 82 issues: on 6% of pages from 1928 to 1931 (102 of 1,656) and 3% from 1945 to 1947 (46 of 1,343). A count says when, not how; reading the pieces is the next step.",
+   "explore": {
+    "href": "https://pakhtoon.semicolon.pk/?q=women&scope=pages",
+    "label": "Explore more in the archive"
+   }
+  },
+  {
+   "q": "Where and how often does the magazine report on <b>jirgas</b> and public meetings?",
+   "a": "Jirgas come up on 289 pages in 75 issues. They are densest in 1930 (16% of pages) and 1939 (12%), against 2% to 5% in most other years.",
+   "explore": {
+    "href": "https://pakhtoon.semicolon.pk/?q=jirga&scope=pages",
+    "label": "Explore more in the archive"
+   }
+  }
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "We haven't checked any page against its original photograph",
-   "<b>Missing years</b> (1928 to 1960): issues survive in only 14 of 33 years, with nothing from 1948 to 1955",
-   "<b>Empty sides</b>: <span data-tip=\"1,077 sides also lack English translations. Losses peak in the 1940s: 360 of 1,466 sides in 1940 and 473 of 1,412 in 1946 are blank.\" tabindex=\"0\">1,257 sides have no OCR text</span>, mixing genuinely blank leaves with failed reads",
-   "<b>Missing scans &amp; skipped audit</b>: <span data-tip=\"Photos are missing for all of 1945, 94% of 1940, and 8% of 1938. The external translation audit flagged 858 spreads (1,716 sides) outside the 1940s, including 92% of 1938, and never checked any of the 1,666 spreads from the 1940s.\" tabindex=\"0\">912 spreads lack scans</span>, and the translation audit skipped the 1940s entirely",
-   "<b>Misread printed years</b>: <span data-tip=\"OCR frequently misreads the third Pashto digit: e.g., the 21 April 1940 masthead reads ۱۹۲۰ (1920), and the translation copies it verbatim. Always use the issue label for dates, not years in the text.\" tabindex=\"0\">1,007 sides from 1938 onward</span> print a 192x year in the OCR text",
-   "<b>Article boundaries</b>: segmented automatically; <span data-tip=\"484 of 3,263 articles are flagged as bundled or split, and one single page side belongs to 13 articles, so joining articles to pages pulls in neighboring pieces.\" tabindex=\"0\">618 page sides are shared</span> across multiple articles"
+   "We haven't checked the text of any page against the printed page",
+   "<b>Missing years</b>: we hold issues from only 14 of the 33 years, with <span data-tip=\"No issue from 1932 to 1933, 1935 to 1937, 1941 to 1944, 1948 to 1955, or 1958 to 1959. Dawn dates a ban to 1948, which may explain the longest gap. For the others we do not know which are bans and which are copies nobody could find.\" tabindex=\"0\">nothing from 1948 to 1955</span>",
+   "<b>Missing page images</b>: <span data-tip=\"All of 1945, most of 1940, and part of 1938. The text of these pages is here, but the picture of the page is not.\" tabindex=\"0\">1,824 pages have text but no scan</span> to check it against",
+   "<b>Worn copies</b>: faded, stained, or torn pages are read badly by machine, and <span data-tip=\"Blank leaves and failed readings cannot be told apart. The losses are heaviest in 1940 and 1946.\" tabindex=\"0\">1,257 pages came out with no text at all</span>",
+   "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is a machine translation, so <span data-tip=\"A check of the translations flagged 858 spreads and never looked at the 1940s. Printed years are often misread: a 1940 masthead reads as 1920. Use the issue date, not a year inside the text.\" tabindex=\"0\">both carry errors</span>; use the English to find a topic, not to quote",
+   "<b>Article boundaries</b>: articles were cut out of the pages by a language model, so <span data-tip=\"484 of the 3,263 articles are marked as joined to a neighbour or split in two, and 618 pages are shared by more than one article.\" tabindex=\"0\">some run into their neighbours</span>"
   ]
  },
  "qa": [
   {
-   "q": "Does this cover every issue of Pakhtoon ever published?",
-   "a": "No. We have 111 issues spanning 14 of the 33 years between 1928 and 1960, with no issues from 1948 to 1955. The archive doesn't record whether missing years reflect publication bans or lost copies."
+   "q": "Where do these copies come from?",
+   "a": "From printed issues gathered door to door from people who had kept them, and from the Bacha Khan Markaz in Peshawar. A collaborator photographed every page. We know of no library that holds a full run."
   },
   {
-   "q": "How reliable are the Pashto OCR and English translations?",
-   "a": "We haven't measured their accuracy, and both are visibly noisy. No page has been checked against its photo, and the English is often stiff or garbled, useful for spotting topics but not for direct quotes. The external audit flagged 858 spreads (including 92% of 1938) and skipped the 1940s completely, and we don't know whether flagged spreads were ever fixed."
+   "q": "What is a page, and what is an article?",
+   "a": "The magazines were photographed as open spreads, two pages at a time. Each side of a spread is one page here, 7,344 in all. An article is one piece of writing (an essay, a poem, an editorial, a news item, a letter) that we cut out of those pages afterwards. It can start on one page and end on another. We found 3,263."
   },
   {
-   "q": "Can I inspect the original page photographs?",
-   "a": "Yes, for 75% of page sides, where each row links directly to its scan. The other 1,824 sides (912 spreads, covering all of 1945 and 94% of 1940) have no photograph in the source repository."
+   "q": "Which issues are missing?",
+   "a": "Most of them. We hold 111 issues: 27 from 1928 to 1931, one from 1934, 34 from 1938 to 1940, 45 from 1945 to 1947, and four from 1956 to 1960. Every other year is empty, and the magazine went on after 1960, so this is a part of its run and not the whole."
   },
   {
-   "q": "How does the companion articles table work?",
-   "a": "It stores 3,263 machine-segmented pieces (1,749 articles, 471 poems, 345 editorials, 234 news items, 72 letters) as pointers to page sides rather than separate text. Most (72.5%) are unsigned, and the remaining 746 raw bylines haven't been standardized (even Bacha Khan appears under four different spellings)."
+   "q": "Can I see the original pages?",
+   "a": "Yes, for 5,520 of the 7,344 pages. The archive shows the photograph of the page beside its text. The other 1,824 pages have text only."
   },
   {
-   "q": "Why is the Ghalib Library catalogue mentioned here?",
-   "a": "It currently sits in the same archive family as a separate 1,051-row table: a Lahore library's spreadsheet of 855 novels and 196 translations (96% Urdu, mostly published in Karachi and Lahore). The spreadsheet is messy: it has shifted header rows, repeated accession numbers, 288 undated entries, and every novel's condition filled in as 'fine'."
+   "q": "Can I read it without knowing Pashto?",
+   "a": "Yes. Every page with text has an English translation made by machine, and the archive can be searched in either language. The translation is good enough to follow a piece and find a topic."
   },
   {
    "q": "Can I get access to this data for research purposes?",
@@ -510,7 +326,7 @@ window.SHEET = {
   }
  ],
  "table": {
-  "label": "Table preview: Pakhtoon page sides",
+  "label": "Table preview: Pakhtoon pages",
   "columns": [
    {
     "name": "issue",
@@ -519,12 +335,12 @@ window.SHEET = {
    },
    {
     "name": "side",
-    "tip": "Right or left side of the photographed spread",
+    "tip": "Right or left page of the open spread",
     "width": "7%"
    },
    {
     "name": "pashto",
-    "tip": "Raw Pashto OCR text (truncated here)",
+    "tip": "Pashto text read off the page (cut short here)",
     "width": "29%"
    },
    {
@@ -534,12 +350,12 @@ window.SHEET = {
    },
    {
     "name": "scan",
-    "tip": "Whether the source repository has the page photograph",
+    "tip": "Whether we have the picture of the page",
     "width": "7%"
    },
    {
     "name": "audit",
-    "tip": "Translation audit flag from the external pipeline",
+    "tip": "Flag from a check of the translation",
     "width": "9%"
    },
    {
@@ -611,25 +427,26 @@ window.SHEET = {
    },
    {
     "column": "pashto",
-    "note": "Unchecked Gemini OCR of the photographed spread. Blank on 1,257 sides (both blank leaves and failed reads); printed years are often misread."
+    "note": "Pashto text as read off the page by machine, unchecked. Blank on 1,257 pages; printed years are often misread."
    },
    {
     "column": "english",
-    "note": "Machine translation of the Pashto OCR (blank on 1,077 sides). Useful for spotting topics, not reliable for direct quotes."
+    "note": "Machine translation of the Pashto text (blank on 1,077 pages). Good for finding a topic, not for quoting."
    },
    {
     "column": "scan",
-    "note": "Whether the source repository contains the page image. False on 1,824 sides, mostly from 1938 to 1945."
+    "note": "Whether we have the picture of the page. No on 1,824 pages, mostly from 1938 to 1945."
    },
    {
     "column": "audit",
-    "note": "'mismatch' where the external check flagged the translation (1,716 sides). Blank means either unflagged or unchecked (the entire 1940s went unchecked)."
+    "note": "'mismatch' where a check flagged the translation (1,716 pages). Blank means not flagged or not checked; the 1940s were never checked."
    },
    {
     "column": "articles",
-    "note": "Count of segmented articles referencing this side. 1,060 sides belong to zero articles; 618 belong to two or more (up to 13)."
+    "note": "How many articles touch this page. 1,060 pages belong to no article; 618 belong to two or more."
    }
   ],
-  "fine": "Remaining 15 columns store parsed dates and precision flags, IDs, scan paths, audit reasons, and unchecked machine-generated keywords and topic clusters."
- }
+  "fine": "The other 15 columns hold dates, page ids, picture paths, and machine-made keywords and topics that nobody has checked."
+ },
+ "lead": "<b>7,344 scanned pages</b>"
 };

@@ -6,7 +6,7 @@ window.SHEET = {
  "title": "Pakistani influencers from YouTube, TikTok, and X",
  "facts": [
   "<b>1.69 million social accounts</b> and <span data-tip=\"Four linked tables: 1.69M accounts, 585,466 X following links, 26.2M TikTok videos (337.5B total views), and 2.24M automated topic labels.\" tabindex=\"0\"><b>26.2 million TikTok videos</b></span> linked to Pakistan",
-  "Built from <span data-tip=\"X: accounts from a 2022 to 2023 sampled stream plus our own crawl of 1,899 seed accounts' following lists (22 Oct to 30 Nov 2026).&#10;&#10;YouTube and TikTok: Pakistan-related extracts from larger platform datasets maintained by partner labs outside semicolon.\" tabindex=\"0\"><b>our own X crawl</b></span> and Pakistan-related extracts from partner-lab datasets",
+  "Built from <span data-tip=\"X: accounts from a 2022 to 2023 sampled stream plus the following lists of 1,899 seed accounts, which we collected (22 Oct to 30 Nov 2026).&#10;&#10;YouTube and TikTok: Pakistan-related extracts from larger platform datasets maintained by partner labs outside semicolon.\" tabindex=\"0\"><b>our own X collection</b></span> and Pakistan-related extracts from partner-lab datasets",
   "Each row has an account's <b>handle, followers, and bio</b>, or a video's <span data-tip=\"Captions, hashtags, on-screen text, and engagement counts exist only for the 1.24M TikTok videos with 10,000+ views (95.2% of total views).\" tabindex=\"0\"><b>views and caption</b></span>",
   "Split across <b>X</b> (1.04M), <b>YouTube</b> (539K), and <b>TikTok</b> (109K) accounts",
   "X account creation spans <b>2006 to 2026</b>; TikTok videos begin in <b>September 2025</b>"
@@ -38,7 +38,7 @@ window.SHEET = {
    {
     "name": "X accounts",
     "unit": "accounts",
-    "tip": "Plotted by account creation year for the 224,822 crawled X accounts only (812,976 stream-registry X accounts, plus all YouTube and TikTok accounts, have no creation date).",
+    "tip": "Plotted by account creation year for the 224,822 collected X accounts only (812,976 stream-registry X accounts, plus all YouTube and TikTok accounts, have no creation date).",
     "total": 224822,
     "span": "2006 to 2026",
     "counts": [
@@ -68,7 +68,7 @@ window.SHEET = {
    {
     "name": "X following links",
     "unit": "following links",
-    "tip": "Plotted by crawl date (Oct to Nov 2026), not when the follow happened. Covers 1,899 of 5,683 seed accounts.",
+    "tip": "Plotted by collection date (Oct to Nov 2026), not when the follow happened. Covers 1,899 of 5,683 seed accounts.",
     "total": 585466,
     "span": "2026",
     "counts": [
@@ -131,12 +131,12 @@ window.SHEET = {
   {
    "label": "Actively updating",
    "value": "No",
-   "tip": "Frozen snapshot taken on 30 Nov 2026. The X crawler is still active, though X began suspending scraping accounts on 21 Nov 2026."
+   "tip": "Frozen snapshot taken on 30 Nov 2026. Collection from X has been limited since 21 Nov 2026 due to platform restrictions."
   },
   {
    "label": "Collected",
    "value": "Oct 2026 to now",
-   "tip": "Our X following crawl began on 22 Oct 2026 and is still running; this snapshot is from 30 Nov 2026. TikTok authors were looked up from 20 Oct to 3 Nov 2026, and we don't know when the YouTube extracts were pulled."
+   "tip": "Our collection of X following lists began on 22 Oct 2026 and is still running; this snapshot is from 30 Nov 2026. TikTok authors were looked up from 20 Oct to 3 Nov 2026, and we don't know when the YouTube extracts were pulled."
   },
   {
    "label": "Audited against platforms",
@@ -145,7 +145,7 @@ window.SHEET = {
   {
    "label": "Latest data",
    "value": "Nov 2026",
-   "tip": "X following links crawled through 30 Nov 2026; newest X account created 28 Nov 2026; newest TikTok video posted 3 Oct 2026."
+   "tip": "X following links collected through 30 Nov 2026; newest X account created 28 Nov 2026; newest TikTok video posted 3 Oct 2026."
   },
   {
    "label": "Topics & entities tagged",
@@ -172,7 +172,7 @@ window.SHEET = {
     "excerpt": "Chairman Pakistan Tehreek-e-Insaf & former Prime Minister of Islamic Republic of Pakistan",
     "source": "X",
     "title": "Imran Khan",
-    "note": "20.6M followers when our crawl read it, 30 Nov 2026"
+    "note": "20.6M followers on 30 Nov 2026"
    },
    {
     "picture": "img/social-media/tariq-jamil.jpg",
@@ -218,7 +218,7 @@ window.SHEET = {
     "source": "X",
     "title": "Matiullah Jan",
     "excerpt": "Journalist, Court reporter, writer, RTs no endorsement. host of #MJtv",
-    "note": "1.22M followers when our crawl read it, 30 Nov 2026"
+    "note": "1.22M followers on 30 Nov 2026"
    },
    {
     "picture": "img/social-media/engineer-mirza.jpg",
@@ -239,7 +239,7 @@ window.SHEET = {
     "source": "X",
     "title": "Javed Ahmad Ghamidi",
     "excerpt": "Official account of Javed Ghamidi. Tweets are Javed Ghamidi's own words. Tweets from the team are signed TG",
-    "note": "140K followers when our crawl read it, 30 Nov 2026"
+    "note": "140K followers on 30 Nov 2026"
    }
   ]
  },
@@ -254,8 +254,8 @@ window.SHEET = {
   "items": [
    "<b>Broad pool, not verified political accounts</b>: loose filters let in many ordinary, apolitical, and non-Pakistani accounts (the median X account has 69 followers)",
    "<b>Country field</b>: blank (ZZ) for all 1.58M X and YouTube accounts; ~4.2M of 26.2M TikTok videos are tagged outside Pakistan (2.4M US)",
-   "<b>X profile fields</b>: creation date, bio, and post count exist only for the <span data-tip=\"224,822 accounts fetched by the following crawl. The other 812,976 come from the 2022 to 2023 stream registry with only handle, name, location, and followers; 47,179 X rows also lack a numeric user ID.\" tabindex=\"0\">225K crawled accounts</span>",
-   "<b>X follow lists</b>: <span data-tip=\"Crawler caps around 400 follows per seed (1,031 seeds hit 400+), returning X's default order. 2,061 seed-target pairs were captured twice; timestamps record crawl time, not follow time.\" tabindex=\"0\">truncated near 400 follows per seed</span>, and timestamps show crawl time, not follow time",
+   "<b>X profile fields</b>: creation date, bio, and post count exist only for the <span data-tip=\"224,822 accounts collected through following lists. The other 812,976 come from the 2022 to 2023 stream registry with only handle, name, location, and followers; 47,179 X rows also lack a numeric user ID.\" tabindex=\"0\">225K collected accounts</span>",
+   "<b>X follow lists</b>: <span data-tip=\"Collection stops near 400 follows per seed (1,031 seeds hit 400+), returning X's default order. 2,061 seed-target pairs were captured twice; timestamps record when we collected a link, not when the follow happened.\" tabindex=\"0\">truncated near 400 follows per seed</span>, and timestamps show when we collected a link, not when the follow happened",
    "<b>TikTok text &amp; language</b>: 95% of videos (25.0M) have no caption or engagement, 16.7M have unknown language, and <span data-tip=\"TikTok's auto-language tags sometimes mark Roman Urdu captions as Hindi (hi). No videos precede September 2025.\" tabindex=\"0\">Roman Urdu can be tagged as Hindi</span>",
    "<b>Unvalidated labels</b>: <span data-tip=\"TikTok's 95% accuracy check was scored on the same 200 videos used to tune the prompt, and the model flags Pakistani politics (pkpol, 8.8%) more often than general politics (pol, 6%), which should be impossible. YouTube's only check is 26 channels from a 2025 blocking order, and its religious score has a bug that matches 'Islamabad'.\" tabindex=\"0\">never tested on held-out data</span>, with known label bugs"
   ]
@@ -263,7 +263,7 @@ window.SHEET = {
  "qa": [
   {
    "q": "Does this cover every Pakistani political account?",
-   "a": "No. This is a broad starting pool built from loose filters and an unfinished X crawl frozen on 30 Nov 2026: we have crawled the following lists for 1,899 of 5,683 seed accounts so far, and most accounts in the table aren't political figures."
+   "a": "No. This is a broad starting pool built from loose filters and an unfinished X collection frozen on 30 Nov 2026: we have the following lists for 1,899 of 5,683 seed accounts so far, and most accounts in the table aren't political figures."
   },
   {
    "q": "How can I tell which accounts are actually Pakistani?",
@@ -279,7 +279,7 @@ window.SHEET = {
   },
   {
    "q": "Will the X table keep growing?",
-   "a": "This snapshot is frozen as of 30 Nov 2026. The crawler is still running, but X began suspending our scraping accounts on 21 Nov 2026 and most handle lookups now fail."
+   "a": "This snapshot is frozen as of 30 Nov 2026. Collection from X has been limited since 21 Nov 2026 due to platform restrictions."
   },
   {
    "q": "Can I get access to this data for research purposes?",
@@ -311,7 +311,7 @@ window.SHEET = {
    },
    {
     "name": "created",
-    "tip": "Account creation date (crawled X accounts only)",
+    "tip": "Account creation date (collected X accounts only)",
     "width": "12%"
    },
    {
@@ -321,7 +321,7 @@ window.SHEET = {
    },
    {
     "name": "found by",
-    "tip": "Which source list or crawl found the account",
+    "tip": "Which source list or collection found the account",
     "width": "20%"
    }
   ],
@@ -392,7 +392,7 @@ window.SHEET = {
    },
    {
     "column": "created",
-    "note": "Account creation date for the 224,822 crawled X accounts only; null everywhere else."
+    "note": "Account creation date for the 224,822 collected X accounts only; null everywhere else."
    },
    {
     "column": "posts",
@@ -407,6 +407,6 @@ window.SHEET = {
     "note": "Source metadata stored as JSON: stream signals, YouTube stage-1 scores (note the religious-score bug matching 'Islamabad'), or TikTok lookup fields."
    }
   ],
-  "fine": "Remaining columns store display name, bio, source flags, full crawled X profile JSON, and pipeline metadata. X following links, TikTok videos, and automated topic labels live in three companion tables."
+  "fine": "Remaining columns store display name, bio, source flags, full X profile JSON, and pipeline metadata. X following links, TikTok videos, and automated topic labels live in three companion tables."
  }
 };

@@ -6,7 +6,7 @@ window.SHEET = {
  "title": "Daily front pages of Pakistani newspapers",
  "facts": [
   "We have <b>4,113 front pages</b> from <span data-tip=\"We track 48 dailies. Daily Times has no page in this copy: a bot check has blocked it since capture moved to our server on 20 Aug 2026.\" tabindex=\"0\">47 Pakistani daily newspapers</span>",
-  "We capture these <b>every evening</b> from each paper's <span data-tip=\"Each paper has its own small recipe: a direct image link, a PDF, a page to scrape, or a site feed. Page one only.&#10;&#10;A second pass the next morning retries missed papers on sites that let us fetch past dates.\" tabindex=\"0\"><b>e-paper site</b></span>, and post them on <span data-tip=\"The day's front pages side by side, at akhbar.semicolon.pk.\" tabindex=\"0\"><b>akhbar.semicolon</b></span>",
+  "We capture these <b>every evening</b> from each paper's <span data-tip=\"Each paper has its own small recipe: a direct image link, a PDF, a web page to read, or a site feed. Page one only.&#10;&#10;A second pass the next morning retries missed papers on sites that let us fetch past dates.\" tabindex=\"0\"><b>e-paper site</b></span>, and post them on <span data-tip=\"The day's front pages side by side, at akhbar.semicolon.pk.\" tabindex=\"0\"><b>akhbar.semicolon</b></span>",
   "Each capture holds <b>the file as fetched</b>, a <b>resized JPEG</b>, and a <span data-tip=\"One manifest per day, one row per paper: status, source URL, image size, file hash, and the reason when a capture failed.\" tabindex=\"0\"><b>manifest row</b></span>",
   "The papers are in <b>Urdu</b> (27), <b>English</b> (12), <b>Sindhi</b> (6), Punjabi, and Brahui",
   "Spans <b>20 Aug to 30 Nov 2026</b>, about 41 papers on a typical day, and still growing",

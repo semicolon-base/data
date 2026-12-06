@@ -64,6 +64,7 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .one .st{grid-template-columns:1fr auto}.one .st dd:nth-of-type(odd){padding-right:0;border-right:0}
 
 .askl{margin:0;padding:0;list-style:none}.askl li{padding:4px 0 4px 20px;position:relative;font:500 15px/1.45 var(--tt);color:var(--soft)}.askl b{color:var(--ink);font-weight:600}
+.askl details summary{cursor:pointer;list-style:none}.askl details summary::-webkit-details-marker{display:none}.askl details summary:after{content:" +";color:#234433;font-weight:700}.askl details[open] summary:after{content:" \2212"}.askl .ans{margin:6px 0 8px;padding:9px 12px;background:#F4F6F1;border-left:3px solid #234433;font:400 13.5px/1.5 var(--tt);color:var(--ink);max-width:62ch}.askl .ans p{margin:0 0 6px}.askl .ans a{color:#234433;font-weight:600}
 .askl li:before{content:"?";position:absolute;left:2px;top:3px;font:700 15px var(--ar);color:#234433}
 
 .todo{margin:0;padding:0;list-style:none;counter-reset:i}
@@ -218,9 +219,12 @@ function render(S){
  $('#facts').innerHTML=S.facts.map(f=>`<li>${f}</li>`).join('');
  // a sheet with an explore page shows it as one wide block above the other buttons
  const XP=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;
- $('#acts').innerHTML=(XP?`<a class="xcta" href="${XP.href}"><span class="xim"><img src="${XP.img}" alt=""></span><span class="xt"><b>${XP.head}</b><span>${XP.line}</span></span><span class="xgo">Explore the data <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>`:'')+S.actions.filter(a=>!(XP&&/^explore/i.test(a.label))).map(a=>`<${a.href?'a href="'+a.href+'"':'button'} class="btn${a.primary?'':' ghost'}"${a.tip?` data-tip="${a.tip}"`:''}>${a.label}</${a.href?'a':'button'}>`).join('');
- $('#st').innerHTML=S.status.map(s=>`<dt>${s.tip?`<span data-tip="${s.tip}" tabindex="0">${s.label}</span>`:s.label}</dt><dd class="${s.value==='No'?'no':''}">${s.value}</dd>`).join('');
- $('#ask').innerHTML=S.questions.map(x=>`<li>${x}</li>`).join('');
+ const btns=S.actions.filter(a=>a.href&&!(XP&&/^explore/i.test(a.label)));
+ $('#acts').innerHTML=(XP?`<a class="xcta" href="${XP.href}"><span class="xim"><img src="${XP.img}" alt=""></span><span class="xt"><b>${XP.head}</b><span>${XP.line}</span></span><span class="xgo">Explore the data <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>`:'')+btns.map(a=>`<a href="${a.href}" class="btn${a.primary?'':' ghost'}"${a.tip?` data-tip="${a.tip}"`:''}>${a.label}</a>`).join('');
+ $('#acts').style.display=(XP||btns.length)?'':'none';
+ const ST=S.status||[];$('.status').style.display=ST.length?'':'none';$('#st').innerHTML=ST.map(s=>`<dt>${s.tip?`<span data-tip="${s.tip}" tabindex="0">${s.label}</span>`:s.label}</dt><dd class="${s.value==='No'?'no':''}">${s.value}</dd>`).join('');
+ // a question is a line of text, or {q, a, explore:{href,label}}: the answer opens under it, with a link to search further
+ $('#ask').innerHTML=S.questions.map(x=>typeof x==='string'?`<li>${x}</li>`:`<li><details><summary>${x.q}</summary><div class="ans"><p>${x.a}</p>${x.explore&&x.explore.href?`<a href="${x.explore.href}"${/^https?:/.test(x.explore.href)?' target="_blank" rel="noopener"':''}>${x.explore.label||'Explore more'} &rarr;</a>`:''}</div></details></li>`).join('');
  $('#gaps-l').textContent=S.gaps.label;$('#todo').innerHTML=S.gaps.items.map(g=>`<li>${g}</li>`).join('');
  const qa=(l,o)=>`<div>${l.map((x,i)=>`<details${o&&i===0?' open':''}><summary>${x.q}</summary><p>${x.a}</p></details>`).join('')}</div>`;$('#qa').innerHTML=qa(S.qa,true);
  const C=S.coverage||{series:[],label:''};C.series=C.series||[];const MO=!!C.firstMonth,N=C.series.length?C.series[0].counts.length:1;$('#cov-l').textContent=C.label;
@@ -260,7 +264,7 @@ function render(S){
  $('#cn').innerHTML=`<table class="cn">${T.notes.map(n=>`<tr><td>${n.column}</td><td>${n.note}</td></tr>`).join('')}</table><div class="fine">${T.fine||''}</div>`;
  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#p-rows').style.display=b.dataset.k==='rows'?'':'none';$('#p-cols').style.display=b.dataset.k==='cols'?'':'none'});
  const has={cov:!!S.coverage,ex:S.samples.items.length>0,tbl:T.columns.length>0};for(const k in has)$('.'+k).style.display=has[k]?'':'none';if(!has.cov)$('.status').style.alignSelf='start';
- $('.wrap').style.gridTemplateAreas=[has.cov?(S.statusUnder?'"hero cov" "status cov"':'"hero cov" "hero status"'):'"hero status"',has.ex?'"ex ex"':'','"ask qa" "gaps qa"',has.tbl?'"tbl tbl"':''].join(' ');
+ $('.wrap').style.gridTemplateAreas=[!ST.length?(has.cov?'"hero cov"':'"hero hero"'):has.cov?(S.statusUnder?'"hero cov" "status cov"':'"hero cov" "hero status"'):'"hero status"',has.ex?'"ex ex"':'','"ask qa" "gaps qa"',has.tbl?'"tbl tbl"':''].join(' ');
  if(Q.has('rules'))for(const [k,v] of Object.entries(RULES))$('.'+k).insertAdjacentHTML('beforeend',`<div class="rule"><b>What goes here</b>${v}</div>`);
  if(C.map)drawMap(C);if(C.bars)drawBars(C);
 }

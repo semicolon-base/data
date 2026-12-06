@@ -10,7 +10,7 @@ const U=p=>new URL(p,ROOT).href;
 // short names of the data sheets, as the home page writes them
 const NAME={'tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily newspaper front pages',
  'parliament':'National Assembly debates','elections':'2024 election forms','law':'Court cases','textbooks':'School textbooks',
- 'archives':'Pakhtoon magazine','urdu-books':'Urdu books','chughtai-library':'Chughtai Public Library','tv-dramas':'Pakistani TV dramas',
+ 'archives':'Pakhtoon magazine','urdu-books':'Urdu books','urdu-digests':'Urdu digests','tv-dramas':'Pakistani TV dramas',
  'social-media':'Social media accounts','tv-intl':'TV news, other countries'};
 // the explore pages: sheet id -> page, picture, and the two lines that describe it
 const EX={

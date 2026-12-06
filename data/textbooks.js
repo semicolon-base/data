@@ -9,7 +9,7 @@ window.SHEET = {
  "facts": [
   "The <b>textbooks</b> of Pakistan's schools, for <span data-tip=\"With a few books for the years before grade 1. Grade 9 alone is about a third of the pages.\" tabindex=\"0\">every grade from 1 to 12</span>, in subjects such as mathematics, science, social studies, civics, history, and Urdu literature",
   "Most were published by the <b>Punjab Textbook Board</b>. <span data-tip=\"Punjab Textbook Board: 3,037 books, 1965 to 2019.&#10;Punjab Curriculum and Textbook Board: 221 books, 2020 to 2025.&#10;Sindh Textbook Board: 34 books.&#10;Khyber Pakhtunkhwa: 4.&#10;Another 130 books, among them nearly all those from before 1965, are catalogued under a private library and not under a board.\" tabindex=\"0\">3,258 of the 3,428 books (95%) are from Punjab</span>",
-  "Written in <b>Urdu</b> (more than half the pages) and <b>English</b> (more than a third), with <span data-tip=\"Arabic, Punjabi, Persian, and Sindhi. The language is the one the catalogue gives for the book.\" tabindex=\"0\">some books in five other languages</span>",
+  "Written in <b>Urdu</b> (more than half the pages) and <b>English</b> (more than a third), with <span data-tip=\"Arabic, Punjabi, Persian, and Sindhi. The language is the one the catalogue gives for the book.\" tabindex=\"0\">some books in four other languages</span>",
   "Spans <b>1836 to 2025</b>, with 94% of dated pages falling between <b>1974 and 2020</b>",
   "We have archived <b>545K pages</b> from 3,428 school textbooks"
  ],

@@ -460,8 +460,8 @@ window.__questions=(()=>{
   // one scanned result form, shown the way the debates page and the law report are
   const f0=pick(pics('elections'),x=>/^NA-/.test(x.source||''))||fm[0];
   return `<div class="blk">${head('elections',g1('elections',/Covers ([\d,]+ of [\d,]+ seats)/))}<div class="house">
-   <div><a class="floor" href="${link('elections')}" aria-label="Open the election results"><img class="on" src="../${esc(f0.popout||f0.picture)}" onerror="this.onerror=null;this.src='../${esc(f0.picture)}'" style="object-position:50% 0" alt="A scanned Form 48"></a>
-   <a class="ptitle lb" href="${link('elections')}"><b>Form 48, ${esc(String(f0.source||'').split(' · ')[0])}</b>, the result sheet for one seat</a></div>
+   <div><a class="floor" href="${link('elections')}" aria-label="Open the election results" style="aspect-ratio:640/452"><img class="on" src="../${esc(f0.picture)}" style="object-position:50% 50%" alt="A scanned Form 48 page"></a>
+   <a class="ptitle lb" href="${link('elections')}"><b>Form 48, ${esc(String(f0.source||'').split(' · ')[0])}</b>, one scanned page of the result sheet</a></div>
    <div class="aside">${na?`<span class="lb" style="display:block;margin-bottom:8px"><b>${esc(na)}</b> vote counts, National Assembly</span>`:''}${pr?`<span class="lb" style="display:block"><b>${esc(pr)}</b> vote counts, provincial assemblies</span>`:''}</div></div></div>`}):'';
  const law=has('law')?safe('law',()=>{
   const pld=g1('law',/PLD \(([\d.]+K) cases\)/),scmr=g1('law',/SCMR \(([\d.]+K)\)/);const lw=pick(items('law'),x=>x.excerpt);

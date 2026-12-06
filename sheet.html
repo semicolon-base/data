@@ -65,7 +65,7 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 
 .askl{margin:0;padding:0;list-style:none}.askl li{padding:4px 0 4px 20px;position:relative;font:500 15px/1.45 var(--tt);color:var(--soft)}.askl b{color:var(--ink);font-weight:600}
 .askl details summary{cursor:pointer;list-style:none}.askl details summary::-webkit-details-marker{display:none}.askl .ans{margin:6px 0 8px;padding:9px 12px;background:#F4F6F1;border-left:3px solid #234433;font:400 13.5px/1.5 var(--tt);color:var(--ink);max-width:62ch}.askl .ans p{margin:0 0 6px}.askl .ans a{color:#234433;font-weight:600}
-.pts [data-href],.todo [data-href]{cursor:pointer}
+.pts [data-href],.todo [data-href],body.xp .pts [data-tip],body.xp .todo [data-tip]{cursor:pointer}
 .askl li:before{content:"";position:absolute;left:1px;top:11px;width:8px;height:8px;border-radius:2px;background:#234433}
 
 .todo{margin:0;padding:0;list-style:none;counter-reset:i}
@@ -243,7 +243,7 @@ function render(S){
  $('#title').textContent=S.title;
  $('#facts').innerHTML=S.facts.map(f=>`<li>${f}</li>`).join('');
  // a sheet with an explore page shows it as one wide block above the other buttons
- const XP=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;
+ const XP=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;document.body.classList.toggle('xp',!!XP);
  const btns=S.actions.filter(a=>a.href&&!(XP&&/^explore/i.test(a.label)));
  $('#acts').innerHTML=(XP?`<a class="xcta" href="${XP.href}"><span class="xim"><img src="${XP.img}" alt=""></span><span class="xt"><b>${XP.head}</b><span>${XP.line}</span></span><span class="xgo">Explore the data <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>`:'')+btns.map(a=>`<a href="${a.href}" class="btn${a.primary?'':' ghost'}"${a.tip?` data-tip="${a.tip}"`:''}>${a.label}</a>`).join('');
  $('#acts').style.display=(XP||btns.length)?'':'none';
@@ -252,7 +252,8 @@ function render(S){
  $('#ask').innerHTML=S.questions.map(x=>typeof x==='string'?`<li>${x}</li>`:`<li><details name="askq"><summary>${x.q}</summary><div class="ans"><p>${x.a}</p>${x.explore&&x.explore.href?`<a href="${x.explore.href}"${/^https?:/.test(x.explore.href)?' target="_blank" rel="noopener"':''}>${x.explore.label||'Explore more'} &rarr;</a>`:''}</div></details></li>`).join('');
  $('#gaps-l').textContent=S.gaps.label;$('#todo').innerHTML=S.gaps.items.map(g=>`<li>${g}</li>`).join('');
  const qa=(l,o)=>`<div>${l.map((x,i)=>`<details${o&&i===0?' open':''}><summary>${x.q}</summary><p>${x.a}</p></details>`).join('')}</div>`;$('#qa').innerHTML=qa(S.qa,true);
- document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-href]');if(s&&!e.target.closest('a'))window.open(s.dataset.href,'_blank','noopener')});
+ // every hover note opens something: the source it cites (data-href), or else this sheet's explore page
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))return;const s=e.target.closest&&e.target.closest('.pts [data-tip],.todo [data-tip],.askl [data-tip]');if(!s)return;const xp=window.SITE&&ID!=='_template'?SITE.explorer(ID):null;const u=s.dataset.href||(xp&&xp.href);if(u)window.open(u,'_blank','noopener')});
  // one answer open at a time, in the example questions and in the Q&A (the name attribute does this in new browsers; this covers the rest)
  for(const box of ['#ask','#qa'])$(box).addEventListener('toggle',e=>{if(e.target.open)$(box).querySelectorAll('details[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
  const C=S.coverage||{series:[],label:''};C.series=C.series||[];const MO=!!C.firstMonth,N=C.series.length?C.series[0].counts.length:1;$('#cov-l').textContent=C.label;

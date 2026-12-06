@@ -4,7 +4,7 @@ window.SHEET = {
  "id": "elections",
  "kind": "Raw data",
  "family": "Elections",
- "title": "2024 election result forms",
+ "title": "2024 election results",
  "lead": "<b>4.19 million vote counts</b>",
  "facts": [
   "<b>Form 48</b> is the official result sheet for one seat, drawn up by its returning officer. It gives <span data-tip=\"One row for each polling station and one column for each candidate, plus the station's valid, invalid, and total votes. It is not the handwritten Form 45 from a single polling station, and it is not the Form 47 summary.\" tabindex=\"0\">each candidate's votes at every polling station</span>",

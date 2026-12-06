@@ -239,7 +239,7 @@ const CSTATS={
  'urdu-digests':()=>[[F('urdu-digests',/We have ([\d,]+) issues/),'issues'],[F('urdu-digests',/of (\d+) titles/),'titles'],[F('urdu-digests',/Spans (\d{4} to \d{4})/),'']],
  'urdu-books':()=>[[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books'],[F('urdu-books',/\(([\d,]+) pages\) carry text/),'pages with text'],[F('urdu-books',/spanning (\d{4} to \d{4})/),'']]};
 function catStats(id){try{return CSTATS[id]().filter(x=>x[0])}catch(e){return []}}
-const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','urdu-digests':'Urdu digests','tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily front pages','parliament':'National Assembly debates','elections':'2024 election forms','textbooks':'School textbooks','archives':'Pakhtoon magazine','law':'Law reports','social-media':'Social media accounts'};
+const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','urdu-digests':'Urdu digests','tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily front pages','parliament':'National Assembly debates','elections':'2024 election results','textbooks':'School textbooks','archives':'Pakhtoon magazine','law':'Law reports','social-media':'Social media accounts'};
 const STEP=[['Raw originals','as collected'],['Clean text','turned into readable text'],['Computed','labels, topics, and counts'],['Finished tables','ready to use']];
 // "away": the store holds no originals; one line on their format and how they were collected, from the sheet facts
 const FAM=[

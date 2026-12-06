@@ -4,7 +4,7 @@ const SHEETS=[
  {id:'tv-pk',short:'Pakistani TV news',q:'news'},
  {id:'tv-intl',short:'TV news, other countries',q:'news'},
  {id:'parliament',short:'National Assembly debates',q:'record'},
- {id:'elections',short:'2024 election forms',q:'record',point:2024.1},
+ {id:'elections',short:'2024 election results',q:'record',point:2024.1},
  {id:'law',short:'Law reports',q:'record'},
  {id:'textbooks',short:'School textbooks',q:'school'},
  {id:'archives',short:'Pakhtoon magazine',q:'print'},

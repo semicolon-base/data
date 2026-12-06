@@ -1,102 +1,244 @@
-// One data sheet. Every fact here comes from the collection's own scripts, logs, and catalogue, and from two scripts run over its files on 2026-12-01 (see reports/tv-dramas.md).
+// One data sheet. Reworked 2026-12-06 from the review comments: what a drama is comes first, the status box is gone, years are years of broadcast,
+// and each example question carries an answer. Every number was counted that day on the 24,942 episode transcripts, the drama catalogue, and the scene labels.
 window.SHEET = {
  "id": "tv-dramas",
  "kind": "Raw data",
  "family": "TV dramas",
  "title": "Pakistani TV dramas",
+ "lead": "<b>24,942 episodes</b>",
  "facts": [
-  "We have <b>24,942 drama episodes</b> (14,100 hours) from <span data-tip=\"HUM TV (253 dramas), ARY Digital (208), PTV (201), Har Pal Geo (27), Green Entertainment (25), and ISPR (1).&#10;&#10;The catalogue lists 25,151 episodes; 209 of them have no transcript, most because YouTube would not serve them.\" tabindex=\"0\">715 dramas on six YouTube channels</span>",
-  "We transcribed every episode with <span data-tip=\"faster-whisper large-v3, with the language set to Urdu rather than detected, and a voice-activity filter.&#10;&#10;yt-dlp listed each channel's playlists, and a script kept completed dramas, usually spotted by 'last episode' in a video title. Collected 8 to 23 Nov 2026.\" tabindex=\"0\"><b>Whisper large-v3</b></span> set to Urdu, from <b>full-episode playlists</b>",
-  "Each episode holds <b>timed subtitle lines</b> (.srt), the same <span data-tip=\"Start and end times, text, and Whisper's confidence scores per segment, plus the audio length.&#10;&#10;13.4M lines and 83.6M words in all; the median episode has 546 lines.\" tabindex=\"0\"><b>segments as JSON</b></span>, and its YouTube title and ID",
-  "All text is in <b>Urdu script</b>; the <span data-tip=\"Many titles say ENG SUB, but YouTube's own subtitle tracks were not collected. One caption file exists in the whole folder.&#10;&#10;Latin letters are 0.4% of all characters. English words spoken in dialogue come out in Urdu script.\" tabindex=\"0\"><b>English subtitles</b></span> YouTube offers were not collected",
-  "Spans <b>2016 to 2026</b> by upload date, with <span data-tip=\"Upload dates are recorded for 18,947 episodes; the date in the episode title fills in 4,157 more. 1,838 have neither.&#10;&#10;The catalogue gives a first-air year for 1,030 PTV episodes, from 1966 to 2026.\" tabindex=\"0\">PTV classics</span> first aired decades earlier"
+  "<b>Dramas</b> are Pakistan's television serials: stories told over <span data-tip=\"Half of the dramas here have 27 episodes or fewer. The longest, Dil-e-Barbad, has 263.\" tabindex=\"0\">a few dozen episodes</span> of about 37 minutes each",
+  "Most are stories of marriage and family: <span data-tip=\"We have not sorted the dramas into genres yet. A first labelling of every five-minute scene found a quarrel between husband and wife in 31% of 186,440 scenes, family honour in 18%, and deceit or scheming in 16%. A comic tone is in 4%.\" tabindex=\"0\">a quarrel between husband and wife is in three of every ten scenes</span>",
+  "The dialogue is in <b>Urdu</b>, with <span data-tip=\"The word &quot;please&quot; is said in 78% of episodes and &quot;sorry&quot; in 51%. English words are written in Urdu script, like the rest of the dialogue.\" tabindex=\"0\">English words mixed in</span>",
+  "Spans <b>1965 to 2026</b> by year of broadcast, with <span data-tip=\"The earliest drama is Alif Noon, first shown on PTV in 1965. The latest episode is dated 5 October 2026. 21,685 of the 24,942 episodes are from 2015 or later, and 1,821 are from before 2010.\" tabindex=\"0\">most episodes from 2015 onward</span>",
+  "We have <b>24,942 drama episodes</b> (14,100 hours) from 715 dramas, shown on <span data-tip=\"HUM TV: 9,603 episodes of 253 dramas.&#10;ARY Digital: 9,329 episodes of 208 dramas.&#10;PTV: 3,608 episodes of 201 dramas.&#10;Green Entertainment: 1,234 episodes of 25 dramas.&#10;Har Pal Geo: 1,143 episodes of 27 dramas.&#10;ISPR: 25 episodes of one drama, Ehd-e-Wafa.\" tabindex=\"0\"><b>six channels</b></span>",
+  "Every line of dialogue can be searched as text: <b>13.4 million lines</b>"
  ],
- "actions": [
-  {
-   "label": "Explore the data",
-   "tip": "Not connected yet. Browse the transcripts by drama and by channel.",
-   "primary": true
-  },
-  {
-   "label": "Request access",
-   "tip": "Not connected yet. Email hello@semicolon.pk."
-  },
-  {
-   "label": "See results",
-   "tip": "Not connected yet. What has been found with it."
-  },
-  {
-   "label": "Learn more",
-   "tip": "Not connected yet. How it was collected and built."
-  }
- ],
+ "actions": [],
  "coverage": {
-  "label": "Transcribed episodes by channel and upload year",
-  "firstYear": 2016,
+  "label": "Episodes by channel and year of broadcast, all in Urdu",
+  "firstYear": 1965,
   "unit": "episodes",
   "series": [
    {
     "name": "HUM TV",
-    "tip": "253 dramas, 5,375 hours. 174 undated episodes are not plotted.",
+    "unit": "episodes",
+    "tip": "253 dramas in Urdu, 5,375 hours.",
     "total": 9603,
-    "span": "2018 to 2026",
+    "span": "2009 to 2026",
     "counts": [
      0,
      0,
-     690,
-     1726,
-     1196,
-     848,
-     1413,
-     1176,
-     875,
-     948,
-     557
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     37,
+     87,
+     73,
+     90,
+     31,
+     40,
+     115,
+     285,
+     619,
+     787,
+     1134,
+     1054,
+     876,
+     946,
+     1007,
+     882,
+     955,
+     585
     ]
    },
    {
     "name": "ARY Digital",
-    "tip": "208 dramas, 5,327 hours. 242 undated episodes are not plotted.",
+    "unit": "episodes",
+    "tip": "208 dramas in Urdu, 5,327 hours.",
     "total": 9329,
-    "span": "2016 to 2026",
+    "span": "2010 to 2026",
     "counts": [
-     598,
-     2291,
-     1063,
-     423,
-     550,
-     799,
-     600,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     26,
+     46,
+     49,
+     97,
+     353,
+     1083,
+     801,
+     1114,
+     1160,
+     366,
+     451,
+     589,
+     574,
      612,
-     862,
-     776,
+     735,
+     760,
      513
     ]
    },
    {
     "name": "PTV",
-    "tip": "201 dramas, 1,961 hours. 1,228 episodes are re-uploads by other YouTube accounts, so upload year is not air year. 760 undated episodes and one from 2012 are not plotted.",
+    "unit": "episodes",
+    "tip": "201 dramas in Urdu, 1,961 hours. 384 episodes of 29 dramas have no known broadcast year and are not plotted.",
     "total": 3608,
-    "span": "2016 to 2026",
+    "span": "1965 to 2026",
     "counts": [
-     8,
-     132,
-     82,
+     15,
+     1,
+     0,
+     0,
+     56,
+     0,
+     0,
+     21,
+     13,
+     13,
+     6,
+     43,
+     0,
+     12,
+     21,
+     13,
+     39,
+     63,
+     20,
+     67,
+     39,
+     19,
+     13,
+     17,
+     35,
+     60,
+     103,
+     38,
+     265,
      29,
-     148,
-     106,
-     505,
-     369,
-     420,
-     624,
-     424
+     104,
+     42,
+     46,
+     61,
+     17,
+     101,
+     100,
+     90,
+     26,
+     38,
+     15,
+     36,
+     47,
+     0,
+     26,
+     33,
+     13,
+     33,
+     43,
+     16,
+     72,
+     27,
+     40,
+     0,
+     52,
+     0,
+     22,
+     526,
+     206,
+     173,
+     120,
+     78
     ]
    },
    {
     "name": "Green Entertainment",
-    "tip": "25 dramas, 753 hours. No upload dates were recorded; years come from episode titles. 375 undated episodes are not plotted.",
+    "unit": "episodes",
+    "tip": "25 dramas in Urdu, 753 hours.",
     "total": 1234,
-    "span": "2025 to 2026",
+    "span": "2023 to 2026",
     "counts": [
      0,
      0,
@@ -107,35 +249,190 @@ window.SHEET = {
      0,
      0,
      0,
-     300,
-     559
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     51,
+     33,
+     467,
+     683
     ]
    },
    {
     "name": "Har Pal Geo",
-    "tip": "27 dramas, 702 hours. No upload dates were recorded; years come from episode titles. 287 undated episodes are not plotted.",
+    "unit": "episodes",
+    "tip": "27 dramas in Urdu, 702 hours.",
     "total": 1143,
-    "span": "2019 to 2026",
+    "span": "2008 to 2026",
     "counts": [
      0,
      0,
      0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     14,
+     0,
+     0,
+     0,
+     0,
+     22,
+     0,
+     27,
+     0,
+     101,
+     24,
      14,
      205,
+     173,
      172,
-     128,
-     2,
+     48,
      29,
-     197,
+     205,
      109
     ]
    },
    {
     "name": "ISPR",
-    "tip": "One drama, Ehd-e-Wafa, 25 episodes and 17 hours. Years come from episode titles.",
+    "unit": "episodes",
+    "tip": "One drama in Urdu, Ehd-e-Wafa: 25 episodes, 17 hours.",
     "total": 25,
     "span": "2019 to 2020",
     "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
      0,
      0,
      0,
@@ -151,43 +448,6 @@ window.SHEET = {
    }
   ]
  },
- "status": [
-  {
-   "label": "Actively updating",
-   "value": "No",
-   "tip": "The last download ran on 23 Nov 2026. This was a one-off collection, with no plans to add more."
-  },
-  {
-   "label": "Collected",
-   "value": "Nov 2026",
-   "tip": "Episodes were downloaded and transcribed from 8 to 23 Nov 2026. The playlists were listed on 8 Nov 2026."
-  },
-  {
-   "label": "Audited against audio",
-   "value": "No",
-   "tip": "Urdu speech-recognition accuracy has not been measured. The audio was deleted after transcription, so it cannot be checked from this copy."
-  },
-  {
-   "label": "Latest episode",
-   "value": "Nov 2026",
-   "tip": "Newest upload is dated 22 Nov 2026."
-  },
-  {
-   "label": "Topics & entities tagged",
-   "value": "No",
-   "tip": "Raw transcripts only. No speaker, character, or topic labels."
-  },
-  {
-   "label": "Table built",
-   "value": "Not yet",
-   "tip": "The files are as collected: one .srt and one .json per episode, with a catalogue. They are not yet in the data store."
-  },
-  {
-   "label": "Access",
-   "value": "By email",
-   "tip": "Email hello@semicolon.pk to ask for the data for research."
-  }
- ],
  "samples": {
   "label": "Sample episodes",
   "items": [
@@ -221,7 +481,7 @@ window.SHEET = {
     "excerpt": "بچو / جلدی آئیں / ارے بابا کیا ہو گیا اگزم سے بلالی ہے",
     "source": "PTV",
     "title": "| KHATTA MEETHA | EPISODE 20 | PTV HOME |",
-    "note": "5 Mar 2022 · PTV Home · 23 min · 555 lines"
+    "note": "2022 · PTV Home · 23 min · 555 lines"
    },
    {
     "picture": "img/tv-dramas/pathar-dil.jpg",
@@ -235,47 +495,91 @@ window.SHEET = {
   "aspect": "16/9"
  },
  "questions": [
-  "How often does <b>divorce</b> (طلاق) come up across dramas, and has that changed since 2016?",
-  "Do dramas on different channels talk about <b>dowry</b> (جہیز) in different ways?",
-  "How often does a <b>second marriage</b> enter the story, and how late in a drama?",
-  "Do characters say <b>Allah Hafiz</b> or <b>Khuda Hafiz</b>, and did that shift over the years?",
-  "Do old <b>PTV</b> dramas use different words for family and work than today's ARY and HUM dramas?"
+  {
+   "q": "How often does <b>divorce</b> (طلاق) come up, and has that changed?",
+   "a": "The word is said in 5,569 of the 24,942 episodes (22%), and in 572 of the 715 dramas. On the private channels it has held steady: it is in 25% of their episodes from 2015 to 2019 (1,900 of 7,645) and 24% from 2020 to 2026 (3,060 of 12,724). PTV says it far less often, in 9% of its 3,608 episodes.",
+   "explore": {
+    "href": "explore-dramas.html?q=%D8%B7%D9%84%D8%A7%D9%82",
+    "label": "Explore more"
+   }
+  },
+  {
+   "q": "Do characters say <b>Khuda Hafiz</b> or <b>Allah Hafiz</b>, and did that shift?",
+   "a": "It shifted. In episodes first shown before 2000, Khuda Hafiz is said in 53% (678 of 1,291) and Allah Hafiz in 7% (87). In episodes from 2020 to 2026, Allah Hafiz is said in 35% (4,853 of 13,849) and Khuda Hafiz in 29% (4,038). The episodes from before 2000 are all PTV. Within PTV the change is the same: by 2020 to 2026 Khuda Hafiz is down to 19% of its 1,125 episodes and Allah Hafiz is up to 26%.",
+   "explore": {
+    "href": "explore-dramas.html?q=%D8%AE%D8%AF%D8%A7%20%D8%AD%D8%A7%D9%81%D8%B8%D8%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%AD%D8%A7%D9%81%D8%B8",
+    "label": "Explore more"
+   }
+  },
+  {
+   "q": "Which <b>tropes</b> come up most often?",
+   "a": "We do not have a finished list of tropes. We have a first labelling of the themes and plot events in every five-minute scene, 186,440 scenes in all. A quarrel between husband and wife is in 31% of scenes, family honour in 18%, deceit or scheming in 16%, romance in 9%, and class or wealth in 8%. Someone threatens divorce in 474 of the 715 dramas, and a divorce is pronounced in 303. A marriage proposal comes in 662 dramas, a hospital scene in 667, and a kidnapping in 232. The labels were made by software and nobody has checked them by hand.",
+   "explore": {
+    "href": "explore-dramas.html",
+    "label": "Explore more"
+   }
+  },
+  {
+   "q": "How much <b>English</b> is in the dialogue?",
+   "a": "A good deal. &quot;Please&quot; is said in 78% of the 24,942 episodes. &quot;Sorry&quot; is in 51%, a little more than the Urdu معاف (45%). &quot;Thank you&quot; is in 39% and شکریہ in 47%. The private channels use these words more than PTV: &quot;sorry&quot; is in 54% of their 21,334 episodes and 33% of PTV's 3,608. &quot;Tension&quot; was in 5% of episodes first shown before 2000 (66 of 1,291) and is in 32% of those from 2020 to 2026 (4,489 of 13,849).",
+   "explore": {
+    "href": "explore-dramas.html?q=%D8%B3%D9%88%D8%B1%DB%8C%D8%8C%20%D9%B9%DB%8C%D9%86%D8%B4%D9%86",
+    "label": "Explore more"
+   }
+  },
+  {
+   "q": "When does the <b>letter</b> (خط) give way to the <b>mobile phone</b> (موبائل)?",
+   "a": "In episodes first shown before 2000, a letter is mentioned in 20% (264 of 1,291) and a telephone (ٹیلی فون) in 30% (391). In episodes from 2020 to 2026, the letter is down to 3% (348 of 13,849) and the word telephone to 1% (150). The mobile is mentioned in 13% of episodes, both from 2010 to 2019 (1,163 of 8,888) and from 2020 to 2026 (1,809 of 13,849).",
+   "explore": {
+    "href": "explore-dramas.html?q=%D8%AE%D8%B7%D8%8C%20%D9%85%D9%88%D8%A8%D8%A7%D8%A6%D9%84",
+    "label": "Explore more"
+   }
+  }
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "Urdu transcription accuracy against the original audio has not been measured",
-   "<b>No English</b>: every line is Urdu speech recognition; YouTube's subtitle tracks, which titles call ENG SUB, were not collected",
-   "<b>No speakers</b>: lines carry timestamps and text only, with no speaker or character names",
-   "<b>PTV</b>: <span data-tip=\"87 playlists of old PTV dramas were found through a Wikipedia list of PTV serials and YouTube search, and come from accounts such as Sadaf Digital and Drama Khazana. The catalogue marks each one as a PTV or third-party upload.\" tabindex=\"0\">1,228 of 3,608 episodes</span> are re-uploads by other YouTube accounts, and upload years are not air years",
-   "<b>Dates</b>: no upload date was recorded for about 6,000 episodes, nearly all of Har Pal Geo and Green among them; 1,838 have no date at all",
-   "<b>Missing</b>: 209 listed episodes have no transcript (112 on PTV), and 3 transcripts are empty"
+   "<b>Text made by software</b>: the dialogue was written down from the sound by software. <span data-tip=\"For example, &quot;coaching classes&quot; comes out as کوچن کلاسز. A word that is spelt wrongly is missed by a search, so the real count of a word may be higher than the one we give.\" tabindex=\"0\">Names and English words are often misspelt</span>",
+   "<b>No speakers</b>: a line of dialogue does not say which character is speaking",
+   "<b>No genres</b>: the dramas are not yet sorted into genres such as comedy, romance, or thriller",
+   "<b>Themes are a first pass</b>: the themes and plot events of each scene were labelled by <span data-tip=\"Two language models each read every five-minute scene. On most labels they agree only moderately, so the counts are rough.\" tabindex=\"0\">two language models</span>, and we count a label only where both agree. Nobody has checked the labels by hand",
+   "<b>Few old dramas</b>: 1,821 episodes are from before 2010, and 1,770 of them are PTV. A change over time can therefore be a difference between PTV and the private channels",
+   "<b>PTV copies and dates</b>: <span data-tip=\"These are old PTV dramas that other accounts posted, 87 dramas in all. The largest group, 163 episodes, is from an account called Sadaf Digital.\" tabindex=\"0\">1,228 of the 3,608 PTV episodes</span> come from YouTube accounts other than PTV's own. 384 PTV episodes have no known broadcast year, and for <span data-tip=\"29 PTV dramas, all dated 2021 or later.\" tabindex=\"0\">another 1,023</span> we use the year they reached YouTube",
+   "<b>Missing episodes</b>: 209 episodes on our list have no text, 112 of them PTV, and 3 more came out empty"
   ]
  },
  "qa": [
   {
+   "q": "What is a drama?",
+   "a": "A television serial. In Pakistan the word means a story told in episodes on a TV channel, most often about a family and its marriages. Half of the dramas here have 27 episodes or fewer, and an episode runs about 37 minutes."
+  },
+  {
+   "q": "Where do the episodes come from?",
+   "a": "From YouTube, where HUM TV, ARY Digital, Har Pal Geo, Green Entertainment, PTV, and ISPR post full episodes of their dramas. For older PTV dramas we also used copies posted by other YouTube accounts, 1,228 episodes in all."
+  },
+  {
+   "q": "Which channels are here, and how much of each?",
+   "a": "HUM TV and ARY Digital make up 18,932 of the 24,942 episodes (76%). PTV, the state broadcaster, has 3,608, and 1,291 of those are from 89 dramas first shown before 2000. Green Entertainment has 1,234 episodes and Har Pal Geo 1,143. ISPR, the military's media wing, has one drama of 25 episodes."
+  },
+  {
    "q": "Does this cover every drama these channels aired?",
-   "a": "No. We listed the full-episode playlists on each channel's YouTube page and kept completed dramas, usually spotted by \"last episode\" in a video title. 1,270 other playlists, many of them clips or shows, were set aside, and dramas still on air in November 2026 were left out."
+   "a": "No. We kept dramas that had finished and whose full episodes were on YouTube in November 2026. Dramas still on air then are left out, and so is anything a channel never posted."
   },
   {
-   "q": "Are these YouTube's own subtitles?",
-   "a": "No, every transcript was made for this collection with Whisper large-v3 set to Urdu. Titles often say ENG SUB, but we didn't collect those English tracks; only one YouTube caption file sits in the folder."
+   "q": "What is a trope?",
+   "a": "A story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. We have not built a list of tropes yet. As a first step, every five-minute scene has been labelled with themes (46 of them, such as family honour or revenge) and plot events (32 of them, such as a proposal, a death, or an arrest)."
   },
   {
-   "q": "How clean is the text?",
-   "a": "It's readable, but uncorrected. Whisper misspells names and English loanwords (\"کوچن کلاسز\" for coaching classes above), and 1% of lines (132,902) stretch over 30 seconds. 3 of 24,942 files are empty and 123 hold under 40 words a minute, against a median of 99."
+   "q": "How is an episode dated?",
+   "a": "By the date in its YouTube title where there is one (14,883 episodes). Otherwise by the year the drama first aired, which we looked up for each drama (9,675 episodes). 384 PTV episodes have neither."
   },
   {
-   "q": "Can I trust the dates?",
-   "a": "For newer dramas, they're accurate to the day most of the time. Where an episode has both an upload date and a date in its title, the two agree on the day for 10,628 of 10,774. For PTV classics the date is when the episode reached YouTube, often decades after broadcast."
-  },
-  {
-   "q": "Can I go back to the audio or video?",
-   "a": "Yes, on YouTube. We don't host the video or audio files ourselves, but every episode keeps its YouTube ID so you can open and watch the original video as long as it remains online."
+   "q": "Can I watch the episodes?",
+   "a": "Yes. Every episode is tied to its video on YouTube, and the search page plays the video from the line you pick. We keep only the text of the dialogue. The video itself stays on YouTube, so an episode that a channel takes down can no longer be watched from here."
   },
   {
    "q": "Can I get access to this data for research purposes?",
-   "a": "Yes, email us at hello@semicolon.pk and we will be happy to share this with you!"
+   "a": "Yes. Email us at hello@semicolon.pk and we will share it with you."
   }
  ],
  "table": {
@@ -283,37 +587,37 @@ window.SHEET = {
   "columns": [
    {
     "name": "drama",
-    "tip": "Drama name, cleaned from the playlist title",
+    "tip": "Name of the drama",
     "width": "16%"
    },
    {
     "name": "channel",
-    "tip": "YouTube channel the playlist was listed under",
+    "tip": "Channel the drama is listed under",
     "width": "12%"
    },
    {
     "name": "episode",
-    "tip": "Episode number read from the video title",
+    "tip": "Episode number, from the video title",
     "width": "8%"
    },
    {
     "name": "date",
-    "tip": "YouTube upload date, or the date in the title",
+    "tip": "Date in the episode title, or else the year the drama first aired",
     "width": "12%"
    },
    {
     "name": "minutes",
-    "tip": "Length of the audio Whisper transcribed",
+    "tip": "Length of the episode",
     "width": "8%"
    },
    {
     "name": "lines",
-    "tip": "Timed subtitle lines in the .srt file",
+    "tip": "Lines of dialogue in the episode",
     "width": "8%"
    },
    {
     "name": "a line",
-    "tip": "One line of the transcript, uncorrected",
+    "tip": "One line of the dialogue, uncorrected",
     "width": "36%"
    }
   ],
@@ -331,7 +635,7 @@ window.SHEET = {
     "Hari Hari Churiyaan",
     "Har Pal Geo",
     8,
-    "none",
+    "2017",
     38,
     703,
     "اولاد کے لیے بہت کچھ کرنا پڑتا ہے"
@@ -340,7 +644,7 @@ window.SHEET = {
     "Tum Meri Ho",
     "ARY Digital",
     9,
-    "2021-09-26",
+    "2016",
     41,
     538,
     "مصطفیٰ کی طبعیت بہت خراب ہو رہی ہے"
@@ -367,7 +671,7 @@ window.SHEET = {
     "Alif Laila",
     "PTV",
     9,
-    "2020-12-13",
+    "unknown",
     17,
     252,
     "آج سے ہم تمہیں اپنے درباریوں میں شامل کرتے ہیں"
@@ -376,21 +680,21 @@ window.SHEET = {
   "notes": [
    {
     "column": "channel",
-    "note": "The YouTube channel whose playlists were searched. For PTV this includes 1,228 episodes uploaded by other accounts."
+    "note": "For PTV this includes 1,228 episodes posted by other YouTube accounts."
    },
    {
     "column": "date",
-    "note": "YouTube upload date where it was recorded (18,947 episodes), else the date written in the title (4,157). Null on 1,838."
+    "note": "The date in the episode's title (14,883 episodes), or else the year the drama first aired (9,675). Unknown for 384 PTV episodes."
    },
    {
     "column": "minutes",
-    "note": "The median episode is 37 minutes; most fall between 20 and 41."
+    "note": "The median episode is 37 minutes. Most fall between 20 and 41."
    },
    {
     "column": "a line",
-    "note": "Raw Whisper output, uncorrected. English words spoken in dialogue appear in Urdu script. Lines are not tied to a speaker."
+    "note": "Dialogue as written down by software, uncorrected. English words appear in Urdu script. Lines are not tied to a speaker."
    }
   ],
-  "fine": "Each .json file adds per-segment start and end times, Whisper's average log-probability and no-speech probability, the audio length, and the model. The catalogue holds every listed episode's YouTube ID, title, and duration, and how each drama was flagged as finished."
+  "fine": "Each line also carries its start and end time within the episode. Our list of dramas holds every episode's YouTube title and length."
  }
 };

@@ -12,7 +12,7 @@ window.SHEET = {
   "Two in three issues are from <span data-tip=\"Khawateen, Shuaa, Kiran, Pakeeza, Hina, Aanchal, Rida, Dosheeza, and Hijab: 1,450 issues. Suspense, Jasoosi, Naye Ufaq, Sarguzasht, and the horror titles add 433. We chose these groupings ourselves.\" tabindex=\"0\"><b>women's digests</b></span>. The rest are suspense, crime, and general titles such as Urdu Digest",
   "Written predominantly in <b>Urdu</b>",
   "Spans <b>1969 to 2026</b>, with more than half the issues from 2011 to 2018",
-  "The words of every issue can be searched: <b>434,945 pages of text</b>"
+  "We have archived <b>434,945 scanned pages</b>"
  ],
  "actions": [],
  "coverage": {

@@ -179,7 +179,7 @@ const catOf=d=>CAT[d.id]||(d.family==='tv'?'tv-pk':undefined);
 const EXTRA={tv:['tv-dramas'],books:['urdu-books','urdu-digests']};
 const SO={
  'tv-dramas':{raw:null,away:'Episodes from full-episode playlists on six YouTube channels.',base:['Episode transcripts',/([\d,]+) drama episodes/,'episodes']},
- 'urdu-digests':{raw:['Scanned issues',/We have ([\d,]+) issues/,'issues'],base:['Page text',/([\d,]+) pages of text/,'pages']}};
+ 'urdu-digests':{raw:['Scanned issues',/We have ([\d,]+) issues/,'issues'],base:['Page text',/([\d,]+) scanned pages/,'pages']}};
 // ---- data layer: every number below is read from the sheet files or store-data.js ----
 const SVG=(p,s=21)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICON={

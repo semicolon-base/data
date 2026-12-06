@@ -334,22 +334,12 @@ window.SHEET = {
    {
     "name": "pashto",
     "tip": "Pashto text read off the page (cut short here)",
-    "width": "29%"
+    "width": "37%"
    },
    {
     "name": "english",
     "tip": "English machine translation (cut short here)",
-    "width": "29%"
-   },
-   {
-    "name": "scan",
-    "tip": "Whether the picture of the page is in the archive",
-    "width": "7%"
-   },
-   {
-    "name": "audit",
-    "tip": "Flag from a check of the translation",
-    "width": "9%"
+    "width": "37%"
    },
    {
     "name": "articles",
@@ -359,58 +349,46 @@ window.SHEET = {
   ],
   "rows": [
    [
-    "1940-05-01",
+    "1928-10-01",
+    "left",
+    "اخبرنامه قرآن د ارادې سرچینه د قرآن په برکت سره چې د خدای تعالی په لور یو عظیم کتاب دی، هر انسان ته د ژوند د پاره د رښتینې لارې د موندلو په لار کې تر ټولو لوی م",
+    "Newsletter The Quran is the source of will With the blessing of the Quran, which is a magnificent book from God Almighty, it is the greatest helper for every hu",
+    1
+   ],
+   [
+    "1931-05-01",
     "right",
-    "پښتون اېقانتي ۴۲ ارمټی سنه ۱۹۲۰ د کفایت شعاری عادت، په اول عمر کښی پکار دی او د خپل ځان د پاره څه موزون سامان پېدا کړی! د بچو د پاره د بيمې پالیسۍ د اورینټېل نو",
-    "Pashtun Economic 42 Armati year 1920 The habit of thrift is necessary at an early age And find some suitable equipment for yourself! Insurance policies for chil",
-    "no",
-    "",
+    "پښتون - اتلانو نن څه کول پکار دي؟ په موجوده وخت کښې صلح شوې ده، هر قسم سول ناخوالي ملتوي ده، نو مونږ ته احترام په لحاظ هیچ قسم سول ناخوالي نه ده پکار. في الحال ",
+    "Pashtun - Heroes What needs to be done today? In the present time, peace has been established, and all kinds of civil unrest are postponed, so we do not need an",
     1
    ],
    [
-    "1929-02-02",
-    "left",
-    "د قلم د خاوند خطاب په دغه ليکنه کې ما هڅه کړې چې د خپل هېواد د نننيو حالاتو په اړه د يو داسې تن په حيث خپل غږ پورته کړم چې د وطن د ازادۍ او د دين د خدمت په لاره",
-    "The address of the pen's owner In this article, I have tried to raise my voice regarding the current situation of my country as a person who has committed himse",
-    "yes",
-    "",
-    1
-   ],
-   [
-    "1939-11-01",
-    "left",
-    "پښتون اتمانزی ۲۹ اگست ۱۹۳۹ کېږي. (ب) په دغه ترکیب باندې پښتون (حروف) دمشین (پر) په زرګونو په اسانه سره مائ نېسی؟ دې پښې دویمه خبره دکلنټ ده. داه حکومت فرمایې د ",
-    "Pashtun Atmanzai 29 August 1939 is done. (B) On this combination, Pashtun (letters) of the machine (on) In thousands, easily takes me? This point, the second ma",
-    "yes",
-    "",
-    2
-   ],
-   [
-    "1940-04-21",
+    "1938-06-21",
     "right",
-    "پښتون اتمانزی ۲۶ ۲۱ اپریل ۱۹۲۰ کښې وپوښته آلا بِلا - به گردنِ مُلا۔ ما پرګل کښ اولید چې ترې نرموه کتاب کښ اے مُلا ستانیم قرآن پم واورید رِباب کښ ستا پر کړی دِ ع",
-    "Pashtun Utmanzai 26 21 April 1920 Ask in Ala-Bala - on the Mullah's neck. I saw in Pargul that in a softer book O Mullah, I heard your Quran in the Rubab Your a",
-    "no",
-    "",
+    "په تمام سرحد کښې صرف یو نوي اخبار دی چې د اردو ژبې پښتون د قومیت سره لاره لری. په ملک کښې بیلارې دولت پراهو سیاسي مسئولیت لری او د سره د دنیا د ناخوالو خبرونه ن",
+    "In the entire province, there is only one new newspaper that of the Urdu language has a connection with the Pashtun nationality. In the country, the misguided g",
     1
    ],
    [
-    "1939-08-01",
-    "left",
-    "۲۰ ۲۱ د اګست ۱۹۲۰ نه وه له پاره د دوی نو پر داسې حال کې چې مير عبد الله چې د شاه په لور د ايران په لور و، مګر په خپله د مير عبد الله د هغې په هغې باندې د دغه مي",
-    "20 21 August 1920 was not for them, but in such a situation that Mir Abdullah, who was towards the Shah, towards Iran, but Mir Abdullah himself, his claim to Mi",
-    "yes",
-    "",
+    "1940-09-01",
+    "right",
+    "پښتون اګاهي نوی انګلیسی تازه فیصله (اداره) څنګه اعلان شوی وو، د انګریز حکومت د هند د آزادی په اړه د هند د خلکو د غوښتنو په وړاندې یو نوی فیصله اعلان کړې، دا فیص",
+    "Pashtun Awareness New English Fresh Decision (Editorial) As announced, the British government has declared a new decision regarding the demands of the people of",
     1
    ],
    [
-    "1956-05",
+    "1946-03-01",
     "left",
-    "(empty)",
-    "(empty)",
-    "yes",
-    "",
-    0
+    "د تعلیم د دغه کار د پاره زموږ هیله دا ده چې دغه نوی کهول د داسې تعلیم په حاصلولو کې خپل عمر تیر کړي چې د هغه په نتیجه کې د مسلمانانو په ژوند کې یو نوی روح پیدا ",
+    "Our hope for this educational endeavor is that this new generation spends its life acquiring an education that results in a new spirit being born within the liv",
+    1
+   ],
+   [
+    "1957a",
+    "right",
+    "ولس... او اولسي ژغونه بنا د هرمز ابن هرمز مُا له پير وخت انونس راتی چه زه د ولس په حقه هغه څه ولیکم چه حتما قلم دکل نه غواړي، بلکه چه ما خو دا کلکه اراده کړې ده",
+    "The nation... and national salvation Bana son of Hormuz son of Hormuz From the past, it has been coming to me that I should write about the truth of the nation,",
+    1
    ]
   ],
   "notes": [
@@ -427,19 +405,11 @@ window.SHEET = {
     "note": "Machine translation of the Pashto text (blank on 1,077 pages)."
    },
    {
-    "column": "scan",
-    "note": "Whether the picture of the page is in the archive yet. No on 1,824 pages from 1938, 1940, and 1945."
-   },
-   {
-    "column": "audit",
-    "note": "'mismatch' where a check flagged the translation (1,716 pages). Blank means not flagged or not checked. Pages from the 1940s were not checked."
-   },
-   {
     "column": "articles",
     "note": "How many articles are on this page. 1,060 pages belong to no article and 618 belong to two or more."
    }
   ],
-  "fine": "The other 15 columns hold dates, page ids, the locations of the page pictures, and keywords and topics assigned by software, which nobody has checked."
+  "fine": "The other columns hold dates, page ids, the location of each page picture, and keywords and topics assigned by software, which nobody has checked."
  },
  "lead": "<b>7,344 scanned pages</b>"
 };

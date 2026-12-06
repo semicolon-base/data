@@ -10,7 +10,7 @@ window.SHEET = {
   "<b>Digests</b> are Pakistan's monthly Urdu story magazines",
   "We have <b>2,139 issues</b> of <b>36 titles</b>, led by <span data-tip=\"Khawateen 330 issues, Shuaa 317, Kiran 230, Pakeeza 196, Hina 134, Suspense 121, Jasoosi 112, Aanchal 95, Sarguzasht 82, Rida 73, Naye Ufaq 60, Sachi Kahaniyan 55, and 24 smaller titles.\" tabindex=\"0\">Khawateen, Shuaa, Kiran, and Pakeeza</span>",
   "Two in three issues are from <span data-tip=\"Khawateen, Shuaa, Kiran, Pakeeza, Hina, Aanchal, Rida, Dosheeza, and Hijab: 1,450 issues. Suspense, Jasoosi, Naye Ufaq, Sarguzasht, and the horror titles add 433. We chose these groupings ourselves.\" tabindex=\"0\"><b>women's digests</b></span>. The rest are suspense, crime, and general titles such as Urdu Digest",
-  "Written in <b>Urdu</b>, in the nastaliq script",
+  "Written predominantly in <b>Urdu</b>",
   "Spans <b>1969 to 2026</b>, with more than half the issues from 2011 to 2018",
   "The words of every issue can be searched: <b>434,945 pages of text</b>"
  ],
@@ -703,7 +703,7 @@ window.SHEET = {
   "items": [
    "<b>Missing issues</b>: no title is complete. <span data-tip=\"Khawateen is the fullest title. We hold 330 of its issues, dated from 1979 to 2026. A monthly prints about 570 issues in that time.\" tabindex=\"0\">Even the fullest title has gaps</span>, and 24 titles have fewer than 50 issues",
    "<b>Few early issues</b>: <span data-tip=\"88 issues are dated before 1996, at most ten in a year.\" tabindex=\"0\">only 88 issues are from before 1996</span>",
-   "<b>Machine-read text</b>: the Urdu was read off scanned pages by software, so <span data-tip=\"Nastaliq print on cheap paper is hard to read by machine. So a count of a word is a minimum, and the real figure may be higher.\" tabindex=\"0\">words are sometimes misread or run together</span>",
+   "<b>Machine-read text</b>: the Urdu was read off scanned pages by software, so <span data-tip=\"Urdu print on cheap paper is hard to read by machine. So a count of a word is a minimum, and the real figure may be higher.\" tabindex=\"0\">words are sometimes misread or run together</span>",
    "<b>Scan quality varies</b>: the copies were scanned by readers, so some pages are skewed, cut off, or stamped with a watermark",
    "<b>Repeated issues</b>: <span data-tip=\"2,303 files hold 2,139 different issues. The counts on this sheet use each issue once.\" tabindex=\"0\">164 files are a second copy</span> of an issue we already hold",
    "<b>Adverts and letters</b> are mixed in with the stories, and nothing marks where one piece ends and the next begins"

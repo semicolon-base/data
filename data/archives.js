@@ -295,7 +295,7 @@ window.SHEET = {
   "items": [
    "<b>Missing years</b>: we hold issues from only 14 of the 33 years from 1928 to 1960, and <span data-href=\"https://www.dawn.com/news/446029/milestones-in-pushto-literature\" data-tip=\"No issue from 1932 to 1933, 1935 to 1937, 1941 to 1944, 1948 to 1955, or 1958 to 1959. Dawn dates a ban to 1948, which may explain the longest gap. For the other gaps we do not know whether the magazine was banned or the copies could not be found. Click to open the Dawn article.\" tabindex=\"0\">nothing from 1948 to 1955</span>",
    "<b>Worn copies</b>: faded, stained, or torn pages are hard for software to read, and <span data-tip=\"We cannot tell a blank page from one the software failed to read. Such pages are most common in 1940 and 1946.\" tabindex=\"0\">1,257 pages came out with no text at all</span>",
-   "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is a machine translation, so <span data-tip=\"A check of the translations for the years outside the 1940s flagged 858 two-page spreads. Years printed on the page are often misread: a 1940 masthead reads as 1920. The issue date is the safer guide.\" tabindex=\"0\">both contain errors</span>",
+   "<b>Machine-read text</b>: the Pashto was read off the page by software and the English is machine translated, so <span data-tip=\"A check of the translations for the years outside the 1940s flagged 858 two-page spreads. Years printed on the page are often misread: a 1940 masthead reads as 1920. The issue date is the safer guide.\" tabindex=\"0\">both can contain errors</span>",
    "<b>Article boundaries</b>: the pages were divided into articles with the <a href=\"https://ai.google.dev/gemini-api/docs\" target=\"_blank\" rel=\"noopener\">Gemini API</a>, Google's language model. 484 of the 3,263 articles are marked as joined to a neighbouring piece or split in two, and 618 pages are shared by more than one article"
   ]
  },
@@ -318,7 +318,7 @@ window.SHEET = {
   },
   {
    "q": "Can I read it without knowing Pashto?",
-   "a": "Yes. Every page with text has an English translation (machine translated). The translation is good enough to follow a piece and find a topic."
+   "a": "Yes. Every page with text has an English version, which is machine translated and can contain errors. It is good enough to follow a piece and find a topic."
   },
   {
    "q": "Can I get access to this data for research purposes?",
@@ -345,7 +345,7 @@ window.SHEET = {
    },
    {
     "name": "english",
-    "tip": "English machine translation (cut short here)",
+    "tip": "English, machine translated (cut short here)",
     "width": "37%"
    },
    {
@@ -409,7 +409,7 @@ window.SHEET = {
    },
    {
     "column": "english",
-    "note": "Machine translation of the Pashto text (blank on 1,077 pages)."
+    "note": "Machine translated from the Pashto text and can contain errors (blank on 1,077 pages)."
    },
    {
     "column": "articles",

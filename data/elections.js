@@ -54,7 +54,7 @@ window.SHEET = {
  "questions": [
   {
    "q": "Do the <b>last digits</b> of a seat's vote counts look natural?",
-   "a": "This is one check that can be run on the counts. Ordinarily each last digit, from 0 to 9, turns up about one time in ten. Our essay Auditing PK-79 tries the check on a single seat in Peshawar, as a case study. There, 28 of the runner-up's 66 polling-station counts end in 0. We have not gone through every seat in this way.",
+   "a": "This is one check that can be run on the counts. Ordinarily each last digit, from 0 to 9, turns up about one time in ten. Our essay Auditing PK-79 tries the check on a single seat in Peshawar, as a case study. There, 28 of the runner-up's 66 polling-station counts end in 0.",
    "explore": {
     "href": "experimental/auditing-pk-79/",
     "label": "Read the essay"

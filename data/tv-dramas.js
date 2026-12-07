@@ -451,12 +451,11 @@ window.SHEET = {
   "label": "Sample episodes",
   "items": [
    {
-    "picture": "img/tv-dramas/rehmat.jpg",
+    "picture": "img/tv-dramas/kabhi-main-kabhi-tum.jpg",
     "focus": "50% 50%",
-    "excerpt": "ایک سیکن / ہلو / یہ لیجی اممہ",
     "source": "ARY Digital",
-    "title": "Rehmat Episode 24 | Junaid Khan | Hina Tariq | 22 April 2026 | ENG SUB",
-    "note": "22 Apr 2026 · 39 min · 526 lines"
+    "title": "Kabhi Main Kabhi Tum - Episode 1 | Fahad Mustafa | Hania Aamir | 2 July 2024 (Eng Sub)",
+    "note": "2 Jul 2024 · 39 min"
    },
    {
     "picture": "img/tv-dramas/soya-mera-naseeb.jpg",

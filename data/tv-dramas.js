@@ -504,7 +504,7 @@ window.SHEET = {
   },
   {
    "q": "Which <b>tropes</b> come up most often?",
-   "a": "Our data labels the themes and plot events in every five-minute scene, 186,440 scenes in all. A quarrel between husband and wife is in 31% of scenes, family honour in 18%, deceit or scheming in 16%, romance in 9%, and class or wealth in 8%. Someone threatens divorce in 474 of the 715 dramas, and a divorce is pronounced in 303. A marriage proposal comes in 662 dramas, a hospital scene in 667, and a kidnapping in 232. The labels were made by software, so the counts are rough.",
+   "a": "Our data labels the themes and plot events in every five-minute scene, 186,440 scenes in all. A quarrel between husband and wife is in 31% of scenes, family honour in 18%, deceit or scheming in 16%, romance in 9%, and class or wealth in 8%. Someone threatens divorce in 474 of the 715 dramas, and a divorce is pronounced in 303. A marriage proposal comes in 662 dramas, a hospital scene in 667, and a kidnapping in 232.",
    "explore": {
     "href": "explore-dramas.html",
     "label": "Explore more"

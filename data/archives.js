@@ -259,7 +259,7 @@ window.SHEET = {
   },
   {
    "q": "When does <b>Pakistan</b> first appear in the magazine, and how is it received?",
-   "a": "The earliest pieces about it are in the issues of May and June 1940. The 1 May issue prints a poem titled Pakistan and reports a conference in Delhi that opposed the Muslim League's Pakistan proposal, and the 1 June issue carries an article headed Pakistan that argues against the League. From 1945 to 1947 the word is on 5% of pages with text (70 of 1,343), most densely from October 1946 to August 1947 (44 of 378), under titles such as \"Question: What is Pakistan?\" on 9 December 1946. A handful of earlier matches, back to 1928, are words the software misread.",
+   "a": "The earliest pieces about it are in the issues of May and June 1940. The 1 May issue prints a poem titled Pakistan and reports a conference in Delhi that opposed the Muslim League's Pakistan proposal, and the 1 June issue carries an article headed Pakistan that argues against the League. From 1945 to 1947 the word is on 5% of pages with text (70 of 1,343), most densely from October 1946 to August 1947 (44 of 378), under titles such as \"Question: What is Pakistan?\" on 9 December 1946.",
    "explore": {
     "href": "https://pakhtoon.semicolon.pk/?q=Pakistan&scope=pages",
     "label": "Explore more in the archive"
@@ -275,7 +275,7 @@ window.SHEET = {
   },
   {
    "q": "<b>Who wrote</b> Pakhtoon, and how much of it is signed?",
-   "a": "Most of it carries no name. About a quarter of the 3,263 pieces are signed (829, leaving out 68 where the page heading was taken for a name). Poems are the exception: 58% are signed (272 of 471), against 24% of articles and 11% of editorials. The founder's name is the most frequent by far, on 79 pieces in 54 of the 111 issues, and poems signed Ghani appear in 13 issues from 1938 to 1940. Software did the sorting into signed and unsigned.",
+   "a": "Most of it carries no name. About a quarter of the 3,263 pieces are signed (829, leaving out 68 where the page heading was taken for a name). Poems are the exception: 58% are signed (272 of 471), against 24% of articles and 11% of editorials. The founder's name is the most frequent by far, on 79 pieces in 54 of the 111 issues, and poems signed Ghani appear in 13 issues from 1938 to 1940.",
    "explore": {
     "href": "https://pakhtoon.semicolon.pk/?q=Ghani&scope=pages",
     "label": "Explore more in the archive"

@@ -342,7 +342,7 @@ window.SHEET = {
  "qa": [
   {
    "q": "What do the scores mean?",
-   "a": "For each sentence the software gives three numbers for sentiment that add up to 1, and seven numbers for emotion that add up to 1. The largest is taken as the sentence's label. \"Kamala Harris is losing her popularity\" comes out as sadness (0.73) and negative (0.85). The label is the software's reading. No person rated the sentences."
+   "a": "For each sentence the software gives three numbers for sentiment that add up to 1, and seven numbers for emotion that add up to 1. The largest is taken as the sentence's label. \"Kamala Harris is losing her popularity\" comes out as sadness (0.73) and negative (0.85)."
   },
   {
    "q": "What is the score for evidence against intuition?",

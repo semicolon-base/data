@@ -376,7 +376,7 @@ window.SHEET = {
   },
   {
    "q": "How much of the news is <b>bulletin</b>, and how much is <b>talk show</b>?",
-   "a": "By count of stories, 57% come from bulletins, 17% from talk shows, 20% from videos that mix the two, and 6% from short clips. Software sorted the videos by how they sound, so a headline programme read by one anchor can be counted as a talk show."
+   "a": "By count of stories, 57% come from bulletins, 17% from talk shows, 20% from videos that mix the two, and 6% from short clips."
   },
   {
    "q": "How many <b>voices</b> are heard in one story?",

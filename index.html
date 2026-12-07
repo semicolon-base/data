@@ -508,14 +508,16 @@ window.__questions=(()=>{
  const libParts=[pakh,urdu,chug].filter(Boolean);
  const library=libParts.length?`<div class="cols" style="--n:${libParts.length}">${libParts.join('')}</div>`:'';
 
- /* THE DATA PIPELINE: the four steps, with the number of datasets at each, from the store list */
+ /* THE DATA PIPELINE: the four stages, with the number of collections that have reached each.
+    Keep this list in step with the table P in store.html: [sheet, has text, has analysis]. */
  const store=safe('store',()=>{
-  const D=Array.isArray(window.STORE)?window.STORE:[];if(!D.length)return '';
-  const STEPS=[['raw','Raw originals','as collected'],['base','Clean text','turned into readable text'],['derived','Computed','labels, topics, and counts'],['marts','Finished tables','ready to use']];
-  const on4=D.filter(d=>STEPS.some(s=>s[0]===d.shelf)),media=new Set(on4.map(d=>d.family)).size;
-  const st=STEPS.map(([k,n,s],i)=>{const c=D.filter(d=>d.shelf===k).length;
-   return `<span class="ps${c?'':' none'}"><i>${i+1}</i><b>${n}</b><em>${s}</em><u>${c?`<b>${c}</b> dataset${c==1?'':'s'}`:'None yet'}</u></span>`}).join('');
-  return `<div class="blk" style="display:flex;flex-direction:column;flex:1"><a class="hd" href="../store.html"><span class="nm">The data <span style="white-space:nowrap">pipeline${ARROW}</span></span><span class="ct"><b>${on4.length}</b> datasets, ${media} kinds of media</span></a><a class="pipe" href="../store.html" aria-label="Open the data pipeline">${st}</a></div>`});
+  const C=[['tv-pk',1,1],['tv-dramas',1,1],['newspaper-articles',1,0],['akhbar-front-pages',0,0],['parliament',1,0],['elections',1,1],
+   ['textbooks',1,0],['law',1,0],['archives',1,1],['urdu-books',1,0],['urdu-digests',1,0],['social-media',1,1]];
+  const ex=id=>window.SITE&&SITE.explorer&&SITE.explorer(id)?1:0;
+  const STEPS=[['Originals','as collected',C.length],['Text','written out as readable text',C.filter(c=>c[1]).length],
+   ['Analysis','labels, topics, and checks',C.filter(c=>c[2]).length],['Explorer','open to search',C.filter(c=>ex(c[0])).length]];
+  const st=STEPS.map(([n,s,c],i)=>`<span class="ps${c?'':' none'}"><i>${i+1}</i><b>${n}</b><em>${s}</em><u>${c?`<b>${c}</b> collection${c==1?'':'s'}`:'In progress'}</u></span>`).join('');
+  return `<div class="blk" style="display:flex;flex-direction:column;flex:1"><a class="hd" href="../store.html"><span class="nm">The data <span style="white-space:nowrap">pipeline${ARROW}</span></span><span class="ct"><b>${C.length}</b> collections, four stages</span></a><a class="pipe" href="../store.html" aria-label="Open the data pipeline">${st}</a></div>`});
  const T={news,school,drama,record,library,online,store};
  document.getElementById('b').innerHTML=Object.keys(T).filter(k=>T[k]).map(k=>`<section class="t ${k}"><h2>${esc(QQ[k])}</h2>${T[k]}</section>`).join('');
 

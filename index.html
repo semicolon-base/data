@@ -447,7 +447,7 @@ window.__questions=(()=>{
    return `<div class="pf"><a class="row" href="${link('social-media')}">${logo(p,30)}<span><b>${esc(m)}</b><i>accounts${tv?`, ${esc(tv)} videos`:''}</i></span></a>
     ${by_[p].slice(0,N).map(x=>{const f=(String(x.note||'').match(/^[\d.,]+[KM]? (followers|subscribers)/)||[''])[0];
      const av=x.picture?`<img class="av" src="../${esc(x.picture)}" style="object-position:${esc(x.focus||'50% 50%')}" alt="">`:AV[x.title]?`<img class="av" src="${AV[x.title]}" style="object-fit:contain;padding:4px" alt="">`:`<span class="av in">${esc(String(x.title)[0])}</span>`;
-     return `<a class="acc" href="${link('social-media')}" title="${esc(x.title)}">${av}<span><b>${esc(x.title)}</b><i>${esc(f)}</i></span></a>`}).join('')}</div>`}).join('');
+     return `<a class="acc" href="${x.url?esc(x.url):link('social-media')}"${x.url?' target="_blank" rel="noopener"':''} title="${esc(x.title)}">${av}<span><b>${esc(x.title)}</b><i>${esc(f)}</i></span></a>`}).join('')}</div>`}).join('');
   return `<div class="blk"><div class="onl">${head('social-media')}<div class="plats">${plats}</div></div></div>`}):'';
  /* RECORD ----------------------------------------------------------------- */
  // several pages overlaid in a fan, as the front pages are: [picture, label] pairs

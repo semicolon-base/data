@@ -154,42 +154,48 @@ window.SHEET = {
     "excerpt": "Nawaz Sharif, Imran Khan, 9th May, TTP and Afghan Refugees · Pakistan's Legal and Constitutional Crisis - Salman Akram Raja",
     "source": "YouTube",
     "title": "The Pakistan Experience",
-    "note": "318K subscribers"
+    "note": "318K subscribers",
+    "url": "https://www.youtube.com/@ThePakistanExperience"
    },
    {
     "picture": "img/social-media/imran-riaz-khan.jpg",
     "source": "YouTube",
     "title": "Imran Riaz Khan",
     "excerpt": "A journalist's own channel, mostly on Pakistani politics",
-    "note": "5.99M subscribers"
+    "note": "5.99M subscribers",
+    "url": "https://www.youtube.com/@imranriazkhan1"
    },
    {
     "picture": "img/social-media/matiullah-jan.jpg",
     "source": "X",
     "title": "Matiullah Jan",
     "excerpt": "Journalist, Court reporter, writer, RTs no endorsement. host of #MJtv",
-    "note": "1.22M followers in November 2026"
+    "note": "1.22M followers in November 2026",
+    "url": "https://x.com/Matiullahjan919"
    },
    {
     "picture": "img/social-media/engineer-mirza.jpg",
     "source": "YouTube",
     "title": "Engineer Muhammad Ali Mirza",
     "excerpt": "Imran Khan Vs Nawaz Sharif, Judiciary Vs Pak Army · Army Chief 12 points, Mufti Usmani vs Marwat",
-    "note": "3.11M subscribers"
+    "note": "3.11M subscribers",
+    "url": "https://www.youtube.com/channel/UCThbMTLFbeDGrZlb9DnTKDg"
    },
    {
     "picture": "img/social-media/mufti-tariq-masood.jpg",
     "source": "YouTube",
     "title": "Ask Mufti Tariq Masood",
     "excerpt": "Islamic rulings and religious guidance",
-    "note": "2.06M subscribers"
+    "note": "2.06M subscribers",
+    "url": "https://www.youtube.com/channel/UCnAsQQqfuBi1NJ8r4wcpr3A"
    },
    {
     "picture": "img/social-media/ghamidi.jpg",
     "source": "X",
     "title": "Javed Ahmad Ghamidi",
     "excerpt": "Official account of Javed Ghamidi. Tweets are Javed Ghamidi's own words. Tweets from the team are signed TG",
-    "note": "140K followers in November 2026"
+    "note": "140K followers in November 2026",
+    "url": "https://x.com/JavedGhamidi"
    }
   ]
  },

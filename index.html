@@ -418,8 +418,7 @@ window.__questions=(()=>{
 
  /* DRAMA: one still episode with its own transcribed line on it ------------- */
  const drama=has('tv-dramas')?safe('drama',()=>{
-  // the home picture is chosen by hand: Kabhi Main Kabhi Tum, ARY Digital, episode 1
-  const e={picture:'img/tv-dramas/kabhi-main-kabhi-tum.jpg',title:'Kabhi Main Kabhi Tum, episode 1',source:'ARY Digital',note:'2 Jul 2024'};
+  const e=pick(pics('tv-dramas'),x=>x.excerpt);
   const line=e&&e.excerpt?String(e.excerpt).split(' / ')[0]:'';
   const chs=series('tv-dramas').map(s=>s.name);
   const ep=e?`<a class="ep" href="${link('tv-dramas')}"><span class="scr"><span class="pic"><img src="../${esc(e.picture)}" alt="${esc(e.title)}"></span></span></a>`:'';

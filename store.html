@@ -125,6 +125,7 @@ a.txt:hover{outline:1px solid rgba(var(--irgb),.3)}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 @media(max-width:600px){.strip{padding:16px 16px 18px}.head{grid-template-columns:78px minmax(0,1fr);gap:0 14px}.objw{height:72px}.obj,.marks,.covers,.stack{height:72px}.covers img{height:42px;margin-right:-7px}.covers img:nth-child(2){height:45px}.covers img:nth-child(3){height:40px}.marks{gap:6px}.marks svg{width:22px;height:22px}.stats b{font-size:16px}.stats li{font-size:13.5px}}
 .cap.lst{list-style:none;padding:0;margin:9px 0 0}.cap.lst li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px solid var(--hair)}.cap.lst li:first-child{border-top:0}.cap.lst em{font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}.cap.lst em.ip{font-style:italic}.cap.no .nm{font-style:italic}.box.chips{height:auto;min-height:var(--bh);overflow:visible}
+.stack img:only-child{left:20px;transform:rotate(-3deg)}
 .chips a.xp{border-color:var(--lal);color:var(--lal)}
 </style>
 <link rel="stylesheet" href="home-ds.css">
@@ -198,6 +199,9 @@ const ICON={
  parliament:'<path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
  elections:'<path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7"/><path d="M10.5 8.5l1.2 1.2 2.3-2.4"/>',
  books:'<path d="M12 6c-2-1.3-5-1.6-8-1v13c3-.6 6-.3 8 1 2-1.3 5-1.6 8-1V5c-3-.6-6-.3-8 1z"/><path d="M12 6v13"/>',
+ school:'<path d="M12 6c-2-1.3-5-1.6-8-1v13c3-.6 6-.3 8 1 2-1.3 5-1.6 8-1V5c-3-.6-6-.3-8 1z"/><path d="M12 6v13"/>',
+ law:'<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0z"/>',
+ library:'<path d="M4 5h16v4H4z"/><path d="M5.5 9v10h13V9"/><path d="M10 13h4"/>',
  social:'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 4v-4H6a2 2 0 0 1-2-2z"/>'};
 const KTO=s=>s.replace(/([\d.]+)K\b/g,(m,a)=>Math.round(+a*1000).toLocaleString('en'));
 const WORD=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
@@ -216,6 +220,7 @@ const SNIP={
  elections(){const S=sheet('elections'),rs=S.table.rows.slice(0,5);return `<table><colgroup><col style="width:46px"><col class="ps"><col style="width:36%"><col style="width:30px"></colgroup>${rs.map(r=>`<tr><td>${r[col(S,'constituency')]}</td><td>${esc(r[col(S,'polling station')])}</td><td>${esc(r[col(S,'form column')])}</td><td class="n">${r[col(S,'votes')]}</td></tr>`).join('')}</table>`},
  books(){const S=sheet('textbooks'),r=S.table.rows[0];return `<div class="mt">${r[col(S,'board')]} &middot; ${r[col(S,'year')]} &middot; grade ${r[col(S,'grade')]}</div>${tx(r[col(S,'text')])}`},
  social(){const it=sheet('social-media').samples.items[0];return `<div class="mt">${it.source}</div><div class="hl">${esc(it.title)}</div>${tx(it.excerpt)}`}};
+SNIP.school=()=>SNIP.books();SNIP.law=()=>SNIPS.law();SNIP.library=()=>SNIPS.archives();
 // a clean-text snippet per category sheet, read from its table preview
 const SNIPS={
  'newspaper-articles':()=>SNIP.newspapers(),
@@ -249,7 +254,9 @@ const FAM=[
  {k:'newspapers',name:'Newspapers',obj:'obj/newspapers-cluster.webp',pic:['../img/akhbar-front-pages/express-tribune-2026-09-14-sm.jpg','50% 0%'],sheets:['newspaper-articles','akhbar-front-pages'],picSheet:'akhbar-front-pages'},
  {k:'parliament',name:'Parliament',obj:null,pages:['../img/parliament/1948-03-04.jpg','../img/parliament/1986-07-01.jpg','../img/parliament/1967-06-08.jpg'],pic:['../img/parliament/1967-06-08.jpg','50% 3%'],sheets:['parliament']},
  {k:'elections',name:'Elections',obj:'obj/ballot.webp',pic:['../img/elections/na-16_p009.jpg','30% 30%'],sheets:['elections']},
- {k:'books',name:'Books and archives',obj:'obj/bookpile.webp',pic:['../img/textbooks/pb.jpg','50% 20%'],sheets:['textbooks','archives','law','urdu-books','urdu-digests']},
+ {k:'school',name:'Education',obj:null,pic:['../img/textbooks/pb.jpg','50% 20%'],sheets:['textbooks']},
+ {k:'law',name:'Law reports',obj:null,pages:['../img/law/pld-1965-sc-505.jpg'],pic:['../img/law/pld-1965-sc-505.jpg','50% 0%'],sheets:['law']},
+ {k:'library',name:'Libraries and archives',obj:'obj/bookpile.webp',pic:['../img/archives/show/1928-06-01.jpg','50% 15%'],sheets:['archives','urdu-books','urdu-digests'],picSheet:'archives'},
  {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/pakistan-experience.jpg','50% 50%'],sheets:['social-media']}];
 // three stats in units a person knows; a stat is dropped if its source no longer says it
 function STATS(k){const s={
@@ -257,7 +264,9 @@ function STATS(k){const s={
  newspapers:()=>[[F('newspaper-articles',/([\d.]+ million) articles/),'news articles'],[F('akhbar-front-pages',/([\d,]+) front pages/),'front pages'],[F('akhbar-front-pages',/front pages from (\d+) Pakistani daily/),'daily newspapers']],
  parliament:()=>[[F('parliament',/([\d,]+) sittings/),'sittings'],[F('parliament',/([\d.]+ million) speech turns/),'speech turns'],[F('parliament',/Spans (\d{4} to \d{4})/),'']],
  elections:()=>[[F('elections',/([\d,]+) scanned Form 48 pages/),'scanned result forms'],[F('elections',/([\d.]+ million) vote cells/),'vote counts'],[F('elections',/(\d+ of \d+) seats/),'seats']],
- books:()=>[[F('textbooks',/([\d,]+) school textbooks/),'school textbooks'],[F('law',/([\d,]+) reported cases/),'court cases'],[F('urdu-digests',/We have ([\d,]+) issues/),'digest issues'],[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books'],[F('archives',/(\d+) issues/),'Pakhtoon issues']],
+ school:()=>CSTATS.textbooks(),
+ law:()=>CSTATS.law(),
+ library:()=>[[F('archives',/(\d+) issues/),'Pakhtoon issues'],[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books'],[F('urdu-digests',/We have ([\d,]+) issues/),'digest issues']],
  social:()=>[[F('social-media',/([\d.]+ million) accounts/),'accounts'],[F('social-media',/([\d.]+ million) TikTok videos/),'TikTok videos'],['three','platforms']]}[k]();
  return s.filter(x=>x[0])}
 // the three platforms we hold, as their own marks; real textbook covers for the books
@@ -267,7 +276,7 @@ const MARK={X:['#000','M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584
 const COVERS=['1975_class_9th_298','1980_class_8th_17','2019_class_12_19'];
 function objPic(f){
  if(f.k==='social')return `<span class="marks">${Object.keys(MARK).map(k=>`<svg viewBox="0 0 24 24" aria-label="${k}"><path fill="${MARK[k][0]}" d="${MARK[k][1]}"/></svg>`).join('')}</span>`;
- if(f.k==='books')return `<span class="covers">${COVERS.map(c=>`<img src="obj/books/${c}_cover.jpg" alt="">`).join('')}</span>`;
+ if(f.k==='school')return `<span class="covers">${COVERS.map(c=>`<img src="obj/books/${c}_cover.jpg" alt="">`).join('')}</span>`;
  if(f.obj)return `<img class="obj" src="${f.obj}" alt="">`;
  return `<span class="obj stack">${f.pages.map(p=>`<img src="${p}" alt="">`).join('')}</span>`}
 

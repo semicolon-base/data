@@ -265,7 +265,7 @@ window.SHEET = {
   },
   {
    "q": "Is each country spread evenly across its five channels?",
-   "a": "No. Jovem Pan News accounts for 672 of Brazil's 1,041 hours (65%), and WELT for 536 of Germany's 712 hours (75%). Jamuna TV leads Bangladesh with 293 of 923 hours."
+   "a": "No. Jovem Pan News accounts for 672 of Brazil's 1,041 hours, and WELT for 536 of Germany's 712 hours. Jamuna TV leads Bangladesh with 293 of 923 hours."
   },
   {
    "q": "What is a speaker label?",

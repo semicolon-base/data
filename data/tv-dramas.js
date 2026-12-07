@@ -542,7 +542,7 @@ window.SHEET = {
   },
   {
    "q": "Which channels are here, and how much of each?",
-   "a": "HUM TV and ARY Digital make up 18,932 of the 24,942 episodes (76%). PTV, the state broadcaster, has 3,608, and 1,291 of those are from 89 dramas first shown before 2000. Green Entertainment has 1,234 episodes and Har Pal Geo 1,143. ISPR, the military's media wing, has one drama of 25 episodes."
+   "a": "HUM TV and ARY Digital make up 18,932 of the 24,942 episodes. PTV, the state broadcaster, has 3,608, and 1,291 of those are from 89 dramas first shown before 2000. Green Entertainment has 1,234 episodes and Har Pal Geo 1,143. ISPR, the military's media wing, has one drama of 25 episodes."
   },
   {
    "q": "Does this cover every drama these channels aired?",
@@ -554,11 +554,11 @@ window.SHEET = {
   },
   {
    "q": "What is a trope?",
-   "a": "A story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. In our data every five-minute scene is labelled with themes (46 of them, such as family honour or revenge) and plot events (32 of them, such as a proposal, a death, or an arrest)."
+   "a": "A story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. In our data every five-minute scene is labelled with themes, such as family honour or revenge, and plot events, such as a proposal, a death, or an arrest."
   },
   {
    "q": "How is an episode dated?",
-   "a": "By the date in its YouTube title where there is one (14,883 episodes). Otherwise by the year the drama first aired, which we looked up for each drama (9,675 episodes). 384 PTV episodes have neither."
+   "a": "By the date in its YouTube title where there is one. Otherwise by the year the drama first aired, which we looked up for each drama. 384 PTV episodes have neither."
   },
   {
    "q": "Can I watch the episodes?",

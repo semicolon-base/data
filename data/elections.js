@@ -99,7 +99,7 @@ window.SHEET = {
   },
   {
    "q": "How accurate are the numbers?",
-   "a": "On a test of 35 pages, 98.8% of cells agreed with a second reading by software (15,677 of 15,860). The test has no pages from the Punjab Assembly, which is 31% of all cells."
+   "a": "On a test of 35 pages, 98.8% of cells agreed with a second reading by software. The test has no pages from the Punjab Assembly, which is 31% of all cells."
   },
   {
    "q": "What does the arithmetic check show?",

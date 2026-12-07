@@ -527,8 +527,7 @@ window.SHEET = {
    "<b>No genres</b>: the dramas are not sorted into genres such as comedy, romance, or thriller",
    "<b>Themes are rough</b>: the themes and plot events of each scene were labelled by <span data-tip=\"Two language models each read every five-minute scene. On most labels they agree only moderately, so the counts are rough.\" tabindex=\"0\">two language models</span>, and we count a label only where both agree",
    "<b>Few old dramas</b>: 1,821 episodes are from before 2010, and 1,770 of them are PTV. A change over time can therefore be a difference between PTV and the private channels",
-   "<b>PTV copies and dates</b>: <span data-tip=\"These are old PTV dramas that other accounts posted, 87 dramas in all. The largest group, 163 episodes, is from an account called Sadaf Digital.\" tabindex=\"0\">1,228 of the 3,608 PTV episodes</span> come from YouTube accounts other than PTV's own. 384 PTV episodes have no known broadcast year, and for <span data-tip=\"29 PTV dramas, all dated 2021 or later.\" tabindex=\"0\">another 1,023</span> we use the year they reached YouTube",
-   "<b>Missing episodes</b>: 209 episodes on our list have no text, 112 of them PTV, and 3 more came out empty"
+   "<b>PTV copies and dates</b>: <span data-tip=\"These are old PTV dramas that other accounts posted, 87 dramas in all. The largest group, 163 episodes, is from an account called Sadaf Digital.\" tabindex=\"0\">1,228 of the 3,608 PTV episodes</span> come from YouTube accounts other than PTV's own. 384 PTV episodes have no known broadcast year, and for <span data-tip=\"29 PTV dramas, all dated 2021 or later.\" tabindex=\"0\">another 1,023</span> we use the year they reached YouTube"
   ]
  },
  "qa": [

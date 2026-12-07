@@ -496,7 +496,7 @@ window.SHEET = {
  "questions": [
   {
    "q": "Do characters say <b>Khuda Hafiz</b> or <b>Allah Hafiz</b>, and did that shift?",
-   "a": "It shifted. In episodes first shown before 2000, Khuda Hafiz is said in 53% (678 of 1,291) and Allah Hafiz in 7% (87). In episodes from 2020 to 2026, Allah Hafiz is said in 35% (4,853 of 13,849) and Khuda Hafiz in 29% (4,038). The episodes from before 2000 are all PTV. Within PTV the change is the same: by 2020 to 2026 Khuda Hafiz is down to 19% of its 1,125 episodes and Allah Hafiz is up to 26%.",
+   "a": "It shifted. In episodes first shown before 2000, Khuda Hafiz is said in 53% and Allah Hafiz in 7%. In episodes from 2020 to 2026, Allah Hafiz is said in 35% and Khuda Hafiz in 29%. The episodes from before 2000 are all PTV. Within PTV the change is the same: by 2020 to 2026 Khuda Hafiz is down to 19% of its 1,125 episodes and Allah Hafiz is up to 26%.",
    "explore": {
     "href": "explore-dramas.html?q=%D8%AE%D8%AF%D8%A7%20%D8%AD%D8%A7%D9%81%D8%B8%D8%8C%20%D8%A7%D9%84%D9%84%DB%81%20%D8%AD%D8%A7%D9%81%D8%B8",
     "label": "Explore more"
@@ -504,7 +504,7 @@ window.SHEET = {
   },
   {
    "q": "Which <b>tropes</b> come up most often?",
-   "a": "Our data labels the themes and plot events in every five-minute scene, 186,440 scenes in all. A quarrel between husband and wife is in 31% of scenes, family honour in 18%, deceit or scheming in 16%, romance in 9%, and class or wealth in 8%. Someone threatens divorce in 474 of the 715 dramas, and a divorce is pronounced in 303. A marriage proposal comes in 662 dramas, a hospital scene in 667, and a kidnapping in 232.",
+   "a": "A trope is a story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. Our data labels the themes and plot events in every five-minute scene, 186,440 scenes in all. A quarrel between husband and wife is in 31% of scenes, family honour in 18%, deceit or scheming in 16%, romance in 9%, and class or wealth in 8%. Someone threatens divorce in 474 of the 715 dramas, and a divorce is pronounced in 303. A marriage proposal comes in 662 dramas, a hospital scene in 667, and a kidnapping in 232.",
    "explore": {
     "href": "explore-dramas.html",
     "label": "Explore more"
@@ -512,7 +512,7 @@ window.SHEET = {
   },
   {
    "q": "How much <b>English</b> is in the dialogue?",
-   "a": "A good deal. &quot;Please&quot; is said in 78% of the 24,942 episodes. &quot;Sorry&quot; is in 51%, a little more than the Urdu معاف (45%). &quot;Thank you&quot; is in 39% and شکریہ in 47%. The private channels use these words more than PTV: &quot;sorry&quot; is in 54% of their 21,334 episodes and 33% of PTV's 3,608. &quot;Tension&quot; was in 5% of episodes first shown before 2000 (66 of 1,291) and is in 32% of those from 2020 to 2026 (4,489 of 13,849).",
+   "a": "A good deal. &quot;Please&quot; is said in 78% of the 24,942 episodes. &quot;Sorry&quot; is in 51%, a little more than the Urdu معاف (45%). &quot;Thank you&quot; is in 39% and شکریہ in 47%. The private channels use these words more than PTV: &quot;sorry&quot; is in 54% of their 21,334 episodes and 33% of PTV's 3,608. &quot;Tension&quot; was in 5% of episodes first shown before 2000 and is in 32% of those from 2020 to 2026.",
    "explore": {
     "href": "explore-dramas.html?q=%D8%B3%D9%88%D8%B1%DB%8C%D8%8C%20%D9%B9%DB%8C%D9%86%D8%B4%D9%86",
     "label": "Explore more"
@@ -531,15 +531,11 @@ window.SHEET = {
  "qa": [
   {
    "q": "What is a drama?",
-   "a": "A television serial. In Pakistan the word means a story told in episodes on a TV channel, most often about a family and its marriages. Half of the dramas here have 27 episodes or fewer, and an episode runs about 37 minutes."
+   "a": "A television serial. In Pakistan the word means a story told in episodes on a TV channel, most often about a family and its marriages."
   },
   {
    "q": "Where do the episodes come from?",
-   "a": "From YouTube, where HUM TV, ARY Digital, Har Pal Geo, Green Entertainment, PTV, and ISPR post full episodes of their dramas. For older PTV dramas we also used copies posted by other YouTube accounts, 1,228 episodes in all."
-  },
-  {
-   "q": "Which channels are here, and how much of each?",
-   "a": "HUM TV and ARY Digital make up 18,932 of the 24,942 episodes. PTV, the state broadcaster, has 3,608, and 1,291 of those are from 89 dramas first shown before 2000. Green Entertainment has 1,234 episodes and Har Pal Geo 1,143. ISPR, the military's media wing, has one drama of 25 episodes."
+   "a": "From YouTube, where six channels post full episodes of their dramas. HUM TV and ARY Digital make up 18,932 of the 24,942 episodes. PTV, the state broadcaster, has 3,608, and 1,291 of those are from 89 dramas first shown before 2000. Green Entertainment has 1,234 episodes and Har Pal Geo 1,143. ISPR, the military's media wing, has one drama of 25 episodes. For older PTV dramas we also used copies posted by other YouTube accounts, 1,228 episodes in all."
   },
   {
    "q": "Does this cover every drama these channels aired?",
@@ -548,10 +544,6 @@ window.SHEET = {
   {
    "q": "Are dramas in Pakistan's regional languages included?",
    "a": "Not yet. Every drama here is in Urdu. We are working on adding dramas in regional languages such as Pashto, Sindhi, and Punjabi."
-  },
-  {
-   "q": "What is a trope?",
-   "a": "A story device that writers use again and again, such as the threat of divorce, the secret that comes out, or the scheming relative. In our data every five-minute scene is labelled with themes, such as family honour or revenge, and plot events, such as a proposal, a death, or an arrest."
   },
   {
    "q": "How is an episode dated?",

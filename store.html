@@ -199,6 +199,7 @@ const ICON={
  parliament:'<path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
  elections:'<path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7"/><path d="M10.5 8.5l1.2 1.2 2.3-2.4"/>',
  books:'<path d="M12 6c-2-1.3-5-1.6-8-1v13c3-.6 6-.3 8 1 2-1.3 5-1.6 8-1V5c-3-.6-6-.3-8 1z"/><path d="M12 6v13"/>',
+ drama:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
  school:'<path d="M12 6c-2-1.3-5-1.6-8-1v13c3-.6 6-.3 8 1 2-1.3 5-1.6 8-1V5c-3-.6-6-.3-8 1z"/><path d="M12 6v13"/>',
  law:'<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0z"/>',
  library:'<path d="M4 5h16v4H4z"/><path d="M5.5 9v10h13V9"/><path d="M10 13h4"/>',
@@ -220,7 +221,7 @@ const SNIP={
  elections(){const S=sheet('elections'),rs=S.table.rows.slice(0,5);return `<table><colgroup><col style="width:46px"><col class="ps"><col style="width:36%"><col style="width:30px"></colgroup>${rs.map(r=>`<tr><td>${r[col(S,'constituency')]}</td><td>${esc(r[col(S,'polling station')])}</td><td>${esc(r[col(S,'form column')])}</td><td class="n">${r[col(S,'votes')]}</td></tr>`).join('')}</table>`},
  books(){const S=sheet('textbooks'),r=S.table.rows[0];return `<div class="mt">${r[col(S,'board')]} &middot; ${r[col(S,'year')]} &middot; grade ${r[col(S,'grade')]}</div>${tx(r[col(S,'text')])}`},
  social(){const it=sheet('social-media').samples.items[0];return `<div class="mt">${it.source}</div><div class="hl">${esc(it.title)}</div>${tx(it.excerpt)}`}};
-SNIP.school=()=>SNIP.books();SNIP.law=()=>SNIPS.law();SNIP.library=()=>SNIPS.archives();
+SNIP.drama=()=>sampleSnip('tv-dramas');SNIP.school=()=>SNIP.books();SNIP.law=()=>SNIPS.law();SNIP.library=()=>SNIPS.archives();
 // a clean-text snippet per category sheet, read from its table preview
 const SNIPS={
  'newspaper-articles':()=>SNIP.newspapers(),
@@ -250,7 +251,8 @@ const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','urdu-digests':'U
 const STEP=[['Originals','as collected'],['Text','written out as readable text'],['Analysis','labels, topics, and checks'],['Explorer','open to search']];
 // "away": the store holds no originals; one line on their format and how they were collected, from the sheet facts
 const FAM=[
- {k:'tv',name:'Television',obj:'obj/tv-still.webp',pic:['../img/tv-pk/geo.jpg','50% 50%'],sheets:['tv-pk','tv-dramas']},
+ {k:'tv',name:'TV news',obj:'obj/tv-still.webp',pic:['../img/tv-pk/geo.jpg','50% 50%'],sheets:['tv-pk']},
+ {k:'drama',name:'Entertainment',obj:'obj/tvstack-still.webp',pic:['../img/tv-dramas/rehmat.jpg','50% 50%'],sheets:['tv-dramas']},
  {k:'newspapers',name:'Newspapers',obj:'obj/newspapers-cluster.webp',pic:['../img/akhbar-front-pages/express-tribune-2026-09-14-sm.jpg','50% 0%'],sheets:['newspaper-articles','akhbar-front-pages'],picSheet:'akhbar-front-pages'},
  {k:'parliament',name:'Parliament',obj:null,pages:['../img/parliament/1948-03-04.jpg','../img/parliament/1986-07-01.jpg','../img/parliament/1967-06-08.jpg'],pic:['../img/parliament/1967-06-08.jpg','50% 3%'],sheets:['parliament']},
  {k:'elections',name:'Elections',obj:'obj/ballot.webp',pic:['../img/elections/na-16_p009.jpg','30% 30%'],sheets:['elections']},
@@ -260,7 +262,8 @@ const FAM=[
  {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/pakistan-experience.jpg','50% 50%'],sheets:['social-media']}];
 // three stats in units a person knows; a stat is dropped if its source no longer says it
 function STATS(k){const s={
- tv:()=>[[F('tv-pk',/([\d,]+) videos/),'news videos'],[F('tv-dramas',/([\d,]+) drama episodes/),'drama episodes'],[word(series('tv-pk')),'news channels']],
+ tv:()=>CSTATS['tv-pk'](),
+ drama:()=>CSTATS['tv-dramas'](),
  newspapers:()=>[[F('newspaper-articles',/([\d.]+ million) articles/),'news articles'],[F('akhbar-front-pages',/([\d,]+) front pages/),'front pages'],[F('akhbar-front-pages',/front pages from (\d+) Pakistani daily/),'daily newspapers']],
  parliament:()=>[[F('parliament',/([\d,]+) sittings/),'sittings'],[F('parliament',/([\d.]+ million) speech turns/),'speech turns'],[F('parliament',/Spans (\d{4} to \d{4})/),'']],
  elections:()=>[[F('elections',/([\d,]+) scanned Form 48 pages/),'scanned result forms'],[F('elections',/([\d.]+ million) vote cells/),'vote counts'],[F('elections',/(\d+ of \d+) seats/),'seats']],

@@ -13,7 +13,7 @@ window.SHEET = {
   "Each case holds the <b>judgment</b>, <span data-tip=\"A short summary written by the journal's editors and printed above the judgment. It names the statute and section, then states the point of law the court decided.\" tabindex=\"0\">a headnote</span> that sums up the point of law, the judges, the parties and the date of the decision",
   "Written in <b>English</b>",
   "Spans <b>1947 to 2026</b> by year of the volume, with <span data-tip=\"119,041 of the 138,873 cases with a known year are from 1980 or later. The fullest year is 1989, with 4,261 cases. 2026 is a part year, with 1,131 cases.\" tabindex=\"0\">most cases from 1980 onward</span>",
-  "We have <b>139,056 reported cases</b>, about <span data-tip=\"Half of the judgments are shorter than 1,267 words. 309 run past 20,000 words.\" tabindex=\"0\">261 million words</span> of judgment text"
+  "We have <b>139,056 reported cases</b>"
  ],
  "actions": [],
  "coverage": {

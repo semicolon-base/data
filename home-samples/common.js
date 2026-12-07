@@ -8,7 +8,7 @@ const SHEETS=[
  {id:'law',short:'Law reports',q:'record'},
  {id:'textbooks',short:'School textbooks',q:'school'},
  {id:'archives',short:'Pakhtoon magazine',q:'print'},
- {id:'social-media',short:'Social media accounts',q:'online'}
+ {id:'social-media',short:'Public figures on social media',q:'online'}
 ];
 // Question wording is a placeholder, except the news and school lines, which are the founder's.
 const QS=[

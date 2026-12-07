@@ -1,161 +1,176 @@
-// One data sheet. Every fact here comes from the four social cards, their METHODS.md, the build note, the findings page, and queries made on 2026-12-01.
-// Reworked 2026-12-06 from the review comments.
+// One data sheet. The accounts are those in outputs/reports/social-accounts-ethics/candidates/public_figures.csv (9,113), counted on 2026-12-07.
+// Reworked 2026-12-07: the sheet now describes accounts of public figures only.
 window.SHEET = {
  "id": "social-media",
  "kind": "Raw data",
  "family": "Social media",
- "title": "Pakistani social media accounts",
- "lead": "<b>1.69 million accounts</b>",
+ "title": "Public figures on social media",
+ "lead": "<b>9,113 accounts</b>",
  "facts": [
-  "A collection of <b>accounts on X, YouTube, and TikTok</b>, and of <b>TikTok videos</b>, that are <span data-tip=\"The link is a loose one: a country tag, the language, a mention of Pakistan, or a place named on the profile. Many of the accounts are not Pakistani.\" tabindex=\"0\">linked to Pakistan</span>",
-  "Most are <b>ordinary accounts</b> and not those of political or public figures. <span data-tip=\"The median X account in the collection has 69 followers.\" tabindex=\"0\">Half the X accounts have 69 followers or fewer</span>",
-  "X accounts were opened between <b>2006 and 2026</b>. The TikTok videos were posted from <b>September 2025</b> to October 2026",
-  "We have <b>1.69 million accounts</b>: <b>X</b> (1.04M), <b>YouTube</b> (539K), and <b>TikTok</b> (109K)",
-  "We have <b>26.2 million TikTok videos</b>, <span data-tip=\"The 1.24 million videos with at least 10,000 views have 95.2% of those views. Only they come with a caption, hashtags, on-screen text, and engagement figures.\" tabindex=\"0\">viewed 337.5 billion times</span> in all",
-  "For 1,899 X accounts we also have <span data-tip=\"585,466 following links. A following link is one X account following another.\" tabindex=\"0\">the accounts they follow</span>"
+  "The <b>X, YouTube, and TikTok accounts</b> of Pakistan's <span data-tip=\"A public figure here is a person or body with a public role: a named position that carries power over other people, or a profession of speaking to the public, that was taken on by choice. Seven kinds are counted: elected office, party office, government service, the military, the courts, official bodies, and the news media. Fame or a large following alone does not count.\" tabindex=\"0\">public figures</span>: politicians, party officials, civil servants, police and military officers, judges, government bodies, and the news media",
+  "Each account has its name, handle, follower count, and the public role its holder gives",
+  "Half are in the <b>news media</b> (4,838 accounts): outlets, journalists, and anchors. Another 2,160 belong to <b>elected office</b> and 1,310 to <b>party office</b>. <span data-tip=\"Government service: 593 accounts.&#10;Official bodies: 143.&#10;Military: 37.&#10;Courts: 32.\" tabindex=\"0\">The rest are officials and state bodies</span>",
+  "The X accounts were opened between <b>2006 and 2026</b>",
+  "We have <b>9,113 accounts</b>: <b>X</b> (7,745), <b>YouTube</b> (822), and <b>TikTok</b> (546)",
+  "Together they have <span data-tip=\"X: 358 million follows.&#10;YouTube: 262 million subscriptions.&#10;TikTok: 123 million follows.&#10;One person who follows ten of these accounts is counted ten times.\" tabindex=\"0\">743 million follows and subscriptions</span>, and 129 accounts have a million or more"
  ],
  "actions": [],
  "coverage": {
-  "label": "Accounts, following links, and videos by year",
+  "label": "X accounts by the year they were opened",
   "firstYear": 2006,
-  "unit": "records",
+  "unit": "accounts",
   "series": [
    {
-    "name": "X accounts",
+    "name": "News media",
     "unit": "accounts",
-    "tip": "By the year the account was opened. Only 224,822 X accounts have that date. The other 812,976 X accounts, and all YouTube and TikTok accounts, do not.",
-    "total": 224822,
+    "tip": "Outlets, journalists, anchors, and columnists on X, by the year the account was opened.",
+    "total": 3902,
     "span": "2006 to 2026",
     "counts": [
+     1,
+     2,
+     21,
+     243,
+     331,
+     420,
+     403,
+     324,
+     296,
+     211,
+     184,
+     190,
+     189,
+     185,
+     202,
+     212,
+     223,
+     113,
+     46,
+     60,
+     46
+    ]
+   },
+   {
+    "name": "Elected office",
+    "unit": "accounts",
+    "tip": "Serving and former members of the assemblies and Senate, ministers, advisers, and candidates on X, by the year the account was opened.",
+    "total": 1844,
+    "span": "2006 to 2026",
+    "counts": [
+     0,
+     1,
+     0,
+     38,
+     64,
+     76,
+     131,
+     123,
+     120,
+     80,
+     106,
+     110,
+     169,
+     135,
+     122,
+     136,
+     171,
+     102,
+     67,
+     58,
+     35
+    ]
+   },
+   {
+    "name": "Party office",
+    "unit": "accounts",
+    "tip": "Holders of a named post in a political party, and party accounts, on X, by the year the account was opened.",
+    "total": 1246,
+    "span": "2006 to 2026",
+    "counts": [
+     0,
+     0,
+     1,
+     15,
+     26,
      44,
-     546,
-     1862,
-     8772,
-     7776,
-     9648,
-     9680,
-     8833,
-     9315,
-     7559,
-     7717,
-     8781,
-     9707,
-     11177,
-     15172,
-     18969,
-     28953,
-     20041,
-     14029,
-     12386,
-     13855
+     52,
+     59,
+     83,
+     55,
+     78,
+     88,
+     71,
+     97,
+     98,
+     127,
+     147,
+     98,
+     40,
+     42,
+     25
     ]
    },
    {
-    "name": "X following links",
-    "unit": "following links",
-    "tip": "All shown under 2026, the year we recorded them. We do not know when each follow began. They are the following lists of 1,899 accounts.",
-    "total": 585466,
-    "span": "2026",
+    "name": "Officials and state bodies",
+    "unit": "accounts",
+    "tip": "Civil servants, police and military officers, judges and law officers, and official accounts of government bodies on X, by the year the account was opened.",
+    "total": 753,
+    "span": "2006 to 2026",
     "counts": [
      0,
      0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     585466
-    ]
-   },
-   {
-    "name": "TikTok videos",
-    "unit": "videos",
-    "tip": "By the year the video was posted, from September 2025 to 3 October 2026. 22.1 million are tagged as from Pakistan. About 4.2 million are tagged with another country, 2.4 million of them the United States, and are here because of their language or mentions.",
-    "total": 26242601,
-    "span": "2025 to 2026",
-    "counts": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     6005643,
-     20236958
+     4,
+     26,
+     37,
+     38,
+     48,
+     47,
+     53,
+     42,
+     33,
+     38,
+     61,
+     95,
+     91,
+     49,
+     42,
+     22,
+     10,
+     8,
+     9
     ]
    }
   ]
  },
  "samples": {
-  "label": "Six independent public accounts",
+  "label": "Six of the accounts",
   "round": true,
-  "previous": [
+  "items": [
    {
     "picture": "img/social-media/imran-khan.jpg",
     "focus": "50% 75%",
-    "excerpt": "Chairman Pakistan Tehreek-e-Insaf & former Prime Minister of Islamic Republic of Pakistan",
     "source": "X",
     "title": "Imran Khan",
-    "note": "20.6M followers in November 2026"
+    "excerpt": "Chairman Pakistan Tehreek-e-Insaf & former Prime Minister of Islamic Republic of Pakistan",
+    "note": "20.6M followers in November 2026",
+    "url": "https://x.com/ImranKhanPTI"
    },
    {
-    "picture": "img/social-media/tariq-jamil.jpg",
-    "focus": "50% 35%",
-    "excerpt": "The History of Pakistan by Molana Tariq Jamil · Lecture To Politicians By Molana Tariq Jamil",
-    "source": "YouTube",
-    "title": "Tariq Jamil",
-    "note": "8.82M subscribers"
+    "picture": "img/social-media/shehbaz-sharif.jpg",
+    "source": "X",
+    "title": "Shehbaz Sharif",
+    "excerpt": "Prime Minister of Islamic Republic of Pakistan",
+    "note": "6.73M followers in November 2026",
+    "url": "https://x.com/CMShehbaz"
    },
    {
     "picture": "img/social-media/ispr.jpg",
     "focus": "50% 50%",
-    "excerpt": "Tri Services Joint Press Conference · Press release on Babur Cruise Missile launch",
     "source": "YouTube",
     "title": "ISPR Official",
-    "note": "6.29M subscribers"
-   },
-   {
-    "excerpt": "ARY News is a leading news channel of Pakistan. - Har Lamha Bakhabar",
-    "source": "TikTok",
-    "title": "ARY NEWS",
-    "note": "14.6M followers in October 2026"
-   }
-  ],
-  "items": [
-   {
-    "picture": "img/social-media/pakistan-experience.jpg",
-    "focus": "50% 50%",
-    "excerpt": "Nawaz Sharif, Imran Khan, 9th May, TTP and Afghan Refugees · Pakistan's Legal and Constitutional Crisis - Salman Akram Raja",
-    "source": "YouTube",
-    "title": "The Pakistan Experience",
-    "note": "318K subscribers",
-    "url": "https://www.youtube.com/@ThePakistanExperience"
+    "excerpt": "The channel of the military's media wing",
+    "note": "6.29M subscribers",
+    "url": "https://www.youtube.com/@ISPR"
    },
    {
     "picture": "img/social-media/imran-riaz-khan.jpg",
@@ -166,84 +181,74 @@ window.SHEET = {
     "url": "https://www.youtube.com/@imranriazkhan1"
    },
    {
+    "picture": "img/social-media/punjab-police.jpg",
+    "source": "X",
+    "title": "Punjab Police Official",
+    "excerpt": "The official account of Punjab Police. For any Emergency dial 15 or for any complaint dial 1787.",
+    "note": "1.29M followers in November 2026",
+    "url": "https://x.com/OfficialDPRPP"
+   },
+   {
     "picture": "img/social-media/matiullah-jan.jpg",
     "source": "X",
     "title": "Matiullah Jan",
     "excerpt": "Journalist, Court reporter, writer, RTs no endorsement. host of #MJtv",
     "note": "1.22M followers in November 2026",
     "url": "https://x.com/Matiullahjan919"
-   },
-   {
-    "picture": "img/social-media/engineer-mirza.jpg",
-    "source": "YouTube",
-    "title": "Engineer Muhammad Ali Mirza",
-    "excerpt": "Imran Khan Vs Nawaz Sharif, Judiciary Vs Pak Army · Army Chief 12 points, Mufti Usmani vs Marwat",
-    "note": "3.11M subscribers",
-    "url": "https://www.youtube.com/channel/UCThbMTLFbeDGrZlb9DnTKDg"
-   },
-   {
-    "picture": "img/social-media/mufti-tariq-masood.jpg",
-    "source": "YouTube",
-    "title": "Ask Mufti Tariq Masood",
-    "excerpt": "Islamic rulings and religious guidance",
-    "note": "2.06M subscribers",
-    "url": "https://www.youtube.com/channel/UCnAsQQqfuBi1NJ8r4wcpr3A"
-   },
-   {
-    "picture": "img/social-media/ghamidi.jpg",
-    "source": "X",
-    "title": "Javed Ahmad Ghamidi",
-    "excerpt": "Official account of Javed Ghamidi. Tweets are Javed Ghamidi's own words. Tweets from the team are signed TG",
-    "note": "140K followers in November 2026",
-    "url": "https://x.com/JavedGhamidi"
    }
   ]
  },
  "questions": [
   {
-   "q": "How much of the <b>TikTok audience</b> goes to a handful of videos?",
-   "a": "Most of it. The 52,473 videos with at least a million views are 0.2% of the 26.2 million videos, and they have 63% of the 337.5 billion views. The 1.24 million videos with at least 10,000 views, about 5% of the total, have 95.2%."
+   "q": "Who has the larger following: <b>politicians</b> or the <b>news media</b>?",
+   "a": "The largest single account is a politician's: Imran Khan has 20.6 million followers on X, ahead of Geo News with 19.8 million subscribers on YouTube. Taken together the news media are ahead. Their 4,838 accounts have 470 million follows and subscriptions, and the 2,160 accounts in elected office have 224 million."
   },
-  "How much of Pakistan's most-watched TikTok is about <b>politics</b>, and how much about <b>religion</b>?",
-  "Do <b>religious</b> channels on YouTube draw more subscribers than <b>political</b> ones?",
-  "Which accounts turn up most often in the <b>following lists</b> we hold from X?",
-  "Which <b>hashtags</b> draw the most TikTok views in Pakistan?"
+  {
+   "q": "When did Pakistan's <b>politicians</b> join X?",
+   "a": "In waves. Of the 1,844 X accounts in elected office, 131 were opened in 2012, the year before the 2013 general election. The two largest years are 2018, an election year, with 169, and 2022, the year the government fell to a vote of no confidence, with 171."
+  },
+  {
+   "q": "Do <b>officials</b> have the audiences that politicians do?",
+   "a": "No. Thirteen of the 593 accounts in government service have 100,000 followers or more. In elected office 239 of 2,160 do. Half the accounts in government service have about 2,200 followers or fewer."
+  },
+  "Which <b>party's</b> office holders are most active on X?",
+  "Which public figures are on <b>all three</b> platforms?"
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
-   "<b>A broad pool</b>: many accounts are ordinary, apolitical, or not Pakistani at all. Being in the collection does not make an account a political one",
-   "<b>Country</b>: not recorded for any of the 1.58 million X and YouTube accounts. About 4.2 million of the 26.2 million TikTok videos are tagged with a country other than Pakistan, 2.4 million of them the United States",
-   "<b>X profiles</b>: the date an account was opened, its bio, and its post count are known for <span data-tip=\"224,822 accounts. For the other 812,976 we have only the handle, name, location, and follower count.\" tabindex=\"0\">225K of the 1.04 million X accounts</span> only",
-   "<b>X following lists</b>: <span data-tip=\"1,031 of the 1,899 lists reach 400 or more. 2,061 links appear twice.\" tabindex=\"0\">cut off at about 400 accounts each</span>, and they do not say when a follow began. We have lists for 1,899 accounts only",
-   "<b>TikTok captions and language</b>: 25.0 million videos (95%) have no caption or engagement figures. 16.7 million have no known language, and <span data-tip=\"The language tag is TikTok's own. The author's handle is known for 184,372 videos.\" tabindex=\"0\">Roman Urdu is sometimes marked as Hindi</span>",
-   "<b>Topic labels</b>: the labels for politics, religion, and format were made by software and <span data-tip=\"Pakistani politics is marked on 8.8% of videos and politics in general on 6%, which cannot both be right. On YouTube the religion label is set off by the word Islamabad. The labels cover 16,797 YouTube channels and the 1.24 million most-viewed TikTok videos. X accounts have none.\" tabindex=\"0\">have known faults</span>"
+   "<b>Roles are as stated</b>: on X and TikTok the role is the one the account's own profile gives. An account that claims an office may be run by a supporter or an impersonator",
+   "<b>Missing figures</b>: a public figure whose profile does not name a role is not here.",
+   "<b>YouTube</b>: channels have no profile text in our data, so the 822 here were picked out as TV channels, news outlets, and official channels by software. Politicians' own channels are mostly missing",
+   "<b>Former and serving together</b>: <span data-tip=\"861 of the 2,160 accounts in elected office use the words former or ex in their profile.\" tabindex=\"0\">a former minister is counted with a serving one</span>",
+   "<b>News media is broad</b>: it takes in anyone whose profile says journalist, reporter, anchor, columnist, or editor, from national channels to local stringers",
+   "<b>Follower counts</b>: as seen in October and November 2026"
   ]
  },
  "qa": [
   {
-   "q": "Is this a list of Pakistani politicians and influencers?",
-   "a": "No. Well-known accounts are in it, and the six shown above are journalists, religious scholars, and a podcast. They are a small part of a pool that is mostly ordinary people."
+   "q": "What is a public figure here?",
+   "a": "A person or body with a public role. A public role is a named position that carries power over other people, or a profession of speaking to the public, and that the holder took on by choice. Elected office, party office, government service, the military, the courts, official bodies, and the news media are counted. Being famous or having many followers is not enough: an actor or a cricketer is here only if they also hold one of these roles."
   },
   {
    "q": "Where does it come from?",
-   "a": "It brings together public profile information that we collected and material shared with us by other research groups."
+   "a": "From the accounts' public profiles on X, YouTube, and TikTok."
   },
   {
-   "q": "How do I know an account is Pakistani?",
-   "a": "Often you cannot. No country is recorded for X or YouTube accounts. On X, 773,760 accounts carry a flag that marks them as core Pakistani accounts, and 21% name Pakistan in their profile location. We do not have the rule by which the flag was set."
+   "q": "What do we know about each account?",
+   "a": "The platform, the name, the handle, the follower or subscriber count, and the kind of public role. For X and TikTok accounts there is also the profile text, and for X accounts the date the account was opened."
   },
   {
-   "q": "What do we know about each account and video?",
-   "a": "For an account: the platform, the name, the follower or subscriber count, and the handle where there is one. For 225K X accounts there is also the bio, the date the account was opened, and the number of posts. For a video: when it was posted and how many times it was viewed. The 1.24 million most-viewed videos also have their caption, hashtags, and on-screen text."
+   "q": "Is every Pakistani politician and official here?",
+   "a": "No. An account is here when its profile names a public role and ties it to Pakistan. A minister who writes nothing about the post on their profile is not picked up."
   },
   {
-   "q": "What is a following link?",
-   "a": "A record that one X account follows another. The links come from the following lists of 1,899 accounts, and each list stops at about 400."
+   "q": "Are party supporters included?",
+   "a": "No. A party account or a holder of a named party post is included. An account that only declares support for a party is not."
   },
   {
    "q": "Is the collection still growing?",
-   "a": "What is described here stops in November 2026. The newest TikTok video was posted on 3 October 2026."
+   "a": "What is described here stops in November 2026."
   },
   {
    "q": "Can I get access to this data for research purposes?",
@@ -251,92 +256,116 @@ window.SHEET = {
   }
  ],
  "table": {
-  "label": "Table preview: social accounts (private handles masked)",
+  "label": "Table preview: accounts of public figures",
   "columns": [
    {
     "name": "platform",
     "tip": "X, YouTube, or TikTok",
-    "width": "14%"
+    "width": "12%"
+   },
+   {
+    "name": "name",
+    "tip": "The name shown on the account",
+    "width": "28%"
    },
    {
     "name": "handle",
-    "tip": "Public handle. Private individuals are masked on this sheet",
-    "width": "24%"
+    "tip": "The account's public handle",
+    "width": "22%"
+   },
+   {
+    "name": "role",
+    "tip": "The kind of public role",
+    "width": "22%"
    },
    {
     "name": "followers",
     "tip": "Followers or subscribers",
-    "width": "14%"
-   },
-   {
-    "name": "posts",
-    "tip": "Number of posts or videos (counted differently on each platform)",
-    "width": "12%"
-   },
-   {
-    "name": "location",
-    "tip": "Location as written on the X profile, or the declared country on TikTok",
-    "width": "36%"
+    "width": "16%"
    }
   ],
   "rows": [
    [
     "X",
-    "(private account)",
-    4,
-    "unknown",
-    "Mother Russia"
+    "Imran Khan",
+    "@ImranKhanPTI",
+    "Elected office",
+    20562919
+   ],
+   [
+    "YouTube",
+    "Geo News",
+    "@geonews",
+    "News media",
+    19800000
+   ],
+   [
+    "TikTok",
+    "ARY NEWS",
+    "@arynews.official",
+    "News media",
+    14600000
    ],
    [
     "X",
-    "(private account)",
-    0,
-    "unknown",
-    "Dammam, Kingdom of Saudi Arabi"
+    "Shehbaz Sharif",
+    "@CMShehbaz",
+    "Elected office",
+    6734371
    ],
    [
-    "YouTube",
-    "(private account)",
-    1020,
-    2,
-    "unknown"
+    "X",
+    "DG ISPR",
+    "@OfficialDGISPR",
+    "Military",
+    6293035
    ],
    [
-    "YouTube",
-    "(private account)",
-    255,
-    2,
-    "unknown"
+    "X",
+    "Government of Pakistan",
+    "@GovtofPakistan",
+    "Official body",
+    3303447
    ],
    [
-    "TikTok",
-    "(private account)",
-    3441,
-    149,
-    "unknown"
+    "X",
+    "Punjab Police Official",
+    "@OfficialDPRPP",
+    "Official body",
+    1289374
    ],
    [
-    "TikTok",
-    "(private account)",
-    1496,
-    795,
-    "US"
+    "X",
+    "Deputy Commissioner Lahore",
+    "@DCLahore",
+    "Government service",
+    246792
+   ],
+   [
+    "X",
+    "Amna Baig",
+    "@amnaappi",
+    "Government service",
+    189562
+   ],
+   [
+    "X",
+    "Matiullah Jan",
+    "@Matiullahjan919",
+    "News media",
+    1223629
    ]
   ],
   "notes": [
    {
-    "column": "handle",
-    "note": "Private individuals are masked in this preview. Only 1,256 YouTube channels have a handle."
+    "column": "role",
+    "note": "One of seven kinds: elected office, party office, government service, military, courts, official body, news media."
    },
    {
-    "column": "posts",
-    "note": "As reported for the account. Its meaning varies by platform, and on YouTube it may count only some of a channel's videos."
-   },
-   {
-    "column": "location",
-    "note": "Free text from the X profile, or the country a TikTok profile declares, where it declares one. No country is recorded for X and YouTube accounts."
+    "column": "followers",
+    "note": "Followers on X and TikTok, subscribers on YouTube, as seen in October and November 2026."
    }
   ],
-  "fine": "One row per account. Following links, TikTok videos, and topic labels are kept separately."
+  "fine": "One row per account."
  }
 };

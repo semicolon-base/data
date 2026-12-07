@@ -11,7 +11,7 @@ const U=p=>new URL(p,ROOT).href;
 const NAME={'tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily newspaper front pages',
  'parliament':'National Assembly debates','elections':'2024 election results','law':'Law reports','textbooks':'School textbooks',
  'archives':'Pakhtoon magazine','urdu-books':'Urdu books','urdu-digests':'Urdu digests','tv-dramas':'Pakistani TV dramas',
- 'social-media':'Social media accounts','tv-intl':'TV news, other countries'};
+ 'social-media':'Public figures on social media','tv-intl':'TV news, other countries'};
 // the explore pages: sheet id -> page, picture, and the two lines that describe it
 const EX={
  'tv-pk':['explore.html','tv','What was said on TV news','Search 61,700 hours of transcripts across ten channels to track mentions over time and jump straight to the clip.'],

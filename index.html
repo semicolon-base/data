@@ -442,7 +442,7 @@ window.__questions=(()=>{
   const P=['X','YouTube','TikTok'];const by_=Object.fromEntries(P.map(p=>[p,acc.filter(x=>x.source==p).sort((a,b)=>size(b)-size(a))]));
   const N=2;
   window.__accounts=Object.fromEntries(P.map(p=>[p,by_[p].length]));
-  const plats=P.map(p=>{const m=g1('social-media',new RegExp(p+' \\(([\\d.]+[KM])\\)'));
+  const plats=P.map(p=>{const m=g1('social-media',new RegExp(p+' \\(([\\d.,]+[KM]?)\\)'));
    const tv=p=='TikTok'?g1('social-media',/([\d.]+ million) TikTok videos/):'';
    return `<div class="pf"><a class="row" href="${link('social-media')}">${logo(p,30)}<span><b>${esc(m)}</b><i>accounts${tv?`, ${esc(tv)} videos`:''}</i></span></a>
     ${by_[p].slice(0,N).map(x=>{const f=(String(x.note||'').match(/^[\d.,]+[KM]? (followers|subscribers)/)||[''])[0];

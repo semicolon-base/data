@@ -189,7 +189,7 @@ const P={
  'law':{raw:['Reported cases',['law',/([\d,]+) reported cases/,'cases']],text:['Judgments and headnotes',['law',/([\d,]+) reported cases/,'cases']],an:null},
  'urdu-books':{raw:['Books and magazine volumes',['urdu-books',/([\d,]+) Urdu books/,'books']],text:['Page text','1,051 books'],an:null},
  'urdu-digests':{raw:['Scanned issues',['urdu-digests',/We have ([\d,]+) issues/,'issues']],text:['Page text',['urdu-digests',/([\d,]+) scanned pages/,'pages']],an:null},
- 'social-media':{raw:['Accounts and videos',['social-media',/([\d.]+ million) accounts/,'accounts']],text:['Account and video details',['social-media',/([\d.]+ million) TikTok videos/,'TikTok videos']],an:[['Topic labels','']]}};
+ 'social-media':{raw:['Accounts of public figures',['social-media',/We have ([\d,]+) accounts/,'accounts']],text:['Profiles and stated roles',['social-media',/We have ([\d,]+) accounts/,'accounts']],an:[['Kind of public role','']]}};
 const INPROG='In progress';
 // ---- data layer: every number below is read from the sheet files ----
 const SVG=(p,s=21)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -247,7 +247,7 @@ const CSTATS={
  'urdu-digests':()=>[[F('urdu-digests',/We have ([\d,]+) issues/),'issues'],[F('urdu-digests',/of (\d+) titles/),'titles'],[F('urdu-digests',/Spans (\d{4} to \d{4})/),'']],
  'urdu-books':()=>[[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books and magazine volumes'],[F('urdu-books',/more than ([\d,]+) pages/),'pages'],[F('urdu-books',/Spans (\d{4} to \d{4})/),'']]};
 function catStats(id){try{return CSTATS[id]().filter(x=>x[0])}catch(e){return []}}
-const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','urdu-digests':'Urdu digests','tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily front pages','parliament':'National Assembly debates','elections':'2024 election results','textbooks':'School textbooks','archives':'Pakhtoon magazine','law':'Law reports','social-media':'Social media accounts'};
+const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','urdu-digests':'Urdu digests','tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily front pages','parliament':'National Assembly debates','elections':'2024 election results','textbooks':'School textbooks','archives':'Pakhtoon magazine','law':'Law reports','social-media':'Public figures on social media'};
 const STEP=[['Originals','as collected'],['Text','written out as readable text'],['Analysis','labels, topics, and checks'],['Explorer','open to search']];
 // "away": the store holds no originals; one line on their format and how they were collected, from the sheet facts
 const FAM=[
@@ -259,7 +259,7 @@ const FAM=[
  {k:'school',name:'Education',obj:null,pic:['../img/textbooks/pb.jpg','50% 20%'],sheets:['textbooks']},
  {k:'law',name:'Law reports',obj:null,pages:['../img/law/pld-1965-sc-505.jpg'],pic:['../img/law/pld-1965-sc-505.jpg','50% 0%'],sheets:['law']},
  {k:'library',name:'Libraries and archives',obj:'obj/bookpile.webp',pic:['../img/archives/show/1928-06-01.jpg','50% 15%'],sheets:['archives','urdu-books','urdu-digests'],picSheet:'archives'},
- {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/pakistan-experience.jpg','50% 50%'],sheets:['social-media']}];
+ {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/imran-khan.jpg','50% 75%'],sheets:['social-media']}];
 // three stats in units a person knows; a stat is dropped if its source no longer says it
 function STATS(k){const s={
  tv:()=>CSTATS['tv-pk'](),
@@ -270,7 +270,7 @@ function STATS(k){const s={
  school:()=>CSTATS.textbooks(),
  law:()=>CSTATS.law(),
  library:()=>[[F('archives',/(\d+) issues/),'Pakhtoon issues'],[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books'],[F('urdu-digests',/We have ([\d,]+) issues/),'digest issues']],
- social:()=>[[F('social-media',/([\d.]+ million) accounts/),'accounts'],[F('social-media',/([\d.]+ million) TikTok videos/),'TikTok videos'],['three','platforms']]}[k]();
+ social:()=>[[F('social-media',/We have ([\d,]+) accounts/),'accounts of public figures'],[F('social-media',/([\d.]+ million) TikTok videos/),'TikTok videos'],['three','platforms']]}[k]();
  return s.filter(x=>x[0])}
 // the three platforms we hold, as their own marks; real textbook covers for the books
 const MARK={X:['#000','M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'],

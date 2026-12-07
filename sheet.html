@@ -86,7 +86,7 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .yr .trk:hover .cur,.yr .trk:hover .dot{display:block}
 .yr .ax{position:relative;border:0;font:400 11px var(--lbl);color:var(--faint);height:18px}.yr .ax span{position:absolute;top:3px;transform:translateX(-50%)}.yr .e{border:0;height:18px}
 
-/* one series and no status box: the chart is a full-width row of bars, one per year, and the Q&A sits beside the hero */
+/* one series and no status box: a short row of bars, one per year, under the Q&A and beside the hero */
 .bc{min-width:0}
 .bc .bh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
 .bc .bt{display:flex;align-items:flex-end;gap:10px}
@@ -96,7 +96,7 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .bc .bl{font:400 12px/1.5 var(--lbl);color:var(--soft);text-align:right}.bc .bl b{font-weight:700;color:var(--ink)}
 .bc .bl i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
 .bc .bl i,.bc .col.z{background:repeating-linear-gradient(135deg,rgba(var(--irgb),.13) 0 1.5px,rgba(var(--irgb),.03) 1.5px 5px)}
-.bc .bp{position:relative;height:220px;margin:34px 0 0 38px;border-bottom:1px solid rgba(var(--irgb),.4)}
+.bc .bp{position:relative;height:96px;margin:20px 0 0 38px;border-bottom:1px solid rgba(var(--irgb),.4)}
 .bc .gl{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--hair)}
 .bc .gl b{position:absolute;right:100%;top:-7px;margin-right:8px;font:400 11px/14px var(--lbl);color:var(--faint);font-variant-numeric:tabular-nums}
 .bc .cols{position:absolute;inset:0;display:flex;align-items:stretch;cursor:crosshair}
@@ -106,7 +106,7 @@ h1{font:700 34px/1.08 var(--ar);font-stretch:88%;letter-spacing:-.015em;margin:4
 .bc .col.on u{background:var(--ink)}.bc .col.on.z{background:rgba(var(--irgb),.16)}
 .bc .col em{position:absolute;left:50%;transform:translateX(-50%);margin-bottom:5px;font:700 12px/1 var(--lbl);font-style:normal;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
 .bc .ax{position:relative;height:20px;margin-left:38px;font:400 11px var(--lbl);color:var(--faint)}.bc .ax span{position:absolute;top:5px;transform:translateX(-50%)}
-@media (max-width:640px){.bc .bl{text-align:left}.bc .bp{height:190px}}
+@media (max-width:640px){.bc .bl{text-align:left}.bc .bp{height:140px}}
 
 .res{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:16px}
 .r{min-width:0;cursor:default}
@@ -350,7 +350,7 @@ function render(S){
  $('#cn').innerHTML=`<table class="cn">${T.notes.map(n=>`<tr><td>${n.column}</td><td>${n.note}</td></tr>`).join('')}</table><div class="fine">${T.fine||''}</div>`;
  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#p-rows').style.display=b.dataset.k==='rows'?'':'none';$('#p-cols').style.display=b.dataset.k==='cols'?'':'none'});
  const has={cov:!!S.coverage,ex:S.samples.items.length>0,tbl:T.columns.length>0};for(const k in has)$('.'+k).style.display=has[k]?'':'none';if(!has.cov)$('.status').style.alignSelf='start';
- $('.wrap').style.gridTemplateAreas=SOLO?['"hero qa" "cov cov"',has.ex?'"ex ex"':'','"ask gaps"',has.tbl?'"tbl tbl"':''].join(' '):[!ST.length?(has.cov?'"hero cov"':'"hero hero"'):has.cov?(S.statusUnder?'"hero cov" "status cov"':'"hero cov" "hero status"'):'"hero status"',has.ex?'"ex ex"':'','"ask qa" "gaps qa"',has.tbl?'"tbl tbl"':''].join(' ');
+ $('.wrap').style.gridTemplateAreas=SOLO?['"hero qa" "hero cov"',has.ex?'"ex ex"':'','"ask gaps"',has.tbl?'"tbl tbl"':''].join(' '):[!ST.length?(has.cov?'"hero cov"':'"hero hero"'):has.cov?(S.statusUnder?'"hero cov" "status cov"':'"hero cov" "hero status"'):'"hero status"',has.ex?'"ex ex"':'','"ask qa" "gaps qa"',has.tbl?'"tbl tbl"':''].join(' ');
  if(Q.has('rules'))for(const [k,v] of Object.entries(RULES))$('.'+k).insertAdjacentHTML('beforeend',`<div class="rule"><b>What goes here</b>${v}</div>`);
  if(C.map)drawMap(C);if(C.bars)drawBars(C);
 }

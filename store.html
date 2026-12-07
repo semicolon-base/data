@@ -124,6 +124,8 @@ a.txt:hover{outline:1px solid rgba(var(--irgb),.3)}
 @keyframes fd{from{opacity:.25}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 @media(max-width:600px){.strip{padding:16px 16px 18px}.head{grid-template-columns:78px minmax(0,1fr);gap:0 14px}.objw{height:72px}.obj,.marks,.covers,.stack{height:72px}.covers img{height:42px;margin-right:-7px}.covers img:nth-child(2){height:45px}.covers img:nth-child(3){height:40px}.marks{gap:6px}.marks svg{width:22px;height:22px}.stats b{font-size:16px}.stats li{font-size:13.5px}}
+.cap.lst{list-style:none;padding:0;margin:9px 0 0}.cap.lst li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px solid var(--hair)}.cap.lst li:first-child{border-top:0}.cap.lst em{font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}.cap.lst em.ip{font-style:italic}.cap.no .nm{font-style:italic}.box.chips{height:auto;min-height:var(--bh);overflow:visible}
+.chips a.xp{border-color:var(--lal);color:var(--lal)}
 </style>
 <link rel="stylesheet" href="home-ds.css">
 <style>
@@ -158,35 +160,37 @@ a.box.pic:hover,a.box.away:hover,a.box.doc:hover{filter:brightness(.96)}
 </head><body><div class="wrap">
 <div class="top" style="margin-bottom:0"><span class="wm"><b>semicolon<i>;</i></b></span></div><script src="../site.js"></script>
 <h1>The data pipeline</h1>
-<p class="lede">How each collection moves from raw files to clean text and analysis tables.</p>
+<p class="lede">How each collection moves from its originals to readable text, to analysis, and to a page where you can search it.</p>
 <div class="list" id="L"></div>
 </div>
-<script src="common.js"></script><script src="store-data.js"></script><script>
-// This page shows Pakistani TV only, and adds the daily front pages.
+<script src="common.js"></script><script>
+// This page shows Pakistani TV only, and adds the sheets the shared list leaves out.
 (function(){const i=SHEETS.findIndex(s=>s.id==='tv-intl');if(i>=0)SHEETS.splice(i,1);
  if(!SHEETS.find(s=>s.id==='akhbar-front-pages'))SHEETS.push({id:'akhbar-front-pages',short:'Daily front pages',q:'news'});
- [['urdu-books','Urdu books'],['tv-dramas','TV dramas'],['urdu-digests','Urdu digests']].forEach(([id,short])=>{if(!SHEETS.find(s=>s.id===id))SHEETS.push({id,short,q:''})})})();
+ [['urdu-books','Urdu books'],['tv-dramas','TV dramas'],['urdu-digests','Urdu digests'],['tv-translations',''],['tv-story-units',''],['tv-agenda',''],['tv-frames',''],['tv-claims',''],['tv-stance',''],['tv-affects','']].forEach(([id,short])=>{if(!SHEETS.find(s=>s.id===id))SHEETS.push({id,short,q:''})})})();
 
-// ---- which category (sheet) each dataset belongs to ----
-// Only media with more than one category need this. Matched by dataset id where the match is plain.
-// A dataset not listed here stays under "All" only.
-const CAT={
- 'newspaper-articles':'newspaper-articles',
- 'akhbar-front-pages':'akhbar-front-pages',
- 'textbook-pages':'textbooks','school-syllabus':'textbooks',
- 'gandhi-textbook-plates':'textbooks','gandhi-textbook-sentences':'textbooks','gandhi-textbook-labels':'textbooks',
- 'pakhtoon-pages':'archives','pakhtoon-articles':'archives',
- 'pakistan-law-digest':'law','law-digest-cases':'law',
- 'urdu-books-ibteda':'urdu-books'};
-
-// every television dataset in the store belongs to the TV news sheet
-const catOf=d=>CAT[d.id]||(d.family==='tv'?'tv-pk':undefined);
-// sheets with no dataset in the store list yet: their steps are read from the sheet itself
-const EXTRA={tv:['tv-dramas'],books:['urdu-books','urdu-digests']};
-const SO={
- 'tv-dramas':{raw:null,away:'Episodes from full-episode playlists on six YouTube channels.',base:['Episode transcripts',/([\d,]+) drama episodes/,'episodes']},
- 'urdu-digests':{raw:['Scanned issues',/We have ([\d,]+) issues/,'issues'],base:['Page text',/([\d,]+) scanned pages/,'pages']}};
-// ---- data layer: every number below is read from the sheet files or store-data.js ----
+// ---- what each collection holds at each of the four stages ----
+// A count is read from the sheet's facts by a pattern, or written here where the sheet states it
+// outside its facts. A stage a collection has not reached is null and shows as "In progress".
+// an: analyses. A string is another sheet (its title and headline count are shown).
+const P={
+ 'tv-pk':{raw:['News videos',['tv-pk',/in ([\d,]+) videos/,'videos']],text:['Transcripts',['tv-pk',/([\d,]+) hours of speech/,'hours of speech']],
+  an:['tv-translations','tv-story-units','tv-agenda','tv-frames','tv-claims','tv-stance','tv-affects']},
+ 'tv-dramas':{raw:['Drama episodes',['tv-dramas',/([\d,]+) drama episodes/,'episodes']],text:['Episode transcripts',['tv-dramas',/\(([\d,]+) hours\)/,'hours']],
+  an:[['Scene themes and plot events','']]},
+ 'newspaper-articles':{raw:['Articles as published online',['newspaper-articles',/([\d.]+ million) articles/,'articles']],text:['Article text',['newspaper-articles',/([\d.]+ million) articles/,'articles']],an:null},
+ 'akhbar-front-pages':{raw:['Front pages',['akhbar-front-pages',/([\d,]+) front pages/,'front pages']],text:null,an:null},
+ 'parliament':{raw:['Debate records',['parliament',/([\d,]+) sittings/,'sittings']],text:['Speeches',['parliament',/([\d.]+ million) speech turns/,'speech turns']],an:null},
+ 'elections':{raw:['Scanned result forms',['elections',/([\d,]+) scanned Form 48 pages/,'pages']],text:['Vote counts',['elections',/([\d.]+ million) vote cells/,'vote counts']],
+  an:[['Arithmetic check','3.59 million vote counts']]},
+ 'textbooks':{raw:['Scanned textbooks',['textbooks',/([\d,]+) school textbooks/,'textbooks']],text:['Page text',['textbooks',/([\d,]+K) pages/,'pages']],an:null},
+ 'archives':{raw:['Scanned issues',['archives',/(\d+) issues/,'issues']],text:['Page text',['archives',/([\d,]+) scanned pages/,'pages']],an:[['Articles','3,263 articles']]},
+ 'law':{raw:['Reported cases',['law',/([\d,]+) reported cases/,'cases']],text:['Judgments and headnotes',['law',/([\d,]+) reported cases/,'cases']],an:null},
+ 'urdu-books':{raw:['Books and magazine volumes',['urdu-books',/([\d,]+) Urdu books/,'books']],text:['Page text','1,051 books'],an:null},
+ 'urdu-digests':{raw:['Scanned issues',['urdu-digests',/We have ([\d,]+) issues/,'issues']],text:['Page text',['urdu-digests',/([\d,]+) scanned pages/,'pages']],an:null},
+ 'social-media':{raw:['Accounts and videos',['social-media',/([\d.]+ million) accounts/,'accounts']],text:['Account and video details',['social-media',/([\d.]+ million) TikTok videos/,'TikTok videos']],an:[['Topic labels','']]}};
+const INPROG='In progress';
+// ---- data layer: every number below is read from the sheet files ----
 const SVG=(p,s=21)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICON={
  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -195,16 +199,7 @@ const ICON={
  elections:'<path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7"/><path d="M10.5 8.5l1.2 1.2 2.3-2.4"/>',
  books:'<path d="M12 6c-2-1.3-5-1.6-8-1v13c3-.6 6-.3 8 1 2-1.3 5-1.6 8-1V5c-3-.6-6-.3-8 1z"/><path d="M12 6v13"/>',
  social:'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 4v-4H6a2 2 0 0 1-2-2z"/>'};
-const W={asr:'ASR',ocr:'OCR',pdfs:'PDFs',pk:'Pakistan',tiktok:'TikTok',form48:'Form 48',langid:'language ID',wikipedia:'Wikipedia',gandhi:'Gandhi',ghalib:'Ghalib',pakhtoon:'Pakhtoon',pakistan:'Pakistan',urdu:'Urdu',ibteda:'(Ibteda)',fable:'Fable',x:'X'};
-function nice(id){let s=id.replace(/^(tv|election|parliament|social|akhbar)-/,'');s=s.split('-').map(x=>W[x]||x).join(' ');return s[0].toUpperCase()+s.slice(1)}
-const PROPER=/^(Pakistan|Gandhi|Pakhtoon|Form|TikTok|Urdu|OCR|ASR|Ghalib|Wikipedia|X)\b/;
-const lc=s=>PROPER.test(s)?s:s[0].toLowerCase()+s.slice(1);
-const D=STORE.map(d=>({...d,n:+d.rows.replace(/,/g,''),name:nice(d.id)}));
-const ROWS=id=>(D.find(d=>d.id===id)||{n:0}).n;
-const of=(f,s)=>D.filter(d=>d.family===f&&d.shelf===s).sort((a,b)=>b.n-a.n);
-const sum=a=>a.reduce((t,d)=>t+d.n,0);
-const cpt=n=>n>=1e6?(+(n/1e6).toFixed(1))+'M':n>=1e4?Math.round(n/1e3)+'K':n.toLocaleString('en');
-const big=n=>n>=1e6?(+(n/1e6).toFixed(n>=1e7?0:1))+' million':n>=1e4?(Math.round(n/1e3)*1e3).toLocaleString('en'):n.toLocaleString('en');
+const KTO=s=>s.replace(/([\d.]+)K\b/g,(m,a)=>Math.round(+a*1000).toLocaleString('en'));
 const WORD=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
 const word=n=>n<=10?WORD[n]:n.toLocaleString('en');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -226,43 +221,44 @@ const SNIPS={
  'newspaper-articles':()=>SNIP.newspapers(),
  textbooks:()=>SNIP.books(),
  archives(){const S=sheet('archives'),r=S.table.rows[0];return `<div class="mt">Pakhtoon &middot; ${esc(r[col(S,'issue')])}</div>${tx(r[col(S,'pashto')])}`},
- law(){const S=sheet('law'),r=S.table.rows[0];return `<div class="mt">${esc(r[col(S,'decided')])}</div><div class="hl">${esc(r[col(S,'citation')])}</div>${tx(r[col(S,'judgment')])}`}};
+ law(){const S=sheet('law'),r=S.table.rows[0];return `<div class="mt">${esc(r[col(S,'decided')])}</div><div class="hl">${esc(r[col(S,'citation')])}</div>${tx(r[col(S,'headnote')])}`}};
 // fallback: the first sample that carries an excerpt
 function sampleSnip(id){const S=sheet(id),it=S&&S.samples&&(S.samples.items||[]).find(x=>x.excerpt);
  return it?`<div class="mt">${esc(it.source||'')}</div><div class="hl">${esc(it.title||'')}</div>${tx(it.excerpt)}`:''}
 function catSnip(id){try{const h=SNIPS[id]&&SNIPS[id]();if(h)return h}catch(e){}try{return sampleSnip(id)}catch(e){return ''}}
 // the originals picture for a category: the first sample with a picture
-function catPic(id){try{const S=sheet(id),it=(S.samples.items||[]).find(x=>x.picture);if(it)return ['../'+it.picture,it.focus||'50% 15%']}catch(e){}return null}
+const PICS={law:['../img/law/pld-1965-sc-505.jpg','50% 0%']};
+function catPic(id){if(PICS[id])return PICS[id];try{const S=sheet(id),it=(S.samples.items||[]).find(x=>x.picture);if(it)return ['../'+it.picture,it.focus||'50% 15%']}catch(e){}return null}
 // stats per category, from that sheet's facts
 const CSTATS={
  'newspaper-articles':()=>[[F('newspaper-articles',/([\d.]+ million) articles/),'news articles'],[series('newspaper-articles')?word(series('newspaper-articles')):F('newspaper-articles',/from (\w+) Pakistani news websites/),'news websites'],[F('newspaper-articles',/Spans (\d{4} to \d{4})/),'']],
  'akhbar-front-pages':()=>[[F('akhbar-front-pages',/([\d,]+) front pages/),'front pages'],[F('akhbar-front-pages',/front pages from (\d+) Pakistani daily/),'daily newspapers'],[F('akhbar-front-pages',/Spans (\d+ \w+ to \d+ \w+ \d{4})/),'']],
- textbooks:()=>[[F('textbooks',/([\d,]+) school textbooks/),'school textbooks'],[(F('textbooks',/([\d,]+K) pages/)||'').replace('K',',000'),'pages'],[F('textbooks',/Spans (\d{4} to \d{4})/),'']],
+ textbooks:()=>[[F('textbooks',/([\d,]+) school textbooks/),'school textbooks'],[KTO(F('textbooks',/([\d,]+K) pages/)||''),'pages'],[F('textbooks',/Spans (\d{4} to \d{4})/),'']],
  archives:()=>[[F('archives',/(\d+) issues/),'magazine issues'],[F('archives',/([\d,]+) scanned pages/),'pages'],[F('archives',/Spans (\d{4} to \d{4})/),'']],
  law:()=>[[F('law',/([\d,]+) reported cases/),'court cases'],[(F('law',/PLD \(([\d.]+K) cases\)/)||'').replace(/([\d.]+)K/,(m,a)=>(+a*1000).toLocaleString('en')),'from PLD'],[(F('law',/SCMR \(([\d.]+K)\)/)||'').replace(/([\d.]+)K/,(m,a)=>(+a*1000).toLocaleString('en')),'from SCMR']],
- 'tv-pk':()=>STATS('tv'),
+ 'tv-pk':()=>[[F('tv-pk',/([\d,]+) videos/),'videos'],[F('tv-pk',/([\d,]+) hours of speech/),'hours of speech'],[word(series('tv-pk')),'Pakistani channels']],
  'tv-dramas':()=>[[F('tv-dramas',/([\d,]+) drama episodes/),'drama episodes'],[F('tv-dramas',/from (\d+) dramas/),'dramas'],[F('tv-dramas',/\(([\d,]+) hours\)/),'hours']],
  'urdu-digests':()=>[[F('urdu-digests',/We have ([\d,]+) issues/),'issues'],[F('urdu-digests',/of (\d+) titles/),'titles'],[F('urdu-digests',/Spans (\d{4} to \d{4})/),'']],
- 'urdu-books':()=>[[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books'],[F('urdu-books',/\(([\d,]+) pages\) carry text/),'pages with text'],[F('urdu-books',/spanning (\d{4} to \d{4})/),'']]};
+ 'urdu-books':()=>[[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books and magazine volumes'],[F('urdu-books',/more than ([\d,]+) pages/),'pages'],[F('urdu-books',/Spans (\d{4} to \d{4})/),'']]};
 function catStats(id){try{return CSTATS[id]().filter(x=>x[0])}catch(e){return []}}
 const SHORT={'urdu-books':'Urdu books','tv-dramas':'TV dramas','urdu-digests':'Urdu digests','tv-pk':'Pakistani TV news','newspaper-articles':'News articles','akhbar-front-pages':'Daily front pages','parliament':'National Assembly debates','elections':'2024 election results','textbooks':'School textbooks','archives':'Pakhtoon magazine','law':'Law reports','social-media':'Social media accounts'};
-const STEP=[['Raw originals','as collected'],['Clean text','turned into readable text'],['Computed','labels, topics, and counts'],['Finished tables','ready to use']];
+const STEP=[['Originals','as collected'],['Text','written out as readable text'],['Analysis','labels, topics, and checks'],['Explorer','open to search']];
 // "away": the store holds no originals; one line on their format and how they were collected, from the sheet facts
 const FAM=[
- {k:'tv',name:'Television',obj:'obj/tv-still.webp',pic:['../img/tv-pk/geo.jpg','50% 50%'],sheets:['tv-pk'],away:'YouTube videos from ten Pakistani news channels.'},
+ {k:'tv',name:'Television',obj:'obj/tv-still.webp',pic:['../img/tv-pk/geo.jpg','50% 50%'],sheets:['tv-pk','tv-dramas']},
  {k:'newspapers',name:'Newspapers',obj:'obj/newspapers-cluster.webp',pic:['../img/akhbar-front-pages/express-tribune-2026-09-14-sm.jpg','50% 0%'],sheets:['newspaper-articles','akhbar-front-pages'],picSheet:'akhbar-front-pages'},
  {k:'parliament',name:'Parliament',obj:null,pages:['../img/parliament/1948-03-04.jpg','../img/parliament/1986-07-01.jpg','../img/parliament/1967-06-08.jpg'],pic:['../img/parliament/1967-06-08.jpg','50% 3%'],sheets:['parliament']},
- {k:'elections',name:'Elections',obj:'obj/ballot.webp',pic:['../img/elections/na-16_p009.jpg','30% 30%'],sheets:['elections'],away:'Scanned pages of Form 48 from the 2024 general election.'},
- {k:'books',name:'Books and archives',obj:'obj/bookpile.webp',pic:['../img/textbooks/pb.jpg','50% 20%'],sheets:['textbooks','archives','law']},
- {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/pakistan-experience.jpg','50% 50%'],sheets:['social-media'],away:'Account pages and videos from our X collection and partner-lab tables.'}];
+ {k:'elections',name:'Elections',obj:'obj/ballot.webp',pic:['../img/elections/na-16_p009.jpg','30% 30%'],sheets:['elections']},
+ {k:'books',name:'Books and archives',obj:'obj/bookpile.webp',pic:['../img/textbooks/pb.jpg','50% 20%'],sheets:['textbooks','archives','law','urdu-books','urdu-digests']},
+ {k:'social',name:'Social media',obj:'obj/platforms.webp',pic:['../img/social-media/pakistan-experience.jpg','50% 50%'],sheets:['social-media']}];
 // three stats in units a person knows; a stat is dropped if its source no longer says it
 function STATS(k){const s={
- tv:()=>[[F('tv-pk',/([\d,]+) videos/),'videos'],[F('tv-pk',/([\d,]+) hours of speech/),'hours of speech'],[word(series('tv-pk')),'Pakistani channels']],
+ tv:()=>[[F('tv-pk',/([\d,]+) videos/),'news videos'],[F('tv-dramas',/([\d,]+) drama episodes/),'drama episodes'],[word(series('tv-pk')),'news channels']],
  newspapers:()=>[[F('newspaper-articles',/([\d.]+ million) articles/),'news articles'],[F('akhbar-front-pages',/([\d,]+) front pages/),'front pages'],[F('akhbar-front-pages',/front pages from (\d+) Pakistani daily/),'daily newspapers']],
- parliament:()=>[[ROWS('parliament-sittings').toLocaleString('en'),'sittings'],[big(ROWS('parliament-speeches')),'speeches'],[F('parliament',/Spans (\d{4} to \d{4})/),'']],
+ parliament:()=>[[F('parliament',/([\d,]+) sittings/),'sittings'],[F('parliament',/([\d.]+ million) speech turns/),'speech turns'],[F('parliament',/Spans (\d{4} to \d{4})/),'']],
  elections:()=>[[F('elections',/([\d,]+) scanned Form 48 pages/),'scanned result forms'],[F('elections',/([\d.]+ million) vote cells/),'vote counts'],[F('elections',/(\d+ of \d+) seats/),'seats']],
- books:()=>[[F('textbooks',/([\d,]+) school textbooks/),'school textbooks'],[F('archives',/(\d+) issues/),'magazine issues'],[F('law',/([\d,]+) reported cases/),'court cases']],
- social:()=>[[F('social-media',/([\d.]+ million) candidate accounts/),'accounts'],[F('social-media',/([\d.]+ million) TikTok videos/),'TikTok videos'],['three','platforms']]}[k]();
+ books:()=>[[F('textbooks',/([\d,]+) school textbooks/),'school textbooks'],[F('law',/([\d,]+) reported cases/),'court cases'],[F('urdu-digests',/We have ([\d,]+) issues/),'digest issues'],[F('urdu-books',/([\d,]+) Urdu books/),'Urdu books'],[F('archives',/(\d+) issues/),'Pakhtoon issues']],
+ social:()=>[[F('social-media',/([\d.]+ million) accounts/),'accounts'],[F('social-media',/([\d.]+ million) TikTok videos/),'TikTok videos'],['three','platforms']]}[k]();
  return s.filter(x=>x[0])}
 // the three platforms we hold, as their own marks; real textbook covers for the books
 const MARK={X:['#000','M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'],
@@ -276,52 +272,44 @@ function objPic(f){
  return `<span class="obj stack">${f.pages.map(p=>`<img src="${p}" alt="">`).join('')}</span>`}
 
 // ---- the strip template ----
-// Every step is: a header (number, name, plain description), a box of fixed height,
-// a caption (names first, then rows) in a fixed place, and a full list that opens on click.
-const MAXN=3,MAXCHIPS=4;
-const more=n=>`<button class="more" type="button" aria-expanded="false">and ${word(n)} more</button>`;
-function names(ds){if(ds.length<=MAXN){const a=ds.map((d,i)=>i?lc(d.name):d.name);return a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1]}
- return `${ds[0].name}, ${lc(ds[1].name)}, ${more(ds.length-2)}`}
-const full=ds=>`<ul class="full">${ds.map(d=>`<li><span>${d.name}</span><em>${cpt(d.n)} rows</em></li>`).join('')}</ul>`;
-function step(i,box,cap,ds){
- return `<div class="st"><div class="sh"><b><i>${i+1}</i>${STEP[i][0]}</b><span>${STEP[i][1]}</span></div>${box}${cap}${ds&&ds.length>2?full(ds):''}</div>`}
-// the categories of a medium: its sheets that have a sheet file loaded and at least one dataset
-function cats(f){return f.sheets.concat(EXTRA[f.k]||[]).filter(id=>sheet(id)&&(SO[id]||D.some(d=>d.family===f.k&&catOf(d)===id)))}
-// a view: everything one state of a strip shows
+// Every step is: a header (number, name, plain description), a box of fixed height, and a caption.
+// One collection: its name and count. Several: a line for each. Not reached: "In progress".
+const cnt=c=>!c?'':typeof c==='string'?c:(()=>{const n=KTO(F(c[0],c[1])||'');return n?n+' '+c[2]:''})();
+const lead=id=>{const S=sheet(id);return S&&S.lead?strip(S.lead):''};
+// the analyses of a collection, as {name,count,to}
+function ans(id){return (P[id].an||[]).map(a=>typeof a==='string'?(sheet(a)?{name:sheet(a).title,count:lead(a),to:a}:null):{name:a[0],count:a[1],to:id}).filter(Boolean)}
+function step(i,box,cap){return `<div class="st"><div class="sh"><b><i>${i+1}</i>${STEP[i][0]}</b><span>${STEP[i][1]}</span></div>${box}${cap}</div>`}
+// the categories of a medium: its sheets that are loaded and have a track
+function cats(f){return f.sheets.filter(id=>sheet(id)&&P[id])}
 function view(f,cat){
- const pick=s=>of(f.k,s).filter(d=>!cat||catOf(d)===cat);
- const v={raw:pick('raw'),base:pick('base'),der:pick('derived'),mart:pick('marts')};
  if(!cat){let sn='';try{sn=SNIP[f.k]()}catch(e){}
-  return {...v,pic:f.pic,picSheet:f.picSheet,away:f.away,snip:sn,sheet:f.sheets[0],stats:STATS(f.k)}}
- return {...v,pic:catPic(cat)||f.pic,away:SO[cat]?SO[cat].away:(f.sheets.length===1&&cat===f.sheets[0]?f.away:null),so:SO[cat]||null,snip:catSnip(cat),sheet:cat,stats:catStats(cat),cat}}
+  return {ids:cats(f),pic:f.pic,picSheet:f.picSheet,snip:sn,sheet:f.sheets[0],stats:STATS(f.k)}}
+ return {ids:[cat],pic:catPic(cat)||f.pic,snip:catSnip(cat),sheet:cat,stats:catStats(cat),cat}}
 const EMPTY=`<div class="box empty"><u></u><u></u><u></u><u></u></div>`;
-const NONE=w=>`<div class="cap no"><div class="nm">${w}</div></div>`;
+const NONE=`<div class="cap no"><div class="nm">${INPROG}</div></div>`;
+const one=(nm,n)=>`<div class="cap"><div class="nm">${nm}</div>${n?`<div class="rw">${n}</div>`:''}</div>`;
+const lst=rows=>`<ul class="cap lst">${rows.map(r=>`<li><span>${r[0]}</span><em${r[1]?'':' class="ip"'}>${r[1]||INPROG}</em></li>`).join('')}</ul>`;
 function pathHTML(v){
- const rows=ds=>`<div class="rw">${big(sum(ds))} rows</div>`;
- // the things in the steps are the way to a sheet
- const to=id=>`../sheet.html?d=${id}`,of1=v.cat||v.picSheet||v.sheet,chipTo=d=>to(v.cat||(sheet(catOf(d))?catOf(d):v.sheet));
- // 1 originals: a picture when the sheet has one, else its first sample as a page of text
- let b1,c1;
- if(v.raw.length){const pic=v.cat&&!catPic(v.cat)?null:v.pic;
-  b1=pic?`<a class="box pic" href="${to(of1)}"><img src="${pic[0]}" style="object-position:${pic[1]}" alt=""></a>`:`<a class="box doc" href="${to(of1)}">${(()=>{try{return sampleSnip(v.cat)}catch(e){return ''}})()}</a>`;
-  c1=`<div class="cap"><div class="nm">${names(v.raw)}</div>${rows(v.raw)}</div>`}
- else if(v.so&&v.so.raw&&v.pic){const n=F(v.cat,v.so.raw[1]);
-  b1=`<a class="box pic" href="${to(of1)}"><img src="${v.pic[0]}" style="object-position:${v.pic[1]}" alt=""></a>`;
-  c1=`<div class="cap"><div class="nm">${v.so.raw[0]}</div><div class="rw">${n} ${v.so.raw[2]}</div></div>`}
- else if(v.away){b1=`<a class="box away" href="${to(of1)}"><img src="${v.pic[0]}" style="object-position:${v.pic[1]}" alt=""><span>${v.away}</span></a>`;c1=`<div class="cap no"></div>`}
- else{b1=EMPTY;c1=NONE('None in the store')}
- // 2 clean text
- let b2=v.base.length?(v.snip?`<a class="box txt" href="../sheet.html?d=${v.sheet}">${v.snip}</a>`:`<a class="box txt" href="../sheet.html?d=${v.sheet}"></a>`):EMPTY;
- let c2=v.base.length?`<div class="cap"><div class="nm">${names(v.base)}</div>${rows(v.base)}</div>`:NONE('None yet');
- if(v.so&&v.so.base){b2=`<a class="box txt" href="${to(v.sheet)}">${v.snip||''}</a>`;c2=`<div class="cap"><div class="nm">${v.so.base[0]}</div><div class="rw">${F(v.cat,v.so.base[1])} ${v.so.base[2]}</div></div>`}
- // 3 computed: the names are the chips, so the caption gives the count
- const der=v.der,shown=der.length>MAXCHIPS+1?der.slice(0,MAXCHIPS):der;
- const b3=der.length?`<div class="box chips">${shown.map(d=>`<a href="${chipTo(d)}">${d.name}</a>`).join('')}${der.length>shown.length?`<button class="more-chip" type="button" aria-expanded="false">and ${word(der.length-shown.length)} more</button>`:''}</div>`:EMPTY;
- const c3=der.length?`<div class="cap"><div class="nm">${word(der.length)} dataset${der.length>1?'s':''}</div>${rows(der)}</div>`:NONE('None yet');
- // 4 finished tables: none exist yet for any medium
- const b4=v.mart.length?`<div class="box chips">${v.mart.map(d=>`<a href="${chipTo(d)}">${d.name}</a>`).join('')}</div>`:EMPTY;
- const c4=v.mart.length?`<div class="cap"><div class="nm">${names(v.mart)}</div>${rows(v.mart)}</div>`:NONE('None yet');
- return `${step(0,b1,c1,v.raw)}<div class="ar"></div>${step(1,b2,c2,v.base)}<div class="ar"></div>${step(2,b3,c3,der.length>shown.length?der:null)}<div class="ar"></div>${step(3,b4,c4,v.mart)}`}
+ const to=id=>`../sheet.html?d=${id}`,of1=v.cat||v.picSheet||v.sheet,many=v.ids.length>1;
+ // 1 originals and 2 text: the box shows a picture or a passage; the caption says how much
+ const cap=k=>{const got=v.ids.filter(id=>P[id][k]);if(!got.length)return NONE;
+  if(!many){const e=P[v.ids[0]][k];return one(e[0],cnt(e[1]))}
+  return lst(v.ids.map(id=>[shortOf(id),P[id][k]?(cnt(P[id][k][1])||P[id][k][0]):'']))};
+ const b1=v.pic?`<a class="box pic" href="${to(of1)}"><img src="${v.pic[0]}" style="object-position:${v.pic[1]}" alt=""></a>`:EMPTY;
+ const hasText=v.ids.some(id=>P[id].text);
+ const b2=hasText&&v.snip?`<a class="box txt" href="${to(v.sheet)}">${v.snip}</a>`:EMPTY;
+ // 3 analysis: each one is a chip that opens its sheet
+ const A=v.ids.flatMap(id=>ans(id).map(a=>({...a,of:id})));
+ const b3=A.length?`<div class="box chips">${A.map(a=>`<a href="${to(a.to)}">${a.name}</a>`).join('')}</div>`:EMPTY;
+ let c3=NONE;
+ if(A.length){
+  if(many){c3=lst(v.ids.map(id=>{const a=ans(id);return [shortOf(id),a.length>1?word(a.length)+' analyses':a.length?(a[0].count||a[0].name):'']}))}
+  else c3=A.length>1?lst(A.map(a=>[a.name,a.count||' '])):one(A[0].count||'','')}
+ // 4 explorer: the page on this site where the collection can be searched
+ const X=v.ids.map(id=>({id,x:window.SITE&&SITE.explorer?SITE.explorer(id):null}));
+ const b4=X.some(e=>e.x)?`<div class="box chips">${X.filter(e=>e.x).map(e=>`<a class="xp" href="${e.x.href}">${many?shortOf(e.id):'Explore the data'} &rarr;</a>`).join('')}</div>`:EMPTY;
+ const c4=!X.some(e=>e.x)?NONE:many?(X.some(e=>!e.x)?lst(X.filter(e=>!e.x).map(e=>[shortOf(e.id),''])):'<div class="cap no"></div>'):one(X[0].x.head,'');
+ return `${step(0,b1,cap('raw'))}<div class="ar"></div>${step(1,b2,cap('text'))}<div class="ar"></div>${step(2,b3,c3)}<div class="ar"></div>${step(3,b4,c4)}`}
 const statsHTML=v=>v.stats.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('');
 const shortOf=id=>SHORT[id]||((SHEETS.find(s=>s.id===id)||{}).short)||id;
 function sheetsHTML(f,cat){

@@ -1,5 +1,7 @@
 // One data sheet: reported court cases from seven law journals. Every number was counted on the 139,056 case records and their cleaned texts.
 // Reworked 2026-12-06 from the review comments.
+// 2026-12-07: court counts and the outcome question added from the case labels (team/work/law-case-labels).
+
 window.SHEET = {
  "id": "law",
  "kind": "Raw data",
@@ -10,6 +12,7 @@ window.SHEET = {
   "<b>Law reports</b> are journals that print selected judgments of Pakistan's superior courts, each under <span data-tip=\"A citation names the journal, the year of the volume, the court where the journal prints one, and the page.&#10;&#10;PLD 1974 Supreme Court 319 is page 319 of the Supreme Court part of the 1974 volume of the All Pakistan Legal Decisions.\" tabindex=\"0\">a citation such as \"PLD 1974 Supreme Court 319\"</span>",
   "Seven journals are here: <b>PLD</b> (28.1K cases), <b>SCMR</b> (26.3K), <span data-tip=\"PLD, All Pakistan Legal Decisions: 28,116 cases.&#10;SCMR, Supreme Court Monthly Review: 26,250 cases.&#10;MLD, Monthly Law Digest: 22,224 cases.&#10;CLC, Civil Law Cases: 20,395 cases.&#10;YLR, Yearly Law Reporter: 18,875 cases.&#10;PTD, Pakistan Tax Decisions: 15,143 cases.&#10;PLC, Pakistan Labour Cases: 8,053 cases.\" tabindex=\"0\">MLD, CLC, YLR, PTD and PLC</span>",
   "The judgments are from the <b>Supreme Court</b>, the <b>High Courts</b>, the Federal Shariat Court and <span data-tip=\"The tax journal also prints rulings of the tax appellate tribunals and the Federal Tax Ombudsman, and reprints some Indian and British tax rulings. The labour journal prints rulings of the labour courts, the labour appellate tribunals and the National Industrial Relations Commission.&#10;&#10;The early PLD volumes also carry Privy Council and Federal Court decisions, and Dacca High Court decisions up to 1971.\" tabindex=\"0\">tax and labour tribunals</span>",
+  "The <span data-tip=\"Lahore High Court: 40,797 cases.&#10;Supreme Court of Pakistan: 32,019.&#10;Sindh High Court: 27,495.&#10;Peshawar High Court: 8,094.&#10;Balochistan High Court: 2,799.&#10;Income Tax Appellate Tribunal: 2,640.&#10;Islamabad High Court: 1,606.&#10;Supreme Court of Azad Jammu and Kashmir: 1,377.&#10;High Court of Azad Jammu and Kashmir: 879.&#10;Federal Shariat Court: 701.&#10;Chief Court of Gilgit-Baltistan: 599.&#10;Federal Court of Pakistan: 397.&#10;Privy Council: 379.\" tabindex=\"0\"><b>Lahore High Court</b> has the most cases</span>, 40,797, followed by the Supreme Court with 32,019 and the Sindh High Court with 27,495",
   "Each case holds the <b>judgment</b>, <span data-tip=\"A short summary written by the journal's editors and printed above the judgment. It names the statute and section, then states the point of law the court decided.\" tabindex=\"0\">a headnote</span> that sums up the point of law, the judges, the parties and the date of the decision",
   "Written in <b>English</b>",
   "Spans <b>1947 to 2026</b> by year of the volume, with <span data-tip=\"119,041 of the 138,873 cases with a known year are from 1980 or later. The fullest year is 1989, with 4,261 cases. 2026 is a part year, with 1,131 cases.\" tabindex=\"0\">most cases from 1980 onward</span>",
@@ -694,12 +697,17 @@ window.SHEET = {
   {
    "q": "What happened to the reporting of <b>labour cases</b>?",
    "a": "It shrank to a fraction. Pakistan Labour Cases holds 2,463 cases in its 1980s volumes and 632 in its 2010s volumes. The 1984 volume alone has 399. Volumes since 2020 have between 27 and 44 a year. Tax reporting moved the other way for a time: Pakistan Tax Decisions holds 1,391 cases for the 1980s, 5,044 for the 2000s and 2,764 for the 2010s."
+  },
+  {
+   "q": "How often does a court <b>allow</b> the case before it?",
+   "a": "In about a third of reported cases. Across the collection 32% end allowed and 45% dismissed. The rest are sent back to a lower court, allowed in part or closed some other way. The Supreme Court allows the smallest share: 20% of its reported cases are allowed and 50% dismissed, and another 19% are decisions on whether an appeal may be heard at all. The five High Courts allow 37% and dismiss 45%. The Income Tax Appellate Tribunal is the one large forum that allows more cases than it dismisses, 34% against 28%."
   }
  ],
  "gaps": {
   "label": "Known gaps & quirks",
   "items": [
    "<b>Reported cases only</b>: a journal prints the judgments its editors select. Judgments that no journal reported are not here, and neither are the district courts",
+   "<b>Court</b>: <span data-tip=\"The court is named for 119,782 cases. Of the rest, 1,648 print only &quot;High Court&quot;.\" tabindex=\"0\">about 19,000 cases are not placed under a named court</span>. They are mostly from tax and labour tribunals, revenue boards, the Dacca High Court and foreign courts",
    "<b>Missing years</b>: Pakistan Tax Decisions has no cases for 1961, 1962 and 1975 to 1979, and almost none for 1967, 1970 and 1974. Pakistan Labour Cases has almost none for 1975 and 1980",
    "<b>Missing text</b>: 552 cases have no judgment text, 3,598 have no headnote and <span data-tip=\"A decision date is printed for about 133,300 cases (96%). The rest can be placed only by the year of the volume.\" tabindex=\"0\">about 5,700 print no decision date</span>",
    "<b>Citations and misprints</b>: <span data-tip=\"685 of them are placed in the chart by the year of the decision. 183 cases have no usable year at all and are not plotted. Some citations use compressed codes.\" tabindex=\"0\">868 citations have a damaged or missing year</span>. Printing errors in names, dates and numbers are copied as they are, so <span data-tip=\"78 decision dates read earlier than 1947 or later than 2026. Nearly all are misprints, such as 1917 for 1977.\" tabindex=\"0\">a few dates are impossible</span>",

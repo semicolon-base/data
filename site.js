@@ -1,5 +1,5 @@
 // One header and one footer for every page of the data site.
-// It adds: the wordmark as the way home with "/ data" after it, a trail of crumbs beside it,
+// It adds: the wordmark as the link to semicolon.pk with "/ data" (this site's home) after it, a trail of crumbs beside it,
 // the Data pipeline button and a link to semicolon.pk on the right, and a line of links at the foot of the page.
 // On this Mac only, the foot also holds a switcher for trial themes (see themes.py).
 // It also holds the list of explore pages, so a sheet can point at its own.
@@ -78,10 +78,10 @@ const PK='https://semicolon.pk/'; // the main site
 const top=document.querySelector('.top');
 if(top){
  top.classList.add('sc');
- // the wordmark always leads home
+ // the wordmark leads to the main site, semicolon.pk; the "data" crumb beside it leads to this site's home
  let wm=top.querySelector('.wm');
  if(wm&&wm.tagName!=='A'){const a=document.createElement('a');a.className=wm.className;a.innerHTML=wm.innerHTML;wm.replaceWith(a);wm=a}
- if(wm){wm.href=U('index.html');wm.setAttribute('aria-label','semicolon data, home')}
+ if(wm){wm.href=PK;wm.setAttribute('aria-label','semicolon.pk, the main site')}
  const l=document.createElement('span');l.className='sc-l';const r=document.createElement('span');r.className='sc-r';
  if(wm)l.appendChild(wm);
  // the path: "/ data" is the home of this site, and the crumbs carry on from it

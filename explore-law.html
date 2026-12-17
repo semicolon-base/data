@@ -8,7 +8,8 @@
   semicolon explore page: law reports (reported court cases from seven law journals).
   Search is a word index (SQLite FTS5) over the headnote of every case, asked through a small
   lookup service at api/law/ . A hit shows the citation, the journal, the year and a short passage. The headnote
-  can be opened. The judgment is never shown, and the parties are not listed.
+  can be opened. The judgment is never shown, and the parties are not listed. A search can be kept to one court and
+  to one outcome (allowed, dismissed, ...).
   How it is built: explore-build/law/README.md
 -->
 <style>
@@ -101,13 +102,14 @@ mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radiu
 <div class="wrap">
   <section class="c search-card">
     <h1 id="h1">Search Pakistan's reported court cases</h1>
-    <p class="sub" id="sub">Search the headnotes printed in seven Pakistani law journals, by journal and by year.</p>
+    <p class="sub" id="sub">Search the headnotes printed in seven Pakistani law journals, by journal, year, court and outcome.</p>
     <form id="f"><input id="q" autocomplete="off" spellcheck="false" placeholder='"natural justice"' aria-label="Search words, a phrase in quotes, or a citation"><button class="btn">Search</button></form>
     <div class="chips" id="presets"><span>Try</span></div>
     <div class="chips" id="scope"><span>Search in</span></div>
     <div class="chips" id="years"><span>Years</span>
       <select class="chip" id="y0" aria-label="First year"></select><span>to</span><select class="chip" id="y1" aria-label="Last year"></select>
       <button type="button" class="chip hide" id="yall">All years</button></div>
+    <div class="chips" id="filt"><span>Court</span><select class="chip" id="ct" aria-label="Court"></select><span>Outcome</span><select class="chip" id="oc" aria-label="Outcome"></select></div>
   </section>
 
   <section class="c hide" id="res">
@@ -117,6 +119,10 @@ mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radiu
         <p class="note" id="y-n"></p><svg id="main" height="200"></svg>
         <div class="key" id="key"></div></div>
       <div><h2>By journal</h2><p class="note" id="b-n"></p><div class="bars" id="bars"></div><p class="note" id="b-s" style="margin-top:10px"></p></div>
+    </div>
+    <div class="two" id="two2" style="margin-top:26px">
+      <div><h2>By court</h2><p class="note" id="c-n"></p><div class="bars" id="cbars"></div></div>
+      <div><h2>By outcome</h2><p class="note" id="o-n"></p><div class="bars" id="obars"></div></div>
     </div>
   </section>
 
@@ -128,7 +134,7 @@ mark{background:rgba(var(--mrgb),.5);color:var(--ink);padding:0 1px;border-radiu
     <div class="loadmore hide" id="lm"><button class="btn" id="lm-b">Show more cases</button></div>
   </section>
 
-  <p class="foot" id="foot">Counts are by case: a case counts once however often the words appear in it. Every word typed must be in the headnote of the case. Words inside quotes must stand next to each other. Words are matched as they are spelt, so <i>appeal</i> does not find <i>appeals</i>, and the reports themselves vary: one writes Article 199 and another Art. 199. A headnote is the summary that the journal's editors print above a judgment. The year is the year of the journal volume, which is often a year or two after the decision. A year or a journal with fewer than 100 cases held gets no share. A judgment printed in two journals is counted twice. The text carries misprints, so some mentions are missed. A search for a citation also lists the cases that print that citation in its usual forms, and other spellings of it are missed. <a href="sheet.html?d=law">See the data sheet for known gaps.</a></p>
+  <p class="foot" id="foot">Counts are by case: a case counts once however often the words appear in it. Every word typed must be in the headnote of the case. Words inside quotes must stand next to each other. Words are matched as they are spelt, so <i>appeal</i> does not find <i>appeals</i>, and the reports themselves vary: one writes Article 199 and another Art. 199. A headnote is the summary that the journal's editors print above a judgment. The year is the year of the journal volume, which is often a year or two after the decision. The court and the outcome of a case are read from its text by a program: when two programs read the same 1,979 cases they named the same court in 96 of 100 and the same outcome in 89 of 100. A year or a journal with fewer than 100 cases held gets no share. A judgment printed in two journals is counted twice. The text carries misprints, so some mentions are missed. A search for a citation also lists the cases that print that citation in its usual forms, and other spellings of it are missed. <a href="sheet.html?d=law">See the data sheet for known gaps.</a></p>
 </div>
 <div id="tt"></div>
 <script>
@@ -136,7 +142,7 @@ const API='https://api.semicolon.pk/law/',$=s=>document.querySelector(s),$$=s=>[
 // example searches: points of law and one well-known citation
 const EX=['"natural justice"','"Article 199"','"evacuee property"','"doctrine of necessity"','"Article 10-A"','pre-emption','arbitration award','"income tax" depreciation','PLD 1972 SC 139','2008 SCMR 1538'];
 const MINY=100,MINT=100,PAGE=20;   // a year, or a journal, needs this many cases held to get a share; hits per request
-let M=null,JI={},S={q:'',js:[],y0:null,y1:null,sort:'rel',view:'rate',T:null},seq=0;
+let M=null,JI={},S={q:'',js:[],y0:null,y1:null,ct:'',oc:'',sort:'rel',view:'rate',T:null},CM={NONE:'No court named'},OM={NONE:'No outcome read'},seq=0;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=n=>Number(n).toLocaleString('en-US');
 const J=u=>fetch(API+u).then(r=>r.json());
@@ -149,23 +155,26 @@ const pl=(n,w)=>N(n)+' '+w+(n===1?'':'s');
 const NUM=['no','one','two','three','four','five','six','seven'];
 const allY=()=>S.y0===M.years[0]&&S.y1===M.years[1];
 const scopeJ=()=>S.js.length?S.js:M.journals.map(j=>j[0]);
-const den=(j,y)=>(M.den[j]||{})[y]||0;
+const DD=()=>S.T&&S.T.den||null;                                                                  // with a court or an outcome chosen: the cases held of that court and outcome
+const den=(j,y)=>((DD()||M.den)[j]||{})[y]||0;
+const totJ=j=>{const d=DD();return d?Object.values(d[j]||{}).reduce((a,b)=>a+b,0):JI[j][2]};
 const denY=y=>scopeJ().reduce((a,j)=>a+den(j,y),0);                                               // cases held in a year, for the chosen journals
-const denJ=j=>{if(allY())return JI[j][2];let a=0;for(let y=S.y0;y<=S.y1;y++)a+=den(j,y);return a};  // cases held of a journal, for the chosen years
+const denJ=j=>{if(allY())return totJ(j);let a=0;for(let y=S.y0;y<=S.y1;y++)a+=den(j,y);return a};  // cases held of a journal, for the chosen years
 const qtag=()=>`<em>${esc(S.q)}</em>`;
 const scopeSay=()=>S.js.length===1?`<b>${esc(JI[S.js[0]][1])}</b>`:S.js.length>1?`<b>${NUM[S.js.length]} chosen journals</b>`:`all ${NUM[M.journals.length]} journals`;
-const yearSay=()=>allY()?'':S.y0===S.y1?` in <b>${S.y0}</b>`:` from <b>${S.y0} to ${S.y1}</b>`;
-const filtered=()=>S.js.length||!allY();
+const yearSay=()=>(allY()?'':S.y0===S.y1?` in <b>${S.y0}</b>`:` from <b>${S.y0} to ${S.y1}</b>`)+(S.ct?(S.ct==='NONE'?` with <b>no court named</b>`:` from the <b>${esc(CM[S.ct])}</b>`):'')+(S.oc?` with the outcome <b>${esc(OM[S.oc].toLowerCase())}</b>`:'');
+const filtered=()=>S.js.length||!allY()||S.ct||S.oc;
 
-function state(){const u=new URL(location);['q','journal','y0','y1','sort','view'].forEach(k=>u.searchParams.delete(k));
+function state(){const u=new URL(location);['q','journal','y0','y1','court','outcome','sort','view'].forEach(k=>u.searchParams.delete(k));
  if(S.q)u.searchParams.set('q',S.q);if(S.js.length)u.searchParams.set('journal',S.js.join(','));
- if(!allY()){u.searchParams.set('y0',S.y0);u.searchParams.set('y1',S.y1)}if(S.sort!=='rel')u.searchParams.set('sort',S.sort);if(S.view!=='rate')u.searchParams.set('view',S.view);history.replaceState(null,'',u)}
-const qs=off=>`search?q=${encodeURIComponent(S.q)}`+(S.js.length?`&journal=${S.js.join(',')}`:'')+(allY()?'':`&y0=${S.y0}&y1=${S.y1}`)+`&sort=${S.sort}&offset=${off}&limit=${PAGE}`;
+ if(!allY()){u.searchParams.set('y0',S.y0);u.searchParams.set('y1',S.y1)}if(S.ct)u.searchParams.set('court',S.ct);if(S.oc)u.searchParams.set('outcome',S.oc);if(S.sort!=='rel')u.searchParams.set('sort',S.sort);if(S.view!=='rate')u.searchParams.set('view',S.view);history.replaceState(null,'',u)}
+const qs=off=>`search?q=${encodeURIComponent(S.q)}`+(S.js.length?`&journal=${S.js.join(',')}`:'')+(allY()?'':`&y0=${S.y0}&y1=${S.y1}`)+(S.ct?`&court=${S.ct}`:'')+(S.oc?`&outcome=${S.oc}`:'')+`&sort=${S.sort}&offset=${off}&limit=${PAGE}`;
 
 // the controls show the state
 function controls(){
  $$('#scope .chip').forEach(c=>c.classList.toggle('on',c.dataset.j?S.js.includes(c.dataset.j):!S.js.length));
  $('#y0').value=S.y0;$('#y1').value=S.y1;$('#y0').classList.toggle('on',!allY());$('#y1').classList.toggle('on',!allY());$('#yall').classList.toggle('hide',allY());
+ $('#ct').value=S.ct;$('#ct').classList.toggle('on',!!S.ct);$('#oc').value=S.oc;$('#oc').classList.toggle('on',!!S.oc);
  $$('#view .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===S.view));
  $$('#cl-s .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===S.sort));
  $$('#presets .chip').forEach(c=>c.classList.toggle('on',c.dataset.q===S.q));
@@ -188,24 +197,33 @@ async function search(raw){
 
 function draw(){
  const T=S.T,C=T.citation,ys=[];for(let y=M.years[0];y<=M.years[1];y++)ys.push(y);
- const dAll=allY()?scopeJ().reduce((a,j)=>a+JI[j][2],0):ys.filter(y=>y>=S.y0&&y<=S.y1).reduce((a,y)=>a+denY(y),0);
+ const dAll=allY()?scopeJ().reduce((a,j)=>a+totJ(j),0):ys.filter(y=>y>=S.y0&&y<=S.y1).reduce((a,y)=>a+denY(y),0);
  const any=T.by_year.length||T.by_journal.length;
  if(C){
   // a citation: is the case held, and how many other cases mention it
   let say=C.found?`${qtag()} is held here. It is the first case in the list below.`:`No case with the citation ${qtag()} is held here.`;
   say+=T.cases?` <b>${pl(T.cases,C.found?'other case':'case')}</b> in ${scopeSay()}${yearSay()} ${T.cases===1?'mentions':'mention'} this citation.`:any?` No case in ${scopeSay()}${yearSay()} mentions this citation.`:C.found?' No other case here prints this citation in its usual forms.':'';
-  if(!T.cases&&filtered()&&any)say+=` <button type="button" class="chip" id="wide">Search all journals and years</button>`;
+  if(!T.cases&&filtered()&&any)say+=` <button type="button" class="chip" id="wide">Search all journals, years, courts and outcomes</button>`;
   $('#say').innerHTML=say;
  }else if(!T.cases){
-  $('#say').innerHTML=`No cases match ${qtag()} in ${scopeSay()}${yearSay()}.`+(filtered()&&any?` <button type="button" class="chip" id="wide">Search all journals and years</button>`:` Check the spelling, or try fewer words.`);
+  $('#say').innerHTML=`No cases match ${qtag()} in ${scopeSay()}${yearSay()}.`+(filtered()&&any?` <button type="button" class="chip" id="wide">Search all journals, years, courts and outcomes</button>`:` Check the spelling, or try fewer words.`);
  }else{
   // one plain sentence first
   let say=`${qtag()} appears in <b>${pl(T.cases,'case')}</b> in ${scopeSay()}${yearSay()}. That is ${rate(T.cases/dAll)} of the ${N(dAll)} cases held there.`;
   if(!S.js.length){const top=T.by_journal.map(r=>({j:r[0],r:denJ(r[0])>=MINT?r[1]/denJ(r[0]):null})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r);
    if(top.length>1&&top[0].r>=top[1].r*1.15)say+=` By share of cases it is most frequent in <b>${esc(JI[top[0].j][1])}</b> (${rate(top[0].r)}).`}
   $('#say').innerHTML=say}
- const w=$('#wide');if(w)w.onclick=()=>{S.js=[];S.y0=M.years[0];S.y1=M.years[1];go()};
- $('#two').classList.toggle('hide',!any);if(!any)return;
+ const w=$('#wide');if(w)w.onclick=()=>{S.js=[];S.y0=M.years[0];S.y1=M.years[1];S.ct='';S.oc='';go()};
+ $('#two').classList.toggle('hide',!any);$('#two2').classList.toggle('hide',!any);if(!any)return;
+ // courts and outcomes as bars: counts of matching cases
+ const side=(id,rows,names,cur,set,what)=>{const mx=Math.max(1,...rows.map(r=>r[1])),tot=rows.reduce((a,r)=>a+r[1],0);
+  $(id).innerHTML=rows.map(r=>{const on=cur===r[0]?' on':'';return `<span class="nm${on}" data-k="${r[0]}" style="white-space:normal">${esc(names[r[0]])}</span><span class="b${on}" data-k="${r[0]}"><i style="width:${(100*r[1]/mx).toFixed(1)}%"></i></span><span class="v${on}" data-k="${r[0]}">${N(r[1])}</span>`}).join('');
+  $$(id+'>[data-k]').forEach(el=>{const r=rows.find(x=>x[0]===el.dataset.k),only=cur===r[0];
+   el.onmousemove=e=>tip(`${names[r[0]]}\n${pl(r[1],'matching case')} (${Math.round(100*r[1]/tot)}% of them)`+(only?`\nClick to search every ${what} again.`:`\nClick to search only this ${what}.`),e.clientX,e.clientY);el.onmouseleave=untip;
+   el.onclick=()=>{set(only?'':r[0]);untip();go()}})};
+ side('#cbars',T.by_court,CM,S.ct,v=>S.ct=v,'court');side('#obars',T.by_outcome,OM,S.oc,v=>S.oc=v,'outcome');
+ $('#c-n').textContent='Matching cases from each court. Click a court to search only in it.';
+ $('#o-n').textContent='Matching cases by how the case ended. Click an outcome to search only in it.';
 
  // cases by year, as bars
  const by={};T.by_year.forEach(r=>by[r[0]]=r[1]);
@@ -247,7 +265,7 @@ function card(h){
  const wh=ex?'The case with this citation':h.kind==='mention'?(h.where?`Prints the citation in its ${h.where}`:''):h.where?`Match in the ${h.where}`:'';
  return `<div class="hit${ex?' ex':''}" data-id="${h.id}"><div class="src"><b>${esc(h.cite)}${h.whole?'':` <small>${h.year?'page not legible':'citation not legible'}</small>`}</b><span>${esc(JI[h.journal][1])}${h.year?' · '+h.year:''}</span></div>`+
   (body.trim()?`<div class="qt">${h.cut[0]?'… ':''}${body}${h.cut[1]?' …':''}</div>`:'')+
-  `<div class="src"><span>${[wh,h.words?`judgment of ${pl(h.words,'word')}`:'no judgment text held'].filter(Boolean).join(' · ')}</span>${h.headnote?'<button type="button" aria-expanded="false">Show the headnote</button>':'<span>no headnote held</span>'}</div><div class="hn hide"></div></div>`;
+  `<div class="src"><span>${[h.court&&esc(h.court),h.outcome&&'Outcome: '+esc(h.outcome.toLowerCase()),wh,h.words?`judgment of ${pl(h.words,'word')}`:'no judgment text held'].filter(Boolean).join(' · ')}</span>${h.headnote?'<button type="button" aria-expanded="false">Show the headnote</button>':'<span>no headnote held</span>'}</div><div class="hn hide"></div></div>`;
 }
 // a card opens to show the headnote in full, and nothing more of the case
 async function openHead(el){
@@ -283,6 +301,11 @@ function wall(){
  try{M=await J('meta');if(!M.journals)throw 0}catch(e){$('#cl-h').textContent='';$('#hits').innerHTML='<p class="msg">Can\'t reach the search service right now.</p>';return}
  M.journals.forEach(j=>JI[j[0]]=j);S.y0=M.years[0];S.y1=M.years[1];
  $('#h1').textContent=`Search ${N(M.cases)} reported court cases`;
+ (M.courts||[]).forEach(c=>CM[c[0]]=c[1]);(M.outcomes||[]).forEach(o=>OM[o[0]]=o[1]);
+ $('#ct').innerHTML='<option value="">All courts</option>'+(M.courts||[]).map(c=>`<option value="${c[0]}">${esc(c[1])} (${N(c[2])})</option>`).join('')+(M.court_none?`<option value="NONE">No court named (${N(M.court_none)})</option>`:'');
+ $('#oc').innerHTML='<option value="">All outcomes</option>'+(M.outcomes||[]).map(o=>`<option value="${o[0]}">${esc(o[1])} (${N(o[2])})</option>`).join('');
+ $('#ct').onchange=e=>{S.ct=e.target.value;go()};$('#oc').onchange=e=>{S.oc=e.target.value;go()};
+ if(!(M.courts||[]).length)$('#filt').classList.add('hide');
  $('#sub').innerHTML=`Search the headnotes of <b>${N(M.cases)} cases</b> printed in <b>${NUM[M.journals.length]} Pakistani law journals</b>, ${M.years[0]} to ${M.years[1]}. Type words, a phrase in quotes, or a citation such as PLD 1974 Supreme Court 319.`;
  $('#presets').insertAdjacentHTML('beforeend',EX.map(e=>`<button type="button" class="chip" data-q="${esc(e)}">${esc(e)}</button>`).join(''));
  $$('#presets .chip').forEach(c=>c.onclick=()=>search(c.dataset.q));
@@ -301,6 +324,7 @@ function wall(){
  const Q=new URLSearchParams(location.search),yr=k=>{const v=parseInt(Q.get(k),10);return v>=M.years[0]&&v<=M.years[1]?v:null};
  S.js=M.journals.map(j=>j[0]).filter(j=>(Q.get('journal')||'').toUpperCase().split(',').map(s=>s.trim()).includes(j));if(S.js.length===M.journals.length)S.js=[];
  if(yr('y0')!=null)S.y0=yr('y0');if(yr('y1')!=null)S.y1=yr('y1');if(S.y0>S.y1)[S.y0,S.y1]=[S.y1,S.y0];
+ if(CM[(Q.get('court')||'').toUpperCase()])S.ct=Q.get('court').toUpperCase();if(OM[Q.get('outcome')]&&Q.get('outcome')!=='NONE')S.oc=Q.get('outcome');
  if(['new','old'].includes(Q.get('sort')))S.sort=Q.get('sort');if(Q.get('view')==='count')S.view='count';
  $('#q').value=Q.get('q')||'';S.q=(Q.get('q')||'').trim();go();
  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.T)draw()},150)});
